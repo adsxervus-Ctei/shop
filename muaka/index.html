@@ -2116,10 +2116,10 @@ label.rcard:has(input:checked){border-color:var(--pri);box-shadow:0 0 0 2px var(
 body.wk6-mini{--w6-side:76px}
 body.wk6-feed .hd,body.wk6-feed .strip,body.wk6-feed .foot,body.wk6-feed .utilbar{display:none!important}
 body.wk6-feed main#main{padding:0!important;margin:0!important;min-height:0}
-.wk6-feed-w{position:fixed;z-index:20;left:0;right:0;top:0;bottom:calc(var(--bnav-h) + var(--safe-b));overflow:hidden;background:#05090a;color:#fff}
+.wk6-feed-w{position:fixed;z-index:20;left:0;right:0;top:0;bottom:calc(var(--bnav-h) + var(--safe-b));overflow:hidden;background:#000;color:#fff}
 .wk6-sc{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}
 .wk6-sc::-webkit-scrollbar{display:none}
-.wk6-card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#05090a}
+.wk6-card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
 .wk6-sk .skel{position:absolute;inset:0;border-radius:0;opacity:.25}
 .wk6-amb{display:none}
 .wk6-unit,.wk6-frame{position:absolute;inset:0}
@@ -2398,6 +2398,44 @@ body.wk6-feed .bnav{z-index:30}
 .wk6-sb .logo.wk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round}
 .wk6-sb .logo.wk svg circle{fill:currentColor;stroke:none}
 @media (min-width:600px) and (max-width:899px){.wk6-top .wk6-brand{display:none}}
+
+
+/* =====================================================================
+ * 6.2 · carga en negro con la marca, carrusel 3D en el computador, sin estados en Explorar
+ * ===================================================================== */
+body.wk6-feed{background:#000}
+.wk6-marca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8d989b;opacity:.32;pointer-events:none}
+.wk6-mq svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:6.2;stroke-linecap:round;stroke-linejoin:round}
+.wk6-mq svg circle{fill:currentColor;stroke:none}
+.wk6-marca .wk-word{height:22px;color:currentColor}
+.wk6-marca .wk-word .ac,.wk6-marca .wk-word .lam{stroke:currentColor!important}.wk6-marca .wk-word .dot{fill:currentColor!important}
+.wk6-sk{display:block}
+.wk6-sk .wk6-marca{animation:w6respira 1.8s ease-in-out infinite}
+@keyframes w6respira{0%,100%{opacity:.22}50%{opacity:.36}}
+.wk6-frame .wk6-marca{z-index:0}
+.wk6-frame .wk6-media{z-index:1}
+.wk6-frame::after{z-index:1}
+.wk6-amb{display:none!important}
+
+/* carrusel 3D (900 px o más): el del centro grande; los vecinos girados, más atrás y más oscuros */
+.wk6-sc.w6-3d{overflow:hidden;scroll-snap-type:none;perspective:1900px;perspective-origin:50% 45%;transform-style:preserve-3d;position:relative;cursor:grab;touch-action:pan-y}
+.wk6-sc.w6-3d:active{cursor:grabbing}
+.w6-3d .wk6-card{position:absolute;top:0;bottom:0;left:50%;width:var(--w6-fw,480px);margin-left:calc(var(--w6-fw,480px) / -2);height:auto;overflow:visible;background:transparent;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s,filter .65s;will-change:transform}
+.w6-3d .wk6-card .wk6-unit{position:absolute;inset:20px 0;display:block;padding:0;height:auto}
+.w6-3d .wk6-card .wk6-frame{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.w6-3d .wk6-card .wk6-rail{position:absolute;left:calc(100% + 14px);bottom:10px;padding:0;transition:opacity .3s}
+.w6-3d .wk6-card.lado{filter:brightness(.5) saturate(.8);cursor:pointer}
+.w6-3d .wk6-card.lado .wk6-rail,.w6-3d .wk6-card.lado .wk6-info,.w6-3d .wk6-card.lado .wk6-tag,.w6-3d .wk6-card.lado .wk6-play,.w6-3d .wk6-card.lado .wk6-18{opacity:0;pointer-events:none}
+.w6-3d .wk6-card.lado .wk6-frame{box-shadow:0 18px 50px rgba(0,0,0,.8)}
+.w6-3d .wk6-card.lado:hover{filter:brightness(.72)}
+.w6-3d .wk6-card.lejos{pointer-events:none}
+.w6-3d .wk6-card.wk6-sk{width:var(--w6-fw,480px)}
+/* reflejo suave del video del centro sobre el piso */
+.w6-3d .wk6-card.on .wk6-frame{-webkit-box-reflect:below 6px linear-gradient(transparent 82%,rgba(255,255,255,.10))}
+@media (prefers-reduced-motion:reduce){.w6-3d .wk6-card{transition:none}}
+
+/* Explorar sin la fila de estados (círculos de los negocios) */
+body.wk6-sin-estados .stories-top{display:none!important}
 </style>
 </head>
 <body>
@@ -9280,8 +9318,8 @@ const WK_LEGAL = (() => {
 (() => {
   'use strict';
   if (window.WK_V6) return;
-  const V6 = window.WK_V6 = { version: '6.1.0', prods: {}, vis: {}, com: {} };
-  const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000' };
+  const V6 = window.WK_V6 = { version: '6.2.0', prods: {}, vis: {}, com: {} };
+  const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO' };
   const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
   const si = k => /^(si|sí|true|1)$/i.test(cf(k));
   const ls = { get: k => { try { return localStorage.getItem('wk6_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('wk6_' + k, v); } catch (e) { /* sin espacio */ } } };
@@ -9294,6 +9332,8 @@ const WK_LEGAL = (() => {
   /** Flecha de la marca: la Λ con su punto, del logotipo WU(Λ)KI. 0 = arriba, 90 = derecha, 180 = abajo. */
   const FLECHA = (g, cls) => `<svg class="wk6-fl ${cls || ''}" viewBox="131 -1 44 44" aria-hidden="true"><g transform="rotate(${g} 153 21)"><path d="M140.1 27.6L153 3.1L165.9 27.6" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="153" cy="35.6" r="3.6" fill="currentColor"/></g></svg>`;
   V6.flecha = FLECHA;
+  /** Mientras carga: fondo negro con la marca en gris al 32 % (el video la tapa al empezar). */
+  const MARCA_CARGA = `<div class="wk6-marca" aria-hidden="true"><span class="wk6-mq">${WK_MARK}</span>${wkWord('wk6-mw')}</div>`;
 
   /* =====================================================================
    * 1. MARCA
@@ -9311,7 +9351,7 @@ const WK_LEGAL = (() => {
       V6.inicio = true;
       if (si('FEED_ACTIVO') && cliente() && /^#?\/?$/.test(location.hash)) location.replace('#/feed');
     }
-    setTimeout(Temporada.aplicar, 50); setTimeout(Temporada.aplicar, 2600);
+    setTimeout(Temporada.aplicar, 50); setTimeout(Temporada.aplicar, 2600); setTimeout(() => { if (typeof estados === 'function') estados(); }, 2700);
   };
 
   /* =====================================================================
@@ -9536,10 +9576,8 @@ const WK_LEGAL = (() => {
     }
     function tarjeta(v, i) {
       const lic = v.licor || (window.WK_V2 && WK_V2.esLicor && WK_V2.esLicor((v.producto_nombre || '') + ' ' + (v.descripcion || ''), v.tienda_id));
-      const fondo = v.portada || v.img || '';
       return `<article class="wk6-card${v.img ? ' img' : ''}" data-i="${i}" data-id="${esc(v.id)}" aria-label="${esc(v.producto_nombre || v.descripcion || 'Video')}">
-        ${fondo ? `<div class="wk6-amb" style="background-image:url(&quot;${esc(fondo)}&quot;)" aria-hidden="true"></div>` : ''}
-        <div class="wk6-unit"><div class="wk6-frame">
+        <div class="wk6-unit"><div class="wk6-frame">${MARCA_CARGA}
         <div class="wk6-media">${v.img ? `<img class="wk6-po kb" src="${esc(v.img)}" alt="" referrerpolicy="no-referrer" loading="${i < 2 ? 'eager' : 'lazy'}">` : `${v.portada ? `<img class="wk6-po" src="${esc(v.portada)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">` : ''}<video class="wk6-v" muted playsinline loop preload="none" data-src="${esc(v.url)}"${v.portada ? ` poster="${esc(v.portada)}"` : ''}></video>`}</div>
         <button type="button" class="wk6-play hide" data-v6="play" aria-label="Reproducir">${ic('play', 'lg')}</button>
         ${v.patrocinado ? '<span class="wk6-tag">Patrocinado</span>' : ''}
@@ -9574,7 +9612,7 @@ const WK_LEGAL = (() => {
       main.innerHTML = `<section class="wk6-feed-w" aria-label="Videos de los negocios">
         <div class="wk6-top"><a href="#/feed" class="wk6-brand" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${wkWord('wk6-w')}</a><span class="grow"></span>
           <a href="#/" class="wk6-tb" aria-label="Buscar en Explorar">${ic('search')}</a><a href="#/carrito" class="wk6-tb" aria-label="Carrito">${ic('cart')}<i class="wk6-dot hide" id="wk6Cd"></i></a></div>
-        <div class="wk6-sc" id="wk6S" tabindex="0"><div class="wk6-card wk6-sk"><div class="skel"></div></div></div>
+        <div class="wk6-sc" id="wk6S" tabindex="0"><div class="wk6-card wk6-sk" aria-label="Cargando videos">${MARCA_CARGA}</div></div>
         <div class="wk6-navv"><button type="button" data-v6n="-1" aria-label="Video anterior">${FLECHA(0)}</button><button type="button" data-v6n="1" aria-label="Video siguiente">${FLECHA(180)}</button></div></section>`;
       const n = Object.values(S.cart || {}).reduce((a, i) => a + (i.c || 0), 0); const cd = $('#wk6Cd'); if (n && cd) { cd.textContent = n > 9 ? '9+' : n; cd.classList.remove('hide'); }
       const { vids, demo } = await cargar();
@@ -9584,10 +9622,48 @@ const WK_LEGAL = (() => {
       let ini = desdeId ? Math.max(0, vids.findIndex(v => v.id === desdeId)) : 0;
       sc.innerHTML = (demo ? `<div class="wk6-aviso">${ic('film', 'sm')} Aún no hay videos publicados: mira lo más pedido</div>` : '') + vids.map(tarjeta).join('');
       vids.forEach(v => { if (v.producto_id) { const fv = !!S.favs[v.producto_id]; const b = $(`.wk6-card[data-id="${CSS.escape(v.id)}"] [data-v6=fav]`, sc); if (b) { b.classList.toggle('on', fv); b.setAttribute('aria-pressed', fv); } } });
-      observar(sc);
-      if (ini) { const c = sc.querySelector(`.wk6-card[data-i="${ini}"]`); if (c) c.scrollIntoView(); }
+      F.modo3d = carrusel();
+      if (F.modo3d) { sc.classList.add('w6-3d'); medir(); irA(ini, true); }
+      else { observar(sc); if (ini) { const c = sc.querySelector(`.wk6-card[data-i="${ini}"]`); if (c) c.scrollIntoView(); } }
       if (!store.get('tour_wk6_feed_' + (S.user ? S.user.id : 'anon'))) setTimeout(() => { if (/^feed/.test(hashRuta())) Guias.iniciar('feed', true); }, 1400);
     }
+    /* ---------- carrusel 3D (computador): el video del centro y los vecinos girados a los lados ---------- */
+    const carrusel = () => matchMedia('(min-width:900px)').matches;
+    function medir() {
+      const sc = $('#wk6S'); if (!sc) return;
+      const fh = Math.max(320, sc.clientHeight - 40); const fw = Math.round(fh * 9 / 16);
+      sc.style.setProperty('--w6-fw', fw + 'px'); F.fw = fw;
+    }
+    function irA(i, sinAnim) {
+      const sc = $('#wk6S'); if (!sc) return; const cards = $$('.wk6-card[data-i]', sc); if (!cards.length) return;
+      i = Math.max(0, Math.min(cards.length - 1, i)); F.idx = i; const fw = F.fw || 480;
+      cards.forEach(c => {
+        const d = Number(c.dataset.i) - i; const a = Math.abs(d); const sg = Math.sign(d);
+        const x = a === 0 ? 0 : a === 1 ? fw * 1.04 : a === 2 ? fw * 1.75 : fw * 2.3;
+        const z = a === 0 ? 0 : a === 1 ? -300 : a === 2 ? -560 : -800;
+        const r = a === 0 ? 0 : a === 1 ? 38 : 50;
+        c.style.transform = `translateX(${sg * x}px) translateZ(${z}px) rotateY(${-sg * r}deg)`;
+        c.style.zIndex = String(10 - a); c.style.opacity = a > 2 ? '0' : a === 2 ? '.45' : '1';
+        c.classList.toggle('lado', a !== 0); c.classList.toggle('lejos', a > 2);
+        c.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
+        if (sinAnim) { c.style.transition = 'none'; requestAnimationFrame(() => { c.style.transition = ''; }); }
+      });
+      activar(cards[i]);
+    }
+    addEventListener('resize', debounce(() => {
+      if (!/^feed/.test(hashRuta()) || !$('#wk6S')) return;
+      if (carrusel() !== !!F.modo3d) { const id = F.act && F.act.dataset.id; vista($('#main'), id); return; }
+      if (F.modo3d) { medir(); irA(F.idx || 0, true); }
+    }, 200));
+    // arrastrar de lado a lado (mouse o dedo) y la rueda del mouse
+    const AR = { x0: null, dx: 0 };
+    document.addEventListener('pointerdown', e => { const sc = e.target.closest('.w6-3d'); if (!sc || e.target.closest('button,a,input,.wk6-18')) return; AR.x0 = e.clientX; AR.dx = 0; });
+    document.addEventListener('pointermove', e => { if (AR.x0 === null) return; AR.dx = e.clientX - AR.x0; });
+    document.addEventListener('pointerup', () => { if (AR.x0 === null) return; const dx = AR.dx; AR.x0 = null; if (Math.abs(dx) > 50) { AR.arrastro = true; setTimeout(() => { AR.arrastro = false; }, 60); irA((F.idx || 0) + (dx < 0 ? 1 : -1)); } });
+    let rueda = 0;
+    document.addEventListener('wheel', e => { if (!e.target.closest('.w6-3d')) return; e.preventDefault(); if (Date.now() - rueda < 550 || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 8) return; rueda = Date.now(); irA((F.idx || 0) + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); }, { passive: false });
+    // tocar un video de los lados lo trae al centro
+    document.addEventListener('click', e => { const c = e.target.closest('.w6-3d .wk6-card.lado'); if (!c) return; e.preventDefault(); e.stopPropagation(); if (!AR.arrastro) irA(Number(c.dataset.i)); }, true);
     function observar(sc) {
       if (F.io) F.io.disconnect();
       F.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .6) activar(e.target); }), { root: sc, threshold: [.6] });
@@ -9602,6 +9678,7 @@ const WK_LEGAL = (() => {
       const i = Number(card.dataset.i);
       $$('.wk6-card[data-i] video[src]').forEach(v => { const j = Number(v.closest('.wk6-card').dataset.i); if (Math.abs(j - i) > 1) { v.removeAttribute('src'); v.load(); } });
       const sig = $(`.wk6-card[data-i="${i + 1}"] video`); if (sig && !sig.getAttribute('src') && modo() !== 'ahorro') { sig.preload = 'metadata'; sig.src = sig.dataset.src; }
+      if (F.modo3d) { const ant = $(`.wk6-card[data-i="${i - 1}"] video`); if (ant && !ant.getAttribute('src') && !ant.getAttribute('poster') && modo() !== 'ahorro') { ant.preload = 'metadata'; ant.src = ant.dataset.src; } }
       const v = $('video', card); const vid = F.lista[i];
       clearTimeout(F.tm); F.tm = setTimeout(() => { if (F.act === card && vid && !vid.img) { V6.vis[vid.id] = (V6.vis[vid.id] || 0) + 1; programarEnvio(); } }, 3000);
       if (vid && vid.producto_id && !vid.precio) { const p = await producto(vid.producto_id); const pe = $(`.wk6-precio`, card); if (p && pe) { pe.innerHTML = (Number(p.precio_antes) > Number(p.precio) ? `<s>${pesos(p.precio_antes)}</s> ` : '') + pesos(p.precio); } }
@@ -9626,7 +9703,7 @@ const WK_LEGAL = (() => {
       V6.vis = {}; V6.com = {}; call('wk.video.contar', { vistas: vis, compartidos: com }).catch(() => { });
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) { enviar(); const v = F.act && $('video', F.act); if (v) v.pause(); } else if (F.act && /^feed/.test(hashRuta()) && modo() !== 'ahorro' && !$('.wk6-18', F.act)) reproducir(F.act); });
-    function salir() { if (F.io) { F.io.disconnect(); F.io = null; } if (F.act) { const v = $('video', F.act); if (v) v.pause(); } F.act = null; enviar(); }
+    function salir() { F.modo3d = false; if (F.io) { F.io.disconnect(); F.io = null; } if (F.act) { const v = $('video', F.act); if (v) v.pause(); } F.act = null; enviar(); }
     async function accion(b) {
       const card = b.closest('.wk6-card'); const vid = card && F.lista[Number(card.dataset.i)]; if (!vid) return;
       const a = b.dataset.v6;
@@ -9656,17 +9733,17 @@ const WK_LEGAL = (() => {
         catch (err) { toast(err.message, 'err'); }
       });
     }
-    function mover(d) { const sc = $('#wk6S'); if (!sc) return; const i = F.act ? Number(F.act.dataset.i) : 0; const n = $(`.wk6-card[data-i="${i + d}"]`, sc); if (n) n.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+    function mover(d) { if (F.modo3d) { irA((F.idx || 0) + d); return; } const sc = $('#wk6S'); if (!sc) return; const i = F.act ? Number(F.act.dataset.i) : 0; const n = $(`.wk6-card[data-i="${i + d}"]`, sc); if (n) n.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }
     document.addEventListener('click', ev => {
       const n = ev.target.closest('[data-v6n]'); if (n && n.closest('.wk6-feed-w')) { mover(Number(n.dataset.v6n)); return; }
       const b = ev.target.closest('[data-v6]'); if (b && b.closest('.wk6-feed-w')) { ev.preventDefault(); accion(b); }
     });
     document.addEventListener('keydown', ev => {
       if (!/^feed/.test(hashRuta()) || MODAL || TOUR.on || /input|textarea|select/i.test((ev.target.tagName || ''))) return;
-      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
-      if (!$('#wk6S') || !F.act) return; ev.preventDefault(); mover(ev.key === 'ArrowDown' ? 1 : -1);
+      const k = { ArrowDown: 1, ArrowUp: -1, ArrowRight: F.modo3d ? 1 : 0, ArrowLeft: F.modo3d ? -1 : 0 }[ev.key];
+      if (!k || !$('#wk6S') || !F.act) return; ev.preventDefault(); mover(k);
     });
-    return { vista, salir, modo, mover, F };
+    return { vista, salir, modo, mover, irA, F };
   })();
   V6.feed = Feed;
   ROUTES.push([/^feed(?:\/([\w-]+))?$/, (main, id) => { document.body.classList.add('wk6-feed'); Feed.vista(main, id); }]);
@@ -10038,6 +10115,7 @@ const WK_LEGAL = (() => {
       <div class="wk6-pref" id="wk6Vid"><b>Videos del inicio</b><div class="wk6-seg">${op('vid', 'auto', 'Automático', 'auto')}${op('vid', 'siempre', 'Siempre', 'auto')}${op('vid', 'ahorro', 'Ahorro de datos', 'auto')}</div><small class="mut">Automático: se reproducen solos con buena señal y se detienen con el ahorro de datos del celular.</small></div>
       <div class="wk6-pref" id="wk6Snd"><b>Sonido de avisos</b><div class="wk6-seg">${op('snd', 'wuaki', 'Wuaki', 'wuaki')}${op('snd', 'clasico', 'Clásico', 'wuaki')}${op('snd', 'silencio', 'Silencio', 'wuaki')}</div><div class="row wrap" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-ps="aviso">${ic('vol', 'sm')} Aviso</button><button class="btn sm ghost" data-ps="pedido">Pedido nuevo</button><button class="btn sm ghost" data-ps="mensaje">Mensaje</button><button class="btn sm ghost" data-ps="oferta">Oferta de domicilio</button></div></div>
       <div class="wk6-pref" id="wk6Tem"><b>Decoración de temporada</b><div class="wk6-seg">${op('deco', 'si', 'Activada', 'si')}${op('deco', 'no', 'Desactivada', 'si')}</div><small class="mut">${V6.tema ? 'Hoy: ' + esc(V6.tema.nombre) + '.' : 'Se activa sola en Navidad, Carnaval, Semana Santa y otras fechas.'}</small></div>
+      ${instalada() ? '' : `<div class="wk6-pref"><b>Instalar la app</b><small class="mut">Ábrela como cualquier aplicación, sin la barra del navegador.</small><button class="btn lime" data-w6inst style="align-self:flex-start">${ic('download', 'sm')} Instalar la app</button></div>`}
       <div class="wk6-pref" id="wk6Guias"><b>Guías paso a paso</b><div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div></div>
       <div class="wk6-pref"><b>Modo domiciliario</b>${r === 'repartidor' ? `<p class="mut" style="margin:4px 0 8px">Recibe solicitudes de tus negocios aliados y haz tus ofertas.</p><a class="btn lime" href="#/entregas">${ic('moto', 'sm')} Abrir modo domiciliario</a>` : `<p class="mut" style="margin:4px 0 8px">¿Haces domicilios en tu pueblo? Regístrate y vincúlate a los negocios con los que trabajas.</p><a class="btn" href="#/domiciliario">${ic('moto', 'sm')} Quiero ser domiciliario</a>`}</div>`;
     main.appendChild(sec);
@@ -10050,6 +10128,7 @@ const WK_LEGAL = (() => {
    * ===================================================================== */
   const Guias = (() => {
     const c1 = () => $('.wk6-card.on') || $('.wk6-card[data-i]');
+    const vis = (...q) => { for (const x of q) { const e = $(x); if (e && e.offsetParent !== null) return e; } return null; };
     const G = {
       feed: { t: 'El inicio con videos', x: '¡Zuum!', r: 'feed', pasos: [
         { r: 'feed', el: () => c1() && $('.wk6-media', c1()), x: '¡Zuum!', t: 'Desliza hacia arriba', d: 'Cada video es un producto de un negocio de tu pueblo. Desliza para ver el siguiente.' },
@@ -10057,11 +10136,13 @@ const WK_LEGAL = (() => {
         { r: 'feed', el: () => c1() && $('.wk6-quiero', c1()), x: '¡Ñam!', t: 'Lo quiero', d: 'Abre el producto con su precio real y lo agregas al carrito.' },
         { r: 'feed', el: () => c1() && ($('[data-v6=fav]', c1()) || $('[data-v6=share]', c1())), x: '¡Muak!', t: 'Favorito y compartir', d: 'Guárdalo para después o compártelo por WhatsApp.' },
         { r: 'feed', el: () => c1() && $('[data-v6=rep]', c1()), x: '¡Ojo!', t: 'Reportar', d: 'Si un video engaña o no es apropiado, repórtalo. El administrador lo revisa.' },
-        { r: 'feed', el: () => $('#bnav .wk6-mid'), x: '¡Pum!', t: 'Siempre vuelves aquí', d: 'El logo del centro te trae a los videos.' },
-        { r: 'feed', el: () => $('#bnav a[data-r=""]'), x: '¡Bip!', t: 'Explorar', d: 'Busca productos, categorías, ofertas y los estados de los negocios.' }] },
+        { r: 'feed', si: () => matchMedia('(min-width:900px)').matches, el: () => vis('.w6-3d .wk6-navv'), x: '¡Zas!', t: 'Pasa de video', d: 'Con las flechas, las flechas del teclado, la rueda del mouse o arrastrando de lado a lado. También puedes tocar un video de los lados.' },
+        { r: 'feed', el: () => vis('#bnav .wk6-mid', '#wk6Side a[data-r="feed"]'), x: '¡Pum!', t: 'Siempre vuelves aquí', d: 'El logo W (o "Inicio") te trae a los videos.' },
+        { r: 'feed', el: () => vis('#bnav a[data-r=""]', '#wk6Side a[data-r=""]'), x: '¡Bip!', t: 'Explorar', d: 'Busca productos, categorías, ofertas y negocios.' },
+        { r: 'feed', el: () => vis('#wk6Side a[data-r="ayuda"]', '#bnav a[data-r="cuenta"]'), x: '¡Ajá!', t: 'Repite las guías', d: 'En "Ayuda y guías" (menú) o en Mi cuenta vuelves a ver esta y las demás guías cuando quieras.' }] },
       explorar: { t: 'Explorar la vitrina', x: '¡Bip!', r: '', pasos: [
         { r: '', el: () => $('#topSearch') || $('#q'), x: '¡Bip!', t: 'Busca lo que necesitas', d: 'Escribe el producto o el negocio. Ej.: "pollo", "arroz", "droguería".' },
-        { r: '', el: () => $('.stories-top:not(.hide)'), x: '¡Plop!', t: 'Estados de 24 horas', d: 'Las novedades del día de cada negocio. Los nuevos tienen el círculo de color.' },
+        { r: '', si: () => !document.body.classList.contains('wk6-sin-estados'), el: () => vis('.stories-top:not(.hide)'), x: '¡Plop!', t: 'Estados de 24 horas', d: 'Las novedades del día de cada negocio. Los nuevos tienen el círculo de color.' },
         { r: '', el: () => $('#band'), x: '¡Zas!', t: 'Promociones', d: 'Las pautas de los negocios. Las pagadas dicen que son publicidad.' },
         { r: '', el: () => $('#depU:not(:empty)') || $('.atajos'), x: '¡Tin!', t: 'Categorías', d: 'Comidas, mercado, droguería, ropa y más.' },
         { r: '', el: () => $('.biz'), x: '¡Ding!', t: '¿Tienes negocio o moto?', d: 'Registra tu negocio o hazte domiciliario aliado.' }] },
@@ -10099,7 +10180,7 @@ const WK_LEGAL = (() => {
       if (g.antes && !g.antes()) return;
       const key = 'tour_wk6_' + k + '_' + (S.user ? S.user.id : 'anon');
       if (auto) store.set(key, '1');
-      tourIniciar(g.pasos, key);
+      tourIniciar(g.pasos.filter(p => !p.si || p.si()), key);
     }
     return { iniciar, lista, G };
   })();
@@ -10107,7 +10188,7 @@ const WK_LEGAL = (() => {
   // Final de las guías de V6: mensaje general (el de la app es para el dueño que publica su tienda)
   const _tourIr6 = tourIr;
   tourIr = async function (i) {
-    if (TOUR.on && /^tour_wk6_/.test(TOUR.key || '') && i >= TOUR.pasos.length) { tourFin(); popup({ title: '¡Guía terminada!', msg: 'Puedes repetirla cuando quieras en Cuenta → Guías.', type: 'ok', sound: 'exito' }); return; }
+    if (TOUR.on && /^tour_wk6_/.test(TOUR.key || '') && i >= TOUR.pasos.length) { tourFin(); popup({ title: '¡Guía terminada!', msg: 'Puedes repetirla cuando quieras en "Ayuda y guías" (menú) o en Mi cuenta.', type: 'ok', sound: 'exito' }); return; }
     return _tourIr6(i);
   };
 
@@ -10179,7 +10260,8 @@ const WK_LEGAL = (() => {
     a.innerHTML = `<div class="wk6-sh"><a href="#/feed" class="wk6-sb" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}: videos"><span class="logo wk">${WK_MARK}</span>${wkWord('wk6-sw')}</a>
         <button type="button" class="wk6-sx" data-side="mini" aria-label="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú" title="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú">${ic('menu')}</button></div>
       <form class="wk6-sq" role="search"><label class="sr" for="wk6Sq">Buscar</label>${ic('search', 'sm')}<input id="wk6Sq" type="search" placeholder="Buscar productos" autocomplete="off"></form>
-      <nav class="wk6-sn">${it.map(x => `<a href="#/${x[0]}" data-r="${x[0]}" title="${esc(x[2])}">${ic(x[1])}<span>${esc(x[2])}</span>${x[0] === 'carrito' && n ? `<i class="wk6-cnt">${n > 9 ? '9+' : n}</i>` : ''}</a>`).join('')}</nav>
+      <nav class="wk6-sn">${it.map(x => `<a href="#/${x[0]}" data-r="${x[0]}" title="${esc(x[2])}">${ic(x[1])}<span>${esc(x[2])}</span>${x[0] === 'carrito' && n ? `<i class="wk6-cnt">${n > 9 ? '9+' : n}</i>` : ''}</a>`).join('')}
+        <a href="#/ayuda" data-r="ayuda" title="Ayuda y guías">${ic('play')}<span>Ayuda y guías</span></a>${instalada() ? '' : `<a href="#" data-w6inst title="Instalar la app">${ic('download')}<span>Instalar la app</span></a>`}</nav>
       ${anon ? `<a class="btn lime wk6-sing" href="#/cuenta">${ic('login', 'sm')}<span>Ingresar</span></a>` : ''}
       <div class="wk6-sf"><a href="#/vender">Vende con nosotros</a>${safeUrl(S.cfg.TERMINOS_URL) ? `<a href="${esc(safeUrl(S.cfg.TERMINOS_URL))}" target="_blank" rel="noopener">Términos y condiciones</a>` : ''}<small>© ${new Date().getFullYear()} ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</small></div>`;
     const h = hashRuta(); $$('.wk6-sn a', a).forEach(x => x.classList.toggle('on', x.dataset.r === (h.split('/')[0] === 'feed' ? 'feed' : h)));
@@ -10205,6 +10287,75 @@ const WK_LEGAL = (() => {
   const _renderShell61 = renderShell;
   renderShell = function () { _renderShell61(); encabezado(); lateral(); flechaArriba(); };
   addEventListener('hashchange', () => { if ($('#wk6Side')) lateral(); });
+
+  /* =====================================================================
+   * 11. VERSIÓN 6.2: sin la fila de estados en Explorar, instalar la app
+   *     siempre a la mano y "Ayuda y guías" en el menú
+   * ===================================================================== */
+  /* ---------- estados: la fila de círculos de Explorar no se muestra (WK_Config ESTADOS_EXPLORAR = SI la devuelve) ---------- */
+  function estados() {
+    const off = !si('ESTADOS_EXPLORAR'); document.body.classList.toggle('wk6-sin-estados', off); return off;
+  }
+  const _navItems62 = navItems;
+  navItems = function () {
+    let it = _navItems62();
+    if (estados() && role() === 'vendedor') it = it.filter(x => x[0] !== 'mis-estados');
+    if (!it.some(x => x[0] === 'ayuda')) it = it.concat([['ayuda', 'play', 'Ayuda y guías']]);
+    return it;
+  };
+
+  /* ---------- instalar la app: si el navegador no ofrece el botón, se explica cómo ---------- */
+  const NAV = (() => { const u = navigator.userAgent; return /SamsungBrowser/i.test(u) ? 'samsung' : /Edg\//.test(u) ? 'edge' : /OPR\//.test(u) ? 'opera' : /Firefox\//.test(u) ? 'firefox' : /CriOS|Chrome\//.test(u) ? 'chrome' : /Safari\//.test(u) ? 'safari' : 'otro'; })();
+  const instalada = () => { try { return isStandalone(); } catch (e) { return false; } };
+  function pasosInstalar() {
+    const n = S.cfg.APP_NOMBRE || NOMBRE;
+    if (PLAT === 'ios') return NAV === 'safari' ? [['upload', 'Toca Compartir', 'El botón con la flecha hacia arriba, abajo en Safari.'], ['plus', 'Elige "Agregar a inicio"', 'Desliza la lista si no lo ves.'], ['check', 'Toca "Agregar"', `El ícono de ${n} queda en tu pantalla de inicio.`]]
+      : [['alert', 'Ábrela en Safari', 'En iPhone solo Safari instala apps web. Copia la dirección y pégala en Safari.']];
+    if (PLAT === 'android') return NAV === 'samsung' ? [['menu', 'Toca el menú ≡', 'Abajo a la derecha.'], ['plus', '"Agregar página a" → "Pantalla de inicio"', 'Confirma con "Agregar".']]
+      : [['menu', 'Toca el menú ⋮', 'Arriba a la derecha en Chrome.'], ['download', 'Elige "Instalar aplicación"', 'O "Agregar a la pantalla principal" → "Instalar".'], ['check', 'Confirma', `El ícono de ${n} queda en tu pantalla de inicio.`]];
+    if (NAV === 'edge') return [['menu', 'Toca el menú … de Edge', 'Arriba a la derecha.'], ['download', '"Aplicaciones" → "Instalar este sitio como aplicación"', 'Confirma con "Instalar".']];
+    if (NAV === 'firefox' || NAV === 'safari' || NAV === 'otro') return [['alert', 'Este navegador no instala apps web', `Abre ${location.host || 'la dirección'} en Chrome o Edge y vuelve a tocar "Instalar la app".`]];
+    return [['download', 'Mira la barra de direcciones', 'A la derecha aparece un ícono de pantalla con una flecha: tócalo y elige "Instalar".'], ['menu', 'Si no aparece: menú ⋮', '"Transmitir, guardar y compartir" → "Instalar página como app…".'], ['refresh', '¿La acabas de desinstalar?', 'Cierra todas las ventanas de la app, recarga esta página y vuelve a intentarlo.']];
+  }
+  function instalar() {
+    if (instalada()) return popup({ type: 'ok', title: 'Ya estás en la app instalada', msg: `Estás usando ${S.cfg.APP_NOMBRE || NOMBRE} como aplicación.` });
+    if (installEvt) {
+      installEvt.prompt();
+      installEvt.userChoice.then(ch => { installEvt = null; refreshInstallUI(); if (ch.outcome === 'accepted') toast('Instalando…'); }).catch(() => { });
+      return;
+    }
+    const n = S.cfg.APP_NOMBRE || NOMBRE;
+    openModal(mHead('Instalar ' + n, 'download') + `<div class="mb stack"><p class="mut" style="margin:0">El navegador no mostró su ventana de instalación (pasa, por ejemplo, después de desinstalarla). Hazlo a mano en un minuto:</p>
+      <ol class="steps">${pasosInstalar().map(x => `<li><span class="aj-i">${ic(x[0], 'sm')}</span><div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div></li>`).join('')}</ol>
+      <button class="btn pri block" data-close>Entendido</button></div>`, { centro: true });
+  }
+  V6.instalar = instalar;
+  const _openInstall6 = openInstall;
+  openInstall = function () { if (installEvt || (PLAT === 'ios' && NAV === 'safari' && !instalada())) return _openInstall6(); instalar(); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-w6inst]'); if (b) { e.preventDefault(); instalar(); } });
+
+  /* ---------- "Ayuda y guías": las guías con onomatopeyas arriba ---------- */
+  function seccionGuias(main) {
+    if ($('#wk6Ay', main)) return;
+    const sec = document.createElement('section'); sec.id = 'wk6Ay'; sec.className = 'card pad wk6-cu';
+    sec.innerHTML = `<h3>${ic('play', 'sm')} Guías paso a paso</h3><p class="mut" style="margin:-4px 0 4px">Te llevan por la app con globos de historieta: toca "Siguiente" en cada paso.</p>
+      <div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div>
+      ${instalada() ? '' : `<button class="btn lime" data-w6inst style="align-self:flex-start">${ic('download', 'sm')} Instalar la app</button>`}`;
+    const gl = $('.g-list', main); const ph = $('.page-h', main);
+    if (gl) gl.before(sec); else if (ph) ph.after(sec); else main.prepend(sec);
+    sec.style.marginBottom = '14px';
+    sec.addEventListener('click', e => { const g = e.target.closest('[data-guia]'); if (g) Guias.iniciar(g.dataset.guia); });
+  }
+  {
+    const r = ROUTES.find(x => x[0] && x[0].test && x[0].test('ayuda'));
+    if (r) { const f = r[1]; r[1] = function (main, ...a) { const x = f(main, ...a); Promise.resolve(x).then(() => seccionGuias(main)).catch(() => { }); return x; }; }
+  }
+
+  /* ---------- menú lateral y Cuenta: "Ayuda y guías" e "Instalar la app" ---------- */
+  const _renderShell62 = renderShell;
+  renderShell = function () {
+    estados(); _renderShell62();
+  };
 })();
 
 </script>
