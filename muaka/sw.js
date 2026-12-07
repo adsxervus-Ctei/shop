@@ -1,10 +1,10 @@
-/* La Wuaka · service worker
+/* Wuaki · service worker
    1) Permite instalar la app y abrirla sin conexión (red primero; si no hay internet, copia guardada).
    2) Muestra las notificaciones push (Firebase Cloud Messaging) aunque la app esté cerrada,
       y al tocarlas abre la app directamente en el pedido, la solicitud o la oferta.
    Las llamadas al servidor (Apps Script) nunca se guardan. */
-const CACHE = 'wuaka-v12';
-const SHELL = ['./', './index.html', './manifest.json', './config.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './badge-96.png', './apple-touch-icon.png'];
+const CACHE = 'wuaki-v13';
+const SHELL = ['./', './index.html', './manifest.json', './config.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './badge-96.png', './apple-touch-icon.png', './favicon.svg', './sonidos/wuaki_notificacion.mp3', './sonidos/wuaki_pedido_nuevo.mp3', './sonidos/wuaki_mensaje.mp3', './sonidos/wuaki_oferta_domiciliario.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -35,7 +35,7 @@ const VIB = { pedido: [90, 60, 90, 160, 220, 90, 220], aviso: [70, 50, 130] };
 self.addEventListener('push', e => {
   let d = {};
   try { const j = e.data ? e.data.json() : {}; d = j.data || j.notification || j || {}; }
-  catch (x) { d = { t: 'La Wuaka', b: e.data ? e.data.text() : '' }; }
+  catch (x) { d = { t: 'Wuaki', b: e.data ? e.data.text() : '' }; }
   const kind = d.k === 'pedido' ? 'pedido' : 'aviso';
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -44,7 +44,7 @@ self.addEventListener('push', e => {
     // Con la app abierta y a la vista, el aviso lo muestra la app (con el sonido de la app).
     // iPhone exige mostrar siempre la notificación del sistema.
     if (visible && !ES_IOS) return;
-    await self.registration.showNotification(d.t || 'La Wuaka', {
+    await self.registration.showNotification(d.t || 'Wuaki', {
       body: d.b || '',
       icon: 'icon-192.png',
       badge: 'badge-96.png',

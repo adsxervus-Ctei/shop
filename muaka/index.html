@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d5c63">
-<title>La Wuaka</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Wuaki: los negocios de tu pueblo en videos. Pide a domicilio o recoge en tienda en el Zode de Loba.">
+<meta property="og:title" content="Wuaki · Lo que conecta al Zode de Loba">
+<meta property="og:description" content="Los negocios de tu pueblo en videos. Pide a domicilio o recoge en tienda.">
+<meta property="og:image" content="compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Wuaki</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2090,9 +2097,195 @@ label.rcard:has(input:checked){border-color:var(--pri);box-shadow:0 0 0 2px var(
   .wk5-buscar .btn{padding:0 10px}
 }
 </style>
+<style id="wk-v6-css">
+/* =====================================================================
+ * WUAKI · MÓDULO V6 · estilos (feed, barra con logo, domiciliario, temporada)
+ * ===================================================================== */
+:root{--w6-noche:#062a2e;--w6-negro:#0b1214}
+/* ---------- onomatopeya ---------- */
+.burst{display:inline-block;font-weight:900;font-size:15px;letter-spacing:.3px;color:#14181b;background:var(--acc);padding:5px 12px 6px;border-radius:14px 14px 14px 4px;transform:rotate(-4deg);box-shadow:0 3px 0 #14181b;border:2px solid #14181b;white-space:nowrap}
+.burst.sm{font-size:12px;padding:3px 8px 4px;box-shadow:0 2px 0 #14181b}
+.burst.pop{animation:w6pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes w6pop{0%{transform:scale(.4) rotate(-14deg)}100%{transform:scale(1) rotate(-4deg)}}
+
+/* ---------- barra de abajo: el logo al centro ---------- */
+.bnav.wk6-bn a.wk6-mid{position:relative;color:var(--ink)}
+.bnav.wk6-bn .wk6-mid-in{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:17px;background:var(--acc);color:#14181b;box-shadow:0 6px 18px rgba(20,24,27,.25),0 0 0 4px var(--sur);transition:transform .2s}
+.bnav.wk6-bn .wk6-mid-in svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round}
+.bnav.wk6-bn .wk6-mid-in svg circle{fill:currentColor;stroke:none}
+.bnav.wk6-bn .wk6-mid.on .wk6-mid-in{transform:translateY(-2px) scale(1.04)}
+.bnav.wk6-bn .wk6-mid span:last-child{margin-top:2px}
+
+/* ---------- feed de videos ---------- */
+.wk6-feed-w{position:relative;max-width:460px;margin:12px auto;height:calc(100dvh - var(--head-h) - 40px);min-height:520px;border-radius:22px;overflow:hidden;background:#000;color:#fff}
+.wk6-sc{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+.wk6-sc::-webkit-scrollbar{display:none}
+.wk6-card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#05090a}
+.wk6-sk .skel{position:absolute;inset:0;border-radius:0;opacity:.25}
+.wk6-media,.wk6-media>*{position:absolute;inset:0;width:100%;height:100%}
+.wk6-media img,.wk6-media video{object-fit:cover}
+.wk6-card.img .wk6-po{object-fit:cover;filter:saturate(1.08)}
+.wk6-card.on .kb{animation:w6kb 9s ease-in-out infinite alternate}
+@keyframes w6kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-2%,-2%)}}
+.wk6-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
+.wk6-card.err .wk6-media::after{content:"Este video no está disponible ahora";position:absolute;inset:auto 0 50% 0;text-align:center;font-weight:700}
+.wk6-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:14px 14px 8px;padding-top:max(14px,env(safe-area-inset-top));pointer-events:none}
+.wk6-top>*{pointer-events:auto}
+.wk6-brand .wk-word{height:17px;color:#fff}
+.wk6-mun{display:inline-flex;gap:3px;align-items:center;font-size:12.5px;opacity:.9;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:99px}
+.wk6-mun:empty{display:none}
+.wk6-tb{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.32);color:#fff;backdrop-filter:blur(6px)}
+.wk6-dot{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--acc);color:#14181b;font:800 10.5px/17px var(--font);font-style:normal;text-align:center}
+.wk6-aviso{position:absolute;z-index:3;top:62px;left:50%;transform:translateX(-50%);font-size:12px;background:rgba(0,0,0,.5);padding:5px 11px;border-radius:99px;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.wk6-tag{position:absolute;z-index:2;top:64px;left:14px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:rgba(255,255,255,.92);color:#14181b;padding:3px 8px;border-radius:6px}
+.wk6-play{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
+.wk6-play .ic{width:34px;height:34px;fill:#fff}
+.wk6-info{position:absolute;z-index:2;left:0;right:74px;bottom:0;padding:0 14px 18px;display:flex;flex-direction:column;gap:5px}
+.wk6-store{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#fff;background:rgba(0,0,0,.35);padding:5px 11px;border-radius:99px;font-size:13.5px;backdrop-filter:blur(4px)}
+.wk6-pn{font-size:19px;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.wk6-desc{margin:0;font-size:14px;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wk6-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk6-precio{font-size:20px;font-weight:800;color:var(--acc)}
+.wk6-precio s{font-size:14px;color:#fff;opacity:.7;font-weight:500}
+.wk6-leg{font-size:11px;opacity:.78;line-height:1.35}
+.wk6-rail{position:absolute;z-index:2;right:8px;bottom:22px;display:flex;flex-direction:column;gap:14px}
+.wk6-rail button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;font-size:11px;font-weight:600;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.wk6-rail button .ic{width:44px;height:44px;padding:10px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.wk6-rail button.on .ic{color:#ff4d6d;fill:#ff4d6d}
+.wk6-rail button.pop .ic{animation:w6pop .5s}
+.wk6-18{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;background:rgba(5,9,10,.9);backdrop-filter:blur(14px)}
+.wk6-18 b{font-size:42px;color:var(--acc)}
+.wk6-vacio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center}
+.wk6-vacio h2{font-size:20px}
+/* en el celular: pantalla completa, sin encabezado ni pie */
+@media (max-width:899px){
+  body.wk6-feed .hd,body.wk6-feed .strip,body.wk6-feed .foot,body.wk6-feed #ubR{display:none!important}
+  body.wk6-feed main#main{padding:0!important;margin:0!important}
+  body.wk6-feed .wk6-feed-w{max-width:none;margin:0;border-radius:0;height:calc(100dvh - var(--bnav-h) - var(--safe-b))}
+  body.wk6-feed .bnav{background:#05090a;border-top-color:#1b2528;color:#cfd6d8}
+  body.wk6-feed .bnav a.on{color:var(--acc)}
+  body.wk6-feed .bnav.wk6-bn .wk6-mid-in{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 4px #05090a}
+}
+
+/* ---------- avisos legales cortos ---------- */
+.wk6-legal{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--pri-l);color:var(--ink-2);font-size:13px;line-height:1.4}
+.wk6-legal .ic{color:var(--pri);margin-top:1px}
+
+/* ---------- checkout: propuesta de domicilio ---------- */
+.wk6-ofb{margin-top:8px}
+.wk6-ofv{display:flex;align-items:center;gap:8px;max-width:280px}
+.wk6-ofv button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sur);font-size:22px;font-weight:700;cursor:pointer}
+.wk6-ofv input{flex:1;height:44px;text-align:center;font-size:20px;font-weight:800;border-radius:12px;border:2px solid var(--acc);background:#fbffe9}
+
+/* ---------- buscando domiciliario (estilo inDrive) ---------- */
+.wk6-bus{position:fixed;inset:0;z-index:58;background:rgba(6,42,46,.6);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.wk6-bus-in{position:relative;width:min(520px,100%);max-height:94dvh;overflow:auto;background:var(--w6-negro);color:#fff;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + var(--safe-b));text-align:center;animation:w6sube .35s ease}
+@keyframes w6sube{from{transform:translateY(40px);opacity:0}}
+.wk6-bus .wk6-x{position:absolute;right:10px;top:10px;color:#fff}
+.wk6-radar{position:relative;width:120px;height:120px;margin:6px auto 10px;display:grid;place-items:center}
+.wk6-radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:w6radar 2.4s ease-out infinite}
+.wk6-radar i:nth-child(2){animation-delay:.8s}.wk6-radar i:nth-child(3){animation-delay:1.6s}
+@keyframes w6radar{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.2);opacity:0}}
+.wk6-radar span{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#14181b;display:grid;place-items:center}
+.wk6-bus h2{font-size:21px}
+.wk6-cod{margin:2px 0 10px;opacity:.7}
+.wk6-tipb{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px;min-height:74px}
+.wk6-tipb p{margin:0;font-size:14px;opacity:.9}
+.wk6-val{background:#152024;border-radius:16px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.wk6-val b{font-size:28px;color:var(--acc)}
+.wk6-ofs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;text-align:left}
+.wk6-of{display:flex;align-items:center;gap:10px;background:#152024;border:1px solid #23343a;border-radius:14px;padding:10px 12px;animation:w6sube .3s ease}
+.wk6-of small{display:block;opacity:.7}
+.wk6-av{width:38px;height:38px;border-radius:50%;background:#23343a;display:grid;place-items:center}
+.wk6-pr{font-weight:800;color:var(--acc);font-size:16px}
+.wk6-nada{text-align:center;margin:6px 0}
+.wk6-ok{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--acc);padding:10px}
+.wk6-ok span{color:#fff;opacity:.85}
+
+/* ---------- modo domiciliario (oscuro + lima) ---------- */
+body.wk6-domi{background:var(--w6-negro)}
+body.wk6-domi main#main{color:#e9eef0}
+body.wk6-domi .page-h h1{color:#fff}
+body.wk6-domi .card{background:#121c1f;border-color:#23343a;color:#e9eef0}
+body.wk6-domi .chip{background:#152024;color:#cfd6d8;border-color:#23343a}
+body.wk6-domi .chip.on{background:var(--acc);color:#14181b}
+body.wk6-domi .mut{color:#9aa7ab}
+.wk6-dp{background:#0f191c;border:1px solid #23343a;border-radius:18px;padding:14px;margin:0 0 14px;color:#e9eef0}
+.wk6-dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk6-dh small{display:block;opacity:.75}
+.wk6-dlogo{width:40px;height:40px;border-radius:12px;background:var(--acc);color:#14181b;display:grid;place-items:center}
+.wk6-dlogo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round}
+.wk6-dlogo svg circle{fill:currentColor;stroke:none}
+.wk6-dt{display:flex;align-items:center;gap:6px;font-size:15px;margin:14px 0 8px}
+.wk6-sol{background:#152024;border:1px solid #23343a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;animation:w6sube .3s ease}
+.wk6-eleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#1f3a12,#152024);border:1px solid var(--acc)}
+.wk6-eleg small{display:block;opacity:.8}
+.wk6-dnote{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;opacity:.8;margin:12px 0 0}
+.wk6-mn{padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* ---------- videos del negocio y revisión ---------- */
+.wk6-vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.wk6-vc{overflow:hidden}
+.wk6-vth{position:relative;aspect-ratio:9/12;background:#0b1214;display:grid;place-items:center;color:#cfd6d8}
+.wk6-vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk6-vth .badge{position:absolute;left:8px;top:8px}
+.wk6-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:99px;display:flex;gap:4px;align-items:center}
+.wk6-prev{position:relative;aspect-ratio:9/16;max-height:70vh;margin:0 auto;background:#000;border-radius:12px;overflow:hidden}
+.wk6-prev iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wk6-prog{position:relative;height:30px;border-radius:10px;background:var(--sur-2);overflow:hidden;margin-top:8px}
+.wk6-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .3s}
+.wk6-prog span{position:relative;display:block;padding:5px 10px;font-size:12.5px;font-weight:600}
+.wk6-chk{margin:0;padding-left:18px;font-size:13.5px}
+.wk6-gh .ic{color:var(--pri)}
+.wk6-op{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+
+/* ---------- Cuenta: preferencias y guías ---------- */
+.wk6-cu{margin-top:14px;display:flex;flex-direction:column;gap:14px}
+.wk6-cu h3{display:flex;gap:6px;align-items:center}
+.wk6-pref{display:flex;flex-direction:column;gap:6px}
+.wk6-seg{display:flex;flex-wrap:wrap;gap:6px}
+.wk6-seg-o input{position:absolute;opacity:0;pointer-events:none}
+.wk6-seg-o span{display:inline-block;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--sur);cursor:pointer;font-weight:600;font-size:13.5px}
+.wk6-seg-o input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wk6-seg-o input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent)}
+.wk6-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.wk6-gb{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--sur);cursor:pointer;text-align:left;font-weight:650}
+.wk6-gb:hover{border-color:var(--pri)}
+
+/* ---------- temporada ---------- */
+.wk6-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:45}
+.hd{position:sticky}
+.wk6-deco{position:absolute;left:0;right:0;bottom:-14px;height:22px;pointer-events:none;z-index:1}
+.wk6-deco svg{width:100%;height:100%;display:block}
+.wk6-deco .b{animation:w6luz 1.6s ease-in-out infinite}
+.wk6-deco .b1{animation-delay:.5s}.wk6-deco .b2{animation-delay:1s}
+@keyframes w6luz{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.35;filter:none}}
+.wk6-deco-faroles .b{animation-duration:2.6s}
+.wk6-deco-banderines,.wk6-deco-carnaval{bottom:-20px;height:24px}
+.wk6-deco-morado,.wk6-deco-rosa,.wk6-deco-azul,.wk6-deco-naranja,.wk6-deco-tricolor{bottom:0;height:4px}
+.wk6-deco-morado{background:linear-gradient(90deg,#4b1d6b,#7b3fa0,#4b1d6b)}
+.wk6-deco-rosa{background:linear-gradient(90deg,#ff8fb1,#ff5c8a,#ffc2dc)}
+.wk6-deco-azul{background:linear-gradient(90deg,#0d3b66,#1d4ed8,#0d3b66)}
+.wk6-deco-naranja{background:linear-gradient(90deg,#ff8a00,#7b2cbf,#ff8a00)}
+.wk6-deco-tricolor{height:6px;background:linear-gradient(180deg,#fcd116 0 50%,#003893 50% 75%,#ce1126 75%)}
+@media (prefers-reduced-motion:reduce){.wk6-deco .b,.wk6-card.on .kb,.wk6-radar i,.burst.pop{animation:none}}
+@media (max-width:899px){body.wk6-feed .wk6-deco{display:none}}
+/* ajustes del modo domiciliario en pantallas pequeñas */
+.wk6-dh .grow{min-width:140px}
+.wk6-dh .grow b{display:block;white-space:nowrap}
+body.wk6-domi .dispo em,body.wk6-domi .sw em{color:#e9eef0}
+body.wk6-domi .page-h .sw{background:#152024;border-color:#23343a}
+@media (max-width:560px){.wk6-dh>.btn{flex:1 1 40%;justify-content:center}}
+.wk6-eleg{display:grid;grid-template-columns:1fr;gap:8px}
+.wk6-eleg .burst{justify-self:start}
+.wk6-eleg .btn{justify-content:center}
+@media (min-width:600px){.wk6-eleg{grid-template-columns:auto 1fr auto;align-items:center}}
+body[data-wk6-tema] .wk6-feed-w{margin-top:30px}
+body[data-wk6-tema=""] .wk6-feed-w{margin-top:12px}
+</style>
 </head>
 <body>
-<div id="pre" role="status" aria-label="Cargando"><div class="pre-b"><div class="wk-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18 L21 47 L32 25 L43 47 L54 18"/><circle cx="32" cy="54" r="4"/></svg></div><svg class="wk-word pre-w wk-anim" viewBox="-1 -1 388.0 42" role="img" aria-label="La Wuaka"><g fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path class="" style="--i:0" pathLength="1" d="M3.1 3.1V36.9H27.9"/><path class="" style="--i:1" pathLength="1" d="M41.1 36.9L61.0 3.1L80.9 36.9"/><path class="" style="--i:2" pathLength="1" d="M50.3 27H71.7"/><path class="" style="--i:3" pathLength="1" d="M106.1 3.1L120.5 36.9L137.0 12L153.5 36.9L167.9 3.1"/><path class="" style="--i:4" pathLength="1" d="M181.1 3.1V20.0A16.9 16.9 0 0 0 214.9 20.0V3.1"/><path class="ac" style="--i:5" pathLength="1" d="M231.9 2.1Q219.0 20 231.9 37.9"/><path class="ac lam" style="--i:6" pathLength="1" d="M243.1 27.6L256.0 3.1L268.9 27.6"/><circle class="dot" style="--i:6" cx="256.0" cy="35.6" r="3.3"/><path class="ac" style="--i:7" pathLength="1" d="M280.1 2.1Q293.0 20 280.1 37.9"/><path class="" style="--i:8" pathLength="1" d="M297.1 3.1V36.9"/><path class="" style="--i:9" pathLength="1" d="M329.9 3.1L300.1 20L329.9 36.9"/><path class="" style="--i:10" pathLength="1" d="M343.1 36.9L363.0 3.1L382.9 36.9"/><path class="" style="--i:11" pathLength="1" d="M352.3 27H373.7"/></g></svg><div class="pre-s">Lo que conecta al Zode de Loba</div><div class="pre-bar"><i></i></div></div></div><script>window.__pre0 = performance.now();</script>
+<div id="pre" role="status" aria-label="Cargando"><div class="pre-b"><div class="wk-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18 L21 47 L32 25 L43 47 L54 18"/><circle cx="32" cy="54" r="4"/></svg></div><svg class="wk-word pre-w wk-anim" viewBox="-1 -1 247.2 42" role="img" aria-label="Wuaki"><g fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path class="" style="--i:0" pathLength="1" d="M3.1 3.1L17.5 36.9L34.0 12L50.5 36.9L64.9 3.1"/><path class="" style="--i:1" pathLength="1" d="M78.1 3.1V20.0A16.9 16.9 0 0 0 111.9 20.0V3.1"/><path class="ac" style="--i:2" pathLength="1" d="M128.9 2.1Q116.0 20 128.9 37.9"/><path class="ac lam" style="--i:3" pathLength="1" d="M140.1 27.6L153.0 3.1L165.9 27.6"/><circle class="dot" style="--i:3" cx="153.0" cy="35.6" r="3.3"/><path class="ac" style="--i:4" pathLength="1" d="M177.1 2.1Q190.0 20 177.1 37.9"/><path class="" style="--i:5" pathLength="1" d="M194.1 3.1V36.9"/><path class="" style="--i:6" pathLength="1" d="M226.9 3.1L197.1 20L226.9 36.9"/><path class="" style="--i:7" pathLength="1" d="M243.1 3.1V36.9"/></g></svg><div class="pre-s">Lo que conecta al Zode de Loba</div><div class="pre-bar"><i></i></div></div></div><script>window.__pre0 = performance.now();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
@@ -2559,7 +2752,7 @@ function applyTheme() {
   const css = document.documentElement.style;
   if (/^#[0-9a-f]{6}$/i.test(S.cfg.COLOR_PRIMARIO || '')) { css.setProperty('--pri', S.cfg.COLOR_PRIMARIO); const tc = $('meta[name=theme-color]'); if (tc) tc.content = S.cfg.COLOR_PRIMARIO; }
   if (/^#[0-9a-f]{6}$/i.test(S.cfg.COLOR_ACENTO || '')) css.setProperty('--acc', S.cfg.COLOR_ACENTO);
-  document.title = S.cfg.APP_NOMBRE || 'La Wuaka';
+  document.title = S.cfg.APP_NOMBRE || 'Wuaki';
 }
 async function reboot(go) {
   try { applyBoot(await call('boot', {})); } catch (e) { toast(e.message, 'err'); }
@@ -2592,7 +2785,7 @@ function navItems() {
 const cfgList = k => String(S.cfg[k] || '').split(',').map(s => s.trim()).filter(Boolean);
 const pedidosRuta = () => staffish() ? 'compras' : 'pedidos';
 function renderShell() {
-  const name = S.cfg.APP_NOMBRE || 'La Wuaka'; const parts = name.split(' ');
+  const name = S.cfg.APP_NOMBRE || 'Wuaki'; const parts = name.split(' ');
   $('#brandName').innerHTML = parts.length > 1 ? esc(parts[0]) + ' <em>' + esc(parts.slice(1).join(' ')) + '</em>' : '<em>' + esc(name) + '</em>';
   $('#brandTag').textContent = S.cfg.APP_ESLOGAN || '';
   const logo = safeUrl(S.cfg.LOGO_URL);
@@ -2630,7 +2823,7 @@ function renderShell() {
   if (esAdm()) refreshSolCount();
 }
 function footerHtml() {
-  const c = S.cfg; const name = c.APP_NOMBRE || 'La Wuaka'; const sup = wa(c.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + name); const terms = safeUrl(c.TERMINOS_URL);
+  const c = S.cfg; const name = c.APP_NOMBRE || 'Wuaki'; const sup = wa(c.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + name); const terms = safeUrl(c.TERMINOS_URL);
   const parts = name.split(' ');
   return `<div class="wrapw foot-in">
     <div><a class="brand" href="#/">${!safeUrl(c.LOGO_URL) && esWuaka() ? `<span class="logo wk">${WK_MARK}</span><span class="b-t"><b>${wkWord('hdr')}</b></span>` : `<span class="logo">${safeUrl(c.LOGO_URL) ? `<img src="${esc(safeUrl(c.LOGO_URL))}" alt="">` : ic('store')}</span><span class="b-t"><b>${parts.length > 1 ? esc(parts[0]) + ' <em>' + esc(parts.slice(1).join(' ')) + '</em>' : esc(name)}</b></span>`}</a>
@@ -2832,7 +3025,7 @@ function slideHtml(b, i, n) {
   const col = b.color || SLIDE_COLORS[i % SLIDE_COLORS.length];
   return `<div class="slide ${b.img || b.vid ? 'has-img' : ''} ${b.solo ? 'img-only' : ''} ${i ? '' : 'on'}" ${b.solo && b.href ? `data-act="cta" data-href="${esc(b.href)}"` : ''} data-color="${esc(col)}" style="--sc:${esc(col)}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${n}" ${i ? 'aria-hidden="true"' : ''}>
     ${b.vid ? `<video class="sl-bg" src="${esc(b.vid)}" ${b.img ? `poster="${esc(b.img)}"` : ''} muted loop playsinline preload="${i ? 'none' : 'metadata'}" ${reduceMotion() ? '' : 'autoplay'} aria-hidden="true"></video>${b.audio ? `<span class="vsnd" role="button" tabindex="0" data-act="vsnd" aria-label="Activar sonido">${ic('mute', 'sm')}</span>` : ''}` : b.img ? `<img class="sl-bg" src="${esc(b.img)}" alt="" ${i ? 'loading="lazy"' : ''} referrerpolicy="no-referrer">` : `<span class="sl-deco" aria-hidden="true">${ic(['bag', 'tag', 'moto', 'store', 'heart'][i % 5])}</span>`}
-    <div class="sl-tx"><span class="sl-k">${esc(S.cfg.APP_NOMBRE || 'La Wuaka')}</span><h2>${esc(b.t)}</h2>${b.s ? `<p>${esc(b.s)}</p>` : ''}${b.cta && b.href ? `<button class="btn lime" data-act="cta" data-href="${esc(b.href)}">${esc(b.cta)} ${ic('chevr', 'sm')}</button>` : ''}</div></div>`;
+    <div class="sl-tx"><span class="sl-k">${esc(S.cfg.APP_NOMBRE || 'Wuaki')}</span><h2>${esc(b.t)}</h2>${b.s ? `<p>${esc(b.s)}</p>` : ''}${b.cta && b.href ? `<button class="btn lime" data-act="cta" data-href="${esc(b.href)}">${esc(b.cta)} ${ic('chevr', 'sm')}</button>` : ''}</div></div>`;
 }
 function promoHtml(p) {
   const col = p.color || '#14181b';
@@ -2934,7 +3127,7 @@ function renderRecent() {
 
 /* ---------- portada ---------- */
 function vHome(main) {
-  const bs = banners(); const ps = promos(); const name = S.cfg.APP_NOMBRE || 'La Wuaka';
+  const bs = banners(); const ps = promos(); const name = S.cfg.APP_NOMBRE || 'Wuaki';
   const sup = wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, quiero ser domiciliario en ' + name);
   main.innerHTML = `
   ${S.setup ? `<div class="wrapw"><div class="banner b-warn" style="margin-top:14px">${ic('alert')} Falta la instalación inicial: abre el editor de Apps Script y ejecuta <b>instalar()</b>.</div></div>` : ''}
@@ -3013,7 +3206,7 @@ function vHistorial(main) {
   if (S.hist.length) renderStatic($('#hList'), 'Productos', S.hist, prodCard);
 }
 function vVender(main) {
-  const name = S.cfg.APP_NOMBRE || 'La Wuaka'; const sup = wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, quiero registrar mi negocio en ' + name);
+  const name = S.cfg.APP_NOMBRE || 'Wuaki'; const sup = wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, quiero registrar mi negocio en ' + name);
   const abierta = String(S.cfg.SOLICITUD_TIENDA || '').toUpperCase() === 'SI';
   const steps = [['file', 'Envía tu solicitud', 'Llena los datos de tu negocio en 2 minutos.'], ['check', 'Te activamos', 'Revisamos y activamos tu vitrina.'], ['bag', 'Sube tus productos', 'Fotos, precios, inventario y ofertas desde tu celular.'], ['moto', 'Recibe pedidos', 'Te avisamos al instante; tú o un domiciliario entregan.']];
   const perks = [['chart', 'Panel de venta y posventa', 'Ventas del día, pedidos por estado, clientes y lo más vendido.'], ['layers', 'Inventario organizado', 'Productos, existencias y alertas de inventario bajo según tu negocio.'], ['percent', 'Cupones y ofertas', 'Emite cupones y aparece en Súper ofertas; avisamos a todo el pueblo.'], ['moto', 'Domicilios con mapa', 'Tu domiciliario o los de la plataforma, con seguimiento en vivo.'], ['bell', 'Avisos al instante', 'Cada pedido suena con el tono de Muaka, aunque la app esté cerrada.'], ['star', 'Reseñas de los vecinos', 'Las mejores tiendas salen primero.']];
@@ -3053,7 +3246,7 @@ async function vTienda(main, id) {
   try { t = await call('get', { e: 'Tiendas', id }); } catch (e) { main.innerHTML = `<div class="empty">${ic('store')}<p>${esc(e.message)}</p><a class="btn" href="#/tiendas">Ver tiendas</a></div>`; return; }
   if (location.hash !== '#/t/' + id) return;
   const cover = safeUrl(t.portada);
-  const w = wa(t.whatsapp, 'Hola, te escribo desde ' + (S.cfg.APP_NOMBRE || 'La Wuaka'));
+  const w = wa(t.whatsapp, 'Hola, te escribo desde ' + (S.cfg.APP_NOMBRE || 'Wuaki'));
   main.innerHTML = `<div class="store-band pat"><section class="store-hero"><div class="cover" ${cover ? `style="background-image:url('${esc(cover)}')"` : ''}></div>
     <div class="info"><div class="slogo">${safeUrl(t.logo) ? imgTag(t.logo, t.nombre) : esc(initials(t.nombre))}</div>
       <div class="grow" style="padding-top:10px"><h1 style="font-size:22px">${esc(t.nombre)}</h1>
@@ -3956,13 +4149,13 @@ function bindAuth(root) {
 }
 function vCuenta(main) {
   if (!S.user) {
-    main.innerHTML = `<div class="card pad" style="max-width:460px;margin:10px auto"><h2 style="margin-bottom:12px">Ingresa a ${esc(S.cfg.APP_NOMBRE || 'La Wuaka')}</h2><div id="authBody">${authHtml('login')}</div></div>`;
+    main.innerHTML = `<div class="card pad" style="max-width:460px;margin:10px auto"><h2 style="margin-bottom:12px">Ingresa a ${esc(S.cfg.APP_NOMBRE || 'Wuaki')}</h2><div id="authBody">${authHtml('login')}</div></div>`;
     S.after = undefined; bindAuth($('#authBody')); return;
   }
   const u = S.user; const um = S.meta.Usuarios;
   const pf = ['foto', 'nombre', 'telefono', 'bio', 'municipio_id', 'direccion', 'zona_id', 'ubicacion', 'promos'].concat(u.rol === 'repartidor' ? ['vehiculo', 'placa'] : []).map(k => ({ municipio_id: { k: 'municipio_id', t: 'ref', ref: 'Municipios', l: 'Mi municipio', hint: 'La app te muestra primero los negocios de tu municipio.' }, placa: { k: 'placa', t: 'text', l: 'Placa del vehículo', max: 12, hint: 'El cliente y la tienda la ven al asignarte un pedido.' }, nombre: { k: 'nombre', t: 'text', l: 'Nombre completo', req: 1, max: 80 }, telefono: { k: 'telefono', t: 'tel', l: 'Teléfono' }, direccion: { k: 'direccion', t: 'text', l: 'Dirección', max: 160 }, zona_id: { k: 'zona_id', t: 'ref', ref: 'Zonas', l: 'Zona' }, ubicacion: { k: 'ubicacion', t: 'geo', l: 'Mi casa en el mapa', hint: 'Se usa para tus domicilios. Puedes cambiarla en cada pedido.' }, promos: { k: 'promos', t: 'bool', l: 'Recibir ofertas y novedades del pueblo' }, foto: { k: 'foto', t: 'img', l: 'Mi foto de perfil' }, bio: { k: 'bio', t: 'textarea', l: u.rol === 'vendedor' ? 'Sobre mí (dueño del negocio)' : 'Sobre mí', max: 300, hint: 'Una frase corta: quién eres y qué haces. Es tu perfil personal, distinto del logo de la tienda.' }, vehiculo: { k: 'vehiculo', t: 'sel', l: 'Mi vehículo de reparto', req: 1, opts: ['moto', 'carro', 'camion', 'lancha'], hint: 'Así aparece en el mapa que ve el cliente.' } }[k]));
   const canReq = u.rol === 'cliente' && String(S.cfg.SOLICITUD_TIENDA || '').toUpperCase() === 'SI';
-  const sup = wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + (S.cfg.APP_NOMBRE || 'La Wuaka'));
+  const sup = wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + (S.cfg.APP_NOMBRE || 'Wuaki'));
   main.innerHTML = `${perfilHero(u)}
     <div class="cols acc-cols">
       <div class="card pad acc-dat"><h3 style="margin-bottom:12px">Mis datos</h3><div id="pfForm">${formHtml(um || {}, Object.assign({}, u, { promos: u.promos !== false, vehiculo: u.vehiculo || 'moto' }), false, { fields: pf, noCancel: true, okLabel: 'Guardar datos' })}</div></div>
@@ -3972,7 +4165,7 @@ function vCuenta(main) {
       <div class="card pad"><h3 style="margin-bottom:12px">${ic('lock', 'sm')} Cambiar contraseña</h3>
         <form class="stack" id="pwForm" novalidate>${pwInput('pA', 'actual', 'current-password', 'Contraseña actual')}${pwInput('pN', 'nueva', 'new-password', 'Nueva contraseña')}<small class="hint" style="margin-top:-6px">Mínimo 8 caracteres, con letras y números.</small><button class="btn pri" type="submit">${ic('check')} Cambiar contraseña</button></form></div>
     </div>
-    ${canReq ? `<div class="card pad" style="margin-top:14px"><h3>${ic('store', 'sm')} ¿Tienes un negocio? Ábrelo en ${esc(S.cfg.APP_NOMBRE || 'La Wuaka')}</h3><p class="mut">Envía la solicitud; el administrador la revisará y activará tu panel de vendedor.</p><div id="stForm"><button class="btn acc" data-act="req-store">${ic('plus')} Solicitar mi tienda</button></div></div>` : ''}
+    ${canReq ? `<div class="card pad" style="margin-top:14px"><h3>${ic('store', 'sm')} ¿Tienes un negocio? Ábrelo en ${esc(S.cfg.APP_NOMBRE || 'Wuaki')}</h3><p class="mut">Envía la solicitud; el administrador la revisará y activará tu panel de vendedor.</p><div id="stForm"><button class="btn acc" data-act="req-store">${ic('plus')} Solicitar mi tienda</button></div></div>` : ''}
     ${sup || S.cfg.EMAIL_SOPORTE ? `<div class="card pad row wrap" style="margin-top:14px"><b class="grow">¿Necesitas ayuda?</b>${sup ? `<a class="btn" href="${esc(sup)}" target="_blank" rel="noopener">${ic('chat')} WhatsApp soporte</a>` : ''}${S.cfg.EMAIL_SOPORTE ? `<a class="btn" href="mailto:${esc(S.cfg.EMAIL_SOPORTE)}">${ic('mail')} Correo</a>` : ''}</div>` : ''}`;
   herramientasCargar();
   $('#pushBox').addEventListener('change', e => { if (e.target.id !== 'swSnd') return; AUD.on = e.target.checked; store.set('snd', AUD.on ? '1' : '0'); if (AUD.on) { audUnlock(); setTimeout(() => sonar('aviso'), 120); } });
@@ -4907,7 +5100,7 @@ function maybeOfferInstall() {
   store.set('installAsk', String(Date.now())); openInstall();
 }
 function openInstall() {
-  const name = S.cfg.APP_NOMBRE || 'La Wuaka'; const ios = PLAT === 'ios' && !installEvt;
+  const name = S.cfg.APP_NOMBRE || 'Wuaki'; const ios = PLAT === 'ios' && !installEvt;
   const box = openModal(`<div class="inst">
     <div class="inst-h"><img src="icon-192.png" alt="" width="72" height="72"><div><h3>${esc(name)}</h3><small>${esc(S.cfg.APP_ESLOGAN || 'Compra local')}</small>
       <div class="inst-meta"><span>${ic('shield', 'sm')} Segura</span><span>${ic('download', 'sm')} Menos de 1 MB</span><span>${ic('check', 'sm')} Gratis</span></div></div>
@@ -5234,7 +5427,7 @@ function equipoForm(m) {
   });
 }
 function credDlg(nombre, usuario, clave, tel, id) {
-  const app = S.cfg.APP_NOMBRE || 'La Wuaka';
+  const app = S.cfg.APP_NOMBRE || 'Wuaki';
   const txt = `Hola ${nombre.split(' ')[0]}, ya tienes acceso a ${app}.\nUsuario: ${usuario}\nContraseña: ${clave}\nEntra aquí: ${location.href.split('#')[0]}\nCámbiala en Mi cuenta al ingresar.`;
   const box = openModal(mHead('Acceso de ' + nombre, 'lock') + `<div class="mb stack"><div class="cred"><div>Usuario: <code>${esc(usuario)}</code></div><div style="margin-top:6px">Contraseña: <code>${esc(clave)}</code></div></div>
     <p class="mut" style="margin:0;font-size:13.5px">Esta contraseña sólo se muestra ahora. Envíasela por WhatsApp; al entrar puede cambiarla en Mi cuenta.</p>${/@/.test(usuario) ? `<div class="banner b-ok" style="margin:0">${ic('mail')} <div>También le llegó un correo a <b>${esc(usuario)}</b> con su usuario, su contraseña y el enlace de la app.</div></div>` : ''}
@@ -5703,11 +5896,11 @@ function mediaUrl(v) {
   return '';
 }
 
-/** Logotipo «LA WU(Λ)KA»: trazo monolínea con terminales redondas, igual que la W del ícono; la Λ lleva el punto. */
+/** Logotipo «WU(Λ)KI»: trazo monolínea con terminales redondas, igual que la W del ícono; la Λ lleva el punto. */
 function wkWord(cls) {
-  return `<svg class="wk-word ${cls || ''}" viewBox="-1 -1 388.0 42" role="img" aria-label="La Wuaka"><g fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path class="" style="--i:0" pathLength="1" d="M3.1 3.1V36.9H27.9"/><path class="" style="--i:1" pathLength="1" d="M41.1 36.9L61.0 3.1L80.9 36.9"/><path class="" style="--i:2" pathLength="1" d="M50.3 27H71.7"/><path class="" style="--i:3" pathLength="1" d="M106.1 3.1L120.5 36.9L137.0 12L153.5 36.9L167.9 3.1"/><path class="" style="--i:4" pathLength="1" d="M181.1 3.1V20.0A16.9 16.9 0 0 0 214.9 20.0V3.1"/><path class="ac" style="--i:5" pathLength="1" d="M231.9 2.1Q219.0 20 231.9 37.9"/><path class="ac lam" style="--i:6" pathLength="1" d="M243.1 27.6L256.0 3.1L268.9 27.6"/><circle class="dot" style="--i:6" cx="256.0" cy="35.6" r="3.3"/><path class="ac" style="--i:7" pathLength="1" d="M280.1 2.1Q293.0 20 280.1 37.9"/><path class="" style="--i:8" pathLength="1" d="M297.1 3.1V36.9"/><path class="" style="--i:9" pathLength="1" d="M329.9 3.1L300.1 20L329.9 36.9"/><path class="" style="--i:10" pathLength="1" d="M343.1 36.9L363.0 3.1L382.9 36.9"/><path class="" style="--i:11" pathLength="1" d="M352.3 27H373.7"/></g></svg>`;
+  return `<svg class="wk-word ${cls || ''}" viewBox="-1 -1 247.2 42" role="img" aria-label="Wuaki"><g fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path class="" style="--i:0" pathLength="1" d="M3.1 3.1L17.5 36.9L34.0 12L50.5 36.9L64.9 3.1"/><path class="" style="--i:1" pathLength="1" d="M78.1 3.1V20.0A16.9 16.9 0 0 0 111.9 20.0V3.1"/><path class="ac" style="--i:2" pathLength="1" d="M128.9 2.1Q116.0 20 128.9 37.9"/><path class="ac lam" style="--i:3" pathLength="1" d="M140.1 27.6L153.0 3.1L165.9 27.6"/><circle class="dot" style="--i:3" cx="153.0" cy="35.6" r="3.3"/><path class="ac" style="--i:4" pathLength="1" d="M177.1 2.1Q190.0 20 177.1 37.9"/><path class="" style="--i:5" pathLength="1" d="M194.1 3.1V36.9"/><path class="" style="--i:6" pathLength="1" d="M226.9 3.1L197.1 20L226.9 36.9"/><path class="" style="--i:7" pathLength="1" d="M243.1 3.1V36.9"/></g></svg>`;
 }
-const esWuaka = () => /^la wuaka$/i.test(String((S.cfg && S.cfg.APP_NOMBRE) || 'La Wuaka').trim());
+const esWuaka = () => /^(la wuaka|wuaki)$/i.test(String((S.cfg && S.cfg.APP_NOMBRE) || 'Wuaki').trim());
 function marcaHtml(cls) { return esWuaka() ? wkWord(cls) : `<b class="wk-txt ${cls || ''}">${esc(S.cfg.APP_NOMBRE)}</b>`; }
 /* ---------- precarga ---------- */
 /** La animación del logo dura unos 2,4 s: la pantalla de carga no se quita antes, para que siempre se vea completa. */
@@ -5762,7 +5955,7 @@ function splashFoto(el) {
   if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', err, { once: true }); }
 }
 function splashHtml() {
-  const c = S.cfg || {}; const name = c.APP_NOMBRE || 'La Wuaka'; const slogan = c.APP_ESLOGAN || 'Lo que conecta al Zode de Loba';
+  const c = S.cfg || {}; const name = c.APP_NOMBRE || 'Wuaki'; const slogan = c.APP_ESLOGAN || 'Lo que conecta al Zode de Loba';
   const img = splashImg();
   return `<div class="sp-bg ${img ? 'foto' : 'sin-foto'}">${img ? `<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" fetchpriority="high" decoding="async">` : ''}</div>
     <div class="sp-in">
@@ -5836,7 +6029,7 @@ function guiaKey() {
   if (r === 'vendedor') return cargo() === 'dueno' ? 'dueno' : 'equipo';
   if (r === 'repartidor') return 'domiciliario'; if (r === 'soporte') return 'soporte'; return 'admin';
 }
-function guiaTitulo(k) { const g = GUIAS[k]; return k === 'inicio' ? g.t + (S.cfg.APP_NOMBRE || 'La Wuaka') : g.t; }
+function guiaTitulo(k) { const g = GUIAS[k]; return k === 'inicio' ? g.t + (S.cfg.APP_NOMBRE || 'Wuaki') : g.t; }
 function guiaVideo(k) {
   const src = mediaUrl(S.cfg[GUIAS[k].v]); if (!src) return '';
   return `<div class="gv"><video controls playsinline preload="metadata" src="${esc(src)}"></video></div>`;
@@ -5903,9 +6096,9 @@ async function vBienvenida(main) {
 }
 function vAyuda(main) {
   const k = guiaKey(); const lst = esSuper() ? Object.keys(GUIAS) : [k].concat(k === 'inicio' ? [] : ['inicio']).concat(k === 'cliente' || k === 'inicio' ? [] : ['cliente']);
-  main.innerHTML = pageH('play', 'Ayuda y guías') + `<p class="mut" style="margin-top:-6px">Videos cortos y pasos para sacarle provecho a ${esc(S.cfg.APP_NOMBRE || 'La Wuaka')}.</p>
+  main.innerHTML = pageH('play', 'Ayuda y guías') + `<p class="mut" style="margin-top:-6px">Videos cortos y pasos para sacarle provecho a ${esc(S.cfg.APP_NOMBRE || 'Wuaki')}.</p>
     <div class="g-list">${lst.map(x => `<button type="button" class="g-card" data-act="guia" data-k="${x}"><span class="th">${ic(GUIAS[x].ic)}</span><span class="grow"><b>${esc(guiaTitulo(x))}</b><small class="mut" style="display:block">${esc(GUIAS[x].d)}</small></span>${ic('play')}</button>`).join('')}</div>
-    ${wa(S.cfg.WHATSAPP_SOPORTE) ? `<a class="btn" style="margin-top:14px" href="${esc(wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + (S.cfg.APP_NOMBRE || 'La Wuaka')))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Escribir a soporte</a>` : ''}`;
+    ${wa(S.cfg.WHATSAPP_SOPORTE) ? `<a class="btn" style="margin-top:14px" href="${esc(wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, necesito ayuda con ' + (S.cfg.APP_NOMBRE || 'Wuaki')))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Escribir a soporte</a>` : ''}`;
 }
 
 /* ---------- verificación del correo ---------- */
@@ -6058,7 +6251,7 @@ function pautaForm(k) {
   }); };
 }
 function avisoEquipo(m) {
-  const app = S.cfg.APP_NOMBRE || 'La Wuaka';
+  const app = S.cfg.APP_NOMBRE || 'Wuaki';
   const txt = `Hola ${String(m.nombre || '').split(' ')[0]}, te agregué al equipo en ${app}. Entra con tu correo y tu contraseña de siempre: ${location.href.split('#')[0]}`;
   openModal(mHead('Listo: ' + m.nombre + ' ya es parte del equipo', 'users') + `<div class="mb stack"><p style="margin:0">Le enviamos un aviso en la app y un correo. Entra con su contraseña de siempre.</p>
     ${wa(m.telefono) ? `<a class="btn pri" href="${esc(wa(m.telefono, txt))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Avisarle también por WhatsApp</a>` : ''}<button class="btn ghost" data-close>Cerrar</button></div>`);
@@ -6268,7 +6461,7 @@ function refrescarPorAviso(nuevas) {
 function domCard(u) {
   return `<article class="card pad sol"><div class="row">${avatarHtml(u, 'lg')}<div class="grow"><b>${esc(u.nombre)}</b><div class="mut" style="font-size:13px">${ic(vehIc(u.vehiculo), 'sm')} ${esc(VEH_L[u.vehiculo] || 'Moto')}${u.placa ? ' · ' + esc(u.placa) : ''}${u.municipio_id__n ? ' · ' + esc(u.municipio_id__n) : ''}</div>
     <div class="mut" style="font-size:13px">${ic('phone', 'sm')} ${esc(u.telefono || '')}${u.email && !/@equipo\.muaka\.app$/.test(u.email) ? ' · ' + esc(u.email) : ' · sin correo'}</div><small class="mut">${esc(ago(u.creado))}</small></div></div>
-    <div class="row wrap" style="gap:8px">${wa(u.telefono) ? `<a class="btn sm" href="${esc(wa(u.telefono, 'Hola ' + String(u.nombre).split(' ')[0] + ', te escribimos de ' + (S.cfg.APP_NOMBRE || 'La Wuaka') + ' por tu solicitud de domiciliario.'))}" target="_blank" rel="noopener">${ic('chat', 'sm')} WhatsApp</a>` : ''}<button class="btn sm danger" data-act="dom-no">${ic('x', 'sm')} Rechazar</button><button class="btn sm pri" data-act="dom-si">${ic('check', 'sm')} Aprobar</button></div></article>`;
+    <div class="row wrap" style="gap:8px">${wa(u.telefono) ? `<a class="btn sm" href="${esc(wa(u.telefono, 'Hola ' + String(u.nombre).split(' ')[0] + ', te escribimos de ' + (S.cfg.APP_NOMBRE || 'Wuaki') + ' por tu solicitud de domiciliario.'))}" target="_blank" rel="noopener">${ic('chat', 'sm')} WhatsApp</a>` : ''}<button class="btn sm danger" data-act="dom-no">${ic('x', 'sm')} Rechazar</button><button class="btn sm pri" data-act="dom-si">${ic('check', 'sm')} Aprobar</button></div></article>`;
 }
 async function domDecidir(el, ok) {
   const u = recOf(el); if (!u) return; let motivo = '';
@@ -6278,15 +6471,15 @@ async function domDecidir(el, ok) {
     try {
       const r = await enqueue('decidirDomi', { id: u.id, ok, motivo: String(motivo || '').trim() });
       clearCache('Usuarios'); if (S.domList && !S.domList.dead) S.domList.load(); refreshSolCount();
-      const txt = ok ? `Hola ${String(r.nombre).split(' ')[0]}, ¡aprobamos tu solicitud de domiciliario en ${S.cfg.APP_NOMBRE || 'La Wuaka'}! Ya puedes entrar con tu ${r.email_real ? 'correo' : 'celular'} y la contraseña que elegiste: ${location.href.split('#')[0]}`
-        : `Hola ${String(r.nombre).split(' ')[0]}, por ahora no pudimos aprobar tu solicitud de domiciliario en ${S.cfg.APP_NOMBRE || 'La Wuaka'}.`;
+      const txt = ok ? `Hola ${String(r.nombre).split(' ')[0]}, ¡aprobamos tu solicitud de domiciliario en ${S.cfg.APP_NOMBRE || 'Wuaki'}! Ya puedes entrar con tu ${r.email_real ? 'correo' : 'celular'} y la contraseña que elegiste: ${location.href.split('#')[0]}`
+        : `Hola ${String(r.nombre).split(' ')[0]}, por ahora no pudimos aprobar tu solicitud de domiciliario en ${S.cfg.APP_NOMBRE || 'Wuaki'}.`;
       openModal(mHead(ok ? 'Domiciliario aprobado' : 'Solicitud rechazada', ok ? 'okcircle' : 'x') + `<div class="mb stack"><p style="margin:0">${r.email_real ? 'Le enviamos un correo y un aviso en la app.' : 'No tiene correo: avísale por WhatsApp.'}</p>
         ${wa(r.telefono) ? `<a class="btn wa block" href="${esc(wa(r.telefono, txt))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Avisarle por WhatsApp</a>` : ''}<button class="btn ghost" data-close>Cerrar</button></div>`, { centro: true });
     } catch (e) { toast(e.message, 'err'); }
   });
 }
 function vDomiReg(main) {
-  const app = S.cfg.APP_NOMBRE || 'La Wuaka';
+  const app = S.cfg.APP_NOMBRE || 'Wuaki';
   if (S.user) {
     main.innerHTML = pageH('moto', 'Hazte domiciliario') + `<div class="card pad stack" style="max-width:560px"><p style="margin:0">Ya tienes una sesión abierta como <b>${esc(S.user.nombre)}</b>. La inscripción de domiciliario crea una cuenta nueva con tu celular.</p>
       <p class="mut" style="margin:0">Cierra sesión y vuelve a esta página, o escríbenos si quieres usar esta misma cuenta.</p>${wa(S.cfg.WHATSAPP_SOPORTE) ? `<a class="btn wa" href="${esc(wa(S.cfg.WHATSAPP_SOPORTE, 'Hola, quiero ser domiciliario en ' + app + ' con mi cuenta ' + (S.user.email || '')))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Escribir por WhatsApp</a>` : ''}</div>`;
@@ -6327,7 +6520,7 @@ function vDomiReg(main) {
   };
 }
 function domiListo(main, o, r) {
-  const app = S.cfg.APP_NOMBRE || 'La Wuaka';
+  const app = S.cfg.APP_NOMBRE || 'Wuaki';
   const txt = `Hola, me inscribí como domiciliario en ${app}.\nNombre: ${o.nombre}\nCelular: ${o.telefono}${o.email ? '\nCorreo: ' + o.email : ''}\nVehículo: ${VEH_L[o.vehiculo]}${o.placa ? ' · ' + o.placa.toUpperCase() : ''}${o.municipio_id ? '\nMunicipio: ' + (((S.muns || []).find(m => m.id === o.municipio_id) || {}).nombre || '') : ''}\nQuedo atento a la aprobación.`;
   const waBtn = wa(r.wa) ? `<a class="btn wa block" href="${esc(wa(r.wa, txt))}" target="_blank" rel="noopener">${ic('chat', 'sm')} Enviar mi solicitud por WhatsApp</a>` : '';
   const fin = () => { main.innerHTML = `<div class="card pad stack dr-ok" style="max-width:560px;margin:20px auto;text-align:center"><div class="trk-ic">${ic('check')}</div><h2 style="margin:0">¡Solicitud enviada!</h2>
@@ -6348,7 +6541,7 @@ Object.assign(ACTS, { 'dom-si': el => domDecidir(el, true), 'dom-no': el => domD
  * ===================================================================== */
 const ROL_NIVEL = { admin: ['Superadministrador', 'shield', 'n-super'], gestor: ['Administrador', 'shield', 'n-adm'], soporte: ['Soporte técnico', 'headset', 'n-sop'], vendedor: ['Equipo del negocio', 'store', 'n-neg'], repartidor: ['Domiciliario', 'moto', 'n-dom'], cliente: ['Cliente', 'user', 'n-cli'] };
 const COV_PAL = [['#0a3b40', '#031a1c', '#c6f432'], ['#0d5c63', '#062a2e', '#c6f432'], ['#062a2e', '#020d0e', '#f2c94c'], ['#12352a', '#06140f', '#7ee0b0'], ['#103c58', '#061a26', '#c6f432']];
-const COV_EST = ['Ondas', 'W de La Wuaka', 'Diagonales', 'Puntos', 'Río'];
+const COV_EST = ['Ondas', 'W de Wuaki', 'Diagonales', 'Puntos', 'Río'];
 /** Dibuja una portada de marca (1600×560). estilo 0..4, pal 0..4. */
 function genPortada(estilo, pal, texto) {
   const W = 1600, H = 560; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -6430,7 +6623,7 @@ function herramientasHtml(u) {
   else if (r === 'vendedor') t = [['pedidos', 'package', 'Pedidos'], ['g/Productos', 'bag', 'Productos'], ['mi-tienda', 'store', 'Mi negocio'], ['equipo', 'users', 'Mi equipo'], ['mis-estados', 'play', 'Estados'], ['mi-carnet', 'id', 'Mi carnet']];
   else if (r === 'repartidor') t = [['entregas', 'moto', 'Entregas'], ['panel', 'chart', 'Mi panel'], ['mi-carnet', 'id', 'Mi carnet']];
   else return '';
-  const app = S.cfg.APP_NOMBRE || 'La Wuaka'; const base = location.href.split('#')[0];
+  const app = S.cfg.APP_NOMBRE || 'Wuaki'; const base = location.href.split('#')[0];
   const extra = esAdm() ? `<div class="tl-sh"><b>Invitar</b><div class="row wrap" style="gap:8px">
       <a class="btn sm wa" href="${esc(wa('', `Inscríbete como domiciliario en ${app}: ${base}#/domiciliario`))}" target="_blank" rel="noopener">${ic('moto', 'sm')} Domiciliarios</a>
       <a class="btn sm wa" href="${esc(wa('', `Abre tu negocio en ${app}: ${base}#/vender`))}" target="_blank" rel="noopener">${ic('store', 'sm')} Negocios</a>
@@ -6843,7 +7036,7 @@ ACTS['car-diseno'] = () => carnetDiseno();
  * ===================================================================== */
 const WK_LEGAL = (() => {
   const v = k => { const x = String((S.wk && S.wk.cfg && S.wk.cfg[k]) || '').trim(); return x ? esc(x) : '<mark class="wk-pend">[por definir]</mark>'; };
-  const app = () => esc(S.cfg.APP_NOMBRE || 'La Wuaka');
+  const app = () => esc(S.cfg.APP_NOMBRE || 'Wuaki');
   const op = () => `${v('OPERADOR_RAZON_SOCIAL')}, identificado con NIT ${v('OPERADOR_NIT')}, con domicilio en ${v('OPERADOR_DIRECCION')}, ${v('OPERADOR_MUNICIPIO')}, correo ${v('OPERADOR_CORREO')} y teléfono ${v('OPERADOR_TELEFONO')}`;
   const ver = () => v('LEGAL_VERSION');
   const plazo = () => v('PQR_PLAZO_DIAS');
@@ -7046,7 +7239,7 @@ const WK_LEGAL = (() => {
   Object.keys(DEF).forEach(k => { if (WK.cfg[k] === undefined) WK.cfg[k] = DEF[k]; });
 
   /* ---------- utilidades ---------- */
-  const appName = () => S.cfg.APP_NOMBRE || 'La Wuaka';
+  const appName = () => S.cfg.APP_NOMBRE || 'Wuaki';
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const palabras = s => String(s || '').split(/[,\n]/).map(x => norm(x).trim()).filter(Boolean);
   const reDe = ws => ws.length ? new RegExp('(^|[^a-z0-9])(' + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^a-z0-9])') : null;
@@ -7693,7 +7886,7 @@ const WK_LEGAL = (() => {
   'use strict';
   const V3 = S.v3 = S.v3 || {};
   const LS = 'wk3_vitrina';
-  const appName = () => S.cfg.APP_NOMBRE || 'La Wuaka';
+  const appName = () => S.cfg.APP_NOMBRE || 'Wuaki';
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const numIn = v => Number(String(v == null ? '' : v).replace(/[^\d]/g, '')) || 0;
   const pct = (p, a) => (a > p && p > 0) ? Math.round((1 - p / a) * 100) : 0;
@@ -8148,7 +8341,7 @@ const WK_LEGAL = (() => {
         const c = (d.conversaciones || []).find(x => x.sin_leer > 0) || {};
         const enEsa = location.hash === chatUrl(c.ref, c.hilo);
         if (!enEsa) {
-          const titulo = 'Mensaje de ' + (c.con || c.de || 'La Wuaka'); const cuerpo = (c.titulo ? c.titulo + ': ' : '') + (c.ultimo || '');
+          const titulo = 'Mensaje de ' + (c.con || c.de || 'Wuaki'); const cuerpo = (c.titulo ? c.titulo + ': ' : '') + (c.ultimo || '');
           if (document.hidden && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) {
             navigator.serviceWorker.ready.then(r => r.showNotification(titulo, { body: cuerpo, tag: 'wk-chat-' + c.ref, icon: 'icon-192.png', data: { url: location.href.split('#')[0] + chatUrl(c.ref, c.hilo) } })).catch(() => { });
           } else popup({ type: 'info', icon: 'chat', sound: 'aviso', stay: 6000, title: titulo, msg: cuerpo, action: { label: 'Responder', fn: () => { location.hash = chatUrl(c.ref, c.hilo); } } });
@@ -8951,6 +9144,831 @@ const WK_LEGAL = (() => {
   };
 
   window.WK_V5 = { version: '5.0.0', escanear };
+})();
+
+</script>
+<script id="wk-v6">
+/* =====================================================================
+ * WUAKI · MÓDULO V6 (app)
+ * 1. Marca Wuaki: nombre, logotipo WU(Λ)KI y sonidos nuevos.
+ * 2. Inicio del cliente = feed de videos de producto (máx. 30 s); la portada
+ *    de siempre pasa a "Explorar". Barra de abajo con el logo al centro.
+ * 3. Videos: el negocio los sube (se comprimen en el celular), el
+ *    administrador los aprueba y el servidor los publica en GitHub Pages.
+ * 4. Domiciliarios aliados (opción A) y ofertas de domicilio estilo inDrive.
+ * 5. Guías con onomatopeyas por categoría (Cuenta → Guías).
+ * 6. Decoración de temporada automática (Navidad, velitas, año nuevo,
+ *    carnaval, Semana Santa, madre, padre, patria, amistad, niños, fiestas).
+ * Usa las acciones "wk." de servidor/WuakiV6.gs. Powered by AXERVUS CTeI
+ * ===================================================================== */
+(() => {
+  'use strict';
+  if (window.WK_V6) return;
+  const V6 = window.WK_V6 = { version: '6.0.0', prods: {}, vis: {}, com: {} };
+  const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000' };
+  const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
+  const si = k => /^(si|sí|true|1)$/i.test(cf(k));
+  const ls = { get: k => { try { return localStorage.getItem('wk6_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('wk6_' + k, v); } catch (e) { /* sin espacio */ } } };
+  const NOMBRE = 'Wuaki';
+  const cliente = () => ['anon', 'cliente'].includes(role());
+  const hashRuta = () => decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const pesos = n => money(Number(n) || 0);
+  const MID = `<span class="wk6-mid-in">${WK_MARK}</span>`;
+
+  /* =====================================================================
+   * 1. MARCA
+   * ===================================================================== */
+  function forzarNombre() {
+    if (!S.cfg) return;
+    if (!S.cfg.APP_NOMBRE || /^la wuaka$/i.test(String(S.cfg.APP_NOMBRE).trim())) S.cfg.APP_NOMBRE = NOMBRE;
+  }
+  const _applyBoot = applyBoot;
+  applyBoot = function (d) {
+    if (d && d.cfg && (!d.cfg.APP_NOMBRE || /^la wuaka$/i.test(String(d.cfg.APP_NOMBRE).trim()))) d.cfg.APP_NOMBRE = NOMBRE;
+    _applyBoot(d); forzarNombre();
+    document.title = S.cfg.APP_NOMBRE || NOMBRE;
+    if (!V6.inicio) {
+      V6.inicio = true;
+      if (si('FEED_ACTIVO') && cliente() && /^#?\/?$/.test(location.hash)) location.replace('#/feed');
+    }
+    setTimeout(Temporada.aplicar, 50); setTimeout(Temporada.aplicar, 2600);
+  };
+
+  /* =====================================================================
+   * 2. SONIDOS NUEVOS (Cuenta → Sonido de avisos: Wuaki · Clásico · Silencio)
+   * ===================================================================== */
+  const SON = { buf: {}, cargando: null, mapa: { pedido: 'pedido_nuevo', tienda: 'pedido_nuevo', aviso: 'notificacion', cliente: 'notificacion', solicitud: 'notificacion', domiciliario: 'oferta_domiciliario', oferta: 'oferta_domiciliario', mensaje: 'mensaje', chat: 'mensaje' } };
+  const modoSonido = () => ls.get('snd') || 'wuaki';
+  function cargarSonidos() {
+    if (SON.cargando || !AUD.ctx) return SON.cargando;
+    SON.cargando = Promise.all(['notificacion', 'pedido_nuevo', 'mensaje', 'oferta_domiciliario'].map(n =>
+      fetch('sonidos/wuaki_' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(ab => ab && new Promise(res => AUD.ctx.decodeAudioData(ab, b => { SON.buf[n] = b; res(); }, () => res()))).catch(() => { })));
+    return SON.cargando;
+  }
+  ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, () => setTimeout(cargarSonidos, 30), { passive: true, once: true }));
+  function tocar(n, vol) {
+    const b = SON.buf[n]; if (!b || !AUD.ctx) return false;
+    try { if (AUD.ctx.state === 'suspended') AUD.ctx.resume(); const s = AUD.ctx.createBufferSource(); const g = AUD.ctx.createGain(); s.buffer = b; g.gain.value = vol || 0.9; s.connect(g); g.connect(AUD.ctx.destination); s.start(); return true; } catch (e) { return false; }
+  }
+  const _sonar = sonar;
+  sonar = function (k) {
+    const m = modoSonido();
+    if (m === 'silencio' && k !== 'exito') return;
+    if (m === 'wuaki' && AUD.on && SON.mapa[k]) {
+      audUnlock(); cargarSonidos();
+      if (k === 'pedido' && navigator.vibrate) { try { navigator.vibrate([90, 60, 90, 160, 220]); } catch (e) { /* sin vibración */ } }
+      if (tocar(SON.mapa[k])) return;
+    }
+    _sonar(k);
+  };
+  V6.sonar = sonar;
+
+  /* =====================================================================
+   * 3. DECORACIÓN DE TEMPORADA
+   * ===================================================================== */
+  const Temporada = (() => {
+    const pascua = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mes - 1, dia); };
+    const dia = (y, m, d) => new Date(y, m - 1, d);
+    const mas = (f, n) => { const x = new Date(f); x.setDate(x.getDate() + n); return x; };
+    const nDomingo = (y, m, n) => { const f = dia(y, m, 1); const off = (7 - f.getDay()) % 7; return dia(y, m, 1 + off + 7 * (n - 1)); };
+    const nSabado = (y, m, n) => { const f = dia(y, m, 1); const off = (6 - f.getDay() + 7) % 7; return dia(y, m, 1 + off + 7 * (n - 1)); };
+    const entre = (f, a, b) => f >= a && f <= b;
+    const TEMAS = {
+      navidad: { n: '¡Feliz Navidad!', deco: 'luces', fx: () => cf('TEMPORADA_ESTILO').toUpperCase() === 'CARIBE' ? 'estrellas' : 'nieve' },
+      velitas: { n: 'Noche de velitas', deco: 'faroles', fx: () => 'chispas' },
+      anonuevo: { n: '¡Feliz año nuevo!', deco: 'luces', fx: () => 'fuegos' },
+      reyes: { n: 'Día de Reyes', deco: 'luces', fx: () => 'estrellas' },
+      carnaval: { n: '¡Que viva el Carnaval!', deco: 'carnaval', fx: () => 'confeti' },
+      semanasanta: { n: 'Semana Santa', deco: 'morado', fx: () => '' },
+      madre: { n: 'Feliz día, mamá', deco: 'rosa', fx: () => 'petalos' },
+      padre: { n: 'Feliz día, papá', deco: 'azul', fx: () => 'estrellas' },
+      patria: { n: '¡Viva Colombia!', deco: 'tricolor', fx: () => 'confeti3' },
+      amistad: { n: 'Amor y amistad', deco: 'rosa', fx: () => 'corazones' },
+      halloween: { n: 'Día de los niños', deco: 'naranja', fx: () => 'dulces' },
+      fiestas: { n: 'Fiestas del pueblo', deco: 'banderines', fx: () => 'confeti' }
+    };
+    /** Qué temporada es hoy (hora de Colombia). */
+    function hoy(fecha) {
+      const f0 = fecha || new Date(); const f = dia(f0.getFullYear(), f0.getMonth() + 1, f0.getDate()); const y = f.getFullYear();
+      // Fiestas del pueblo (configurables) primero: MM-DD|MM-DD|Nombre;...
+      const loc = cf('FIESTAS_LOCALES').split(';').map(s => s.split('|').map(x => x.trim())).find(p => {
+        if (p.length < 2 || !/^\d\d-\d\d$/.test(p[0]) || !/^\d\d-\d\d$/.test(p[1])) return false;
+        const a = dia(y, +p[0].slice(0, 2), +p[0].slice(3)); let b = dia(y, +p[1].slice(0, 2), +p[1].slice(3)); if (b < a) b = dia(y + 1, b.getMonth() + 1, b.getDate());
+        return entre(f, a, b);
+      });
+      if (loc) return { id: 'fiestas', nombre: loc[2] || TEMAS.fiestas.n };
+      const P = pascua(y); const ceniza = mas(P, -46);
+      const reglas = [
+        ['anonuevo', dia(y, 12, 31), dia(y, 12, 31)], ['anonuevo', dia(y, 1, 1), dia(y, 1, 1)],
+        ['velitas', dia(y, 12, 7), dia(y, 12, 8)],
+        ['navidad', dia(y, 12, 1), dia(y, 12, 30)], ['navidad', dia(y, 1, 2), dia(y, 1, 5)], ['reyes', dia(y, 1, 6), dia(y, 1, 6)],
+        ['carnaval', mas(ceniza, -11), mas(ceniza, -1)],
+        ['semanasanta', mas(P, -7), P],
+        ['madre', mas(nDomingo(y, 5, 2), -6), nDomingo(y, 5, 2)],
+        ['padre', mas(nDomingo(y, 6, 3), -6), nDomingo(y, 6, 3)],
+        ['patria', dia(y, 7, 18), dia(y, 7, 20)], ['patria', dia(y, 8, 6), dia(y, 8, 7)],
+        ['amistad', mas(nSabado(y, 9, 3), -6), nSabado(y, 9, 3)],
+        ['halloween', dia(y, 10, 24), dia(y, 10, 31)]
+      ];
+      const r = reglas.find(x => entre(f, x[1], x[2]));
+      return r ? { id: r[0], nombre: TEMAS[r[0]].n } : null;
+    }
+    function actual() {
+      if (ls.get('deco') === 'no') return null;
+      const fijo = cf('TEMPORADA').trim().toLowerCase();
+      if (fijo === 'ninguna') return null;
+      if (fijo && fijo !== 'auto' && TEMAS[fijo]) return { id: fijo, nombre: TEMAS[fijo].n };
+      return hoy();
+    }
+    /* ---------- partículas en un lienzo liviano ---------- */
+    const FX = { cv: null, ctx: null, ps: [], raf: 0, tipo: '', t: 0, ult: 0 };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const COL = { confeti: ['#c6f432', '#f2b51d', '#c8102e', '#1d4ed8', '#ff6fb5', '#18b5a4'], confeti3: ['#fcd116', '#003893', '#ce1126'], dulces: ['#ff8a00', '#7b2cbf', '#c6f432', '#ffffff'], fuegos: ['#f2b51d', '#c6f432', '#ff6fb5', '#5ec8ff', '#ffffff'] };
+    function nueva(t, inicio) {
+      const W = innerWidth, H = innerHeight;
+      const p = { x: rnd(0, W), y: inicio ? rnd(-H, H) : rnd(-60, -10), r: rnd(1.2, 3.4), vy: rnd(.35, 1.1), vx: rnd(-.25, .25), a: rnd(0, 6.28), va: rnd(-.04, .04), f: rnd(.6, 1.6), o: rnd(.55, .95) };
+      if (t === 'chispas' || t === 'corazones') { p.y = inicio ? rnd(0, H) : H + rnd(10, 60); p.vy = -rnd(.35, .9); }
+      if (t === 'confeti' || t === 'confeti3' || t === 'dulces') { p.c = COL[t][Math.floor(Math.random() * COL[t].length)]; p.w = rnd(5, 9); p.h = rnd(3, 6); p.vy = rnd(.9, 1.9); }
+      if (t === 'petalos') { p.c = ['#ff9ec7', '#ffc2dc', '#f7d6e6'][Math.floor(Math.random() * 3)]; p.w = rnd(6, 10); p.h = rnd(3, 5); }
+      if (t === 'estrellas') { p.r = rnd(1.6, 3.6); p.vy = rnd(.15, .5); }
+      if (t === 'corazones') { p.r = rnd(5, 9); p.c = ['#ff5c8a', '#ff8fb1', '#c8102e'][Math.floor(Math.random() * 3)]; }
+      return p;
+    }
+    function estrella(c, x, y, r) { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const rr = i % 2 ? r * .38 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+    function corazon(c, x, y, r) { c.beginPath(); c.moveTo(x, y + r * .35); c.bezierCurveTo(x, y, x - r, y, x - r, y + r * .35); c.bezierCurveTo(x - r, y + r * .8, x, y + r * 1.05, x, y + r * 1.35); c.bezierCurveTo(x, y + r * 1.05, x + r, y + r * .8, x + r, y + r * .35); c.bezierCurveTo(x + r, y, x, y, x, y + r * .35); c.fill(); }
+    function cuadro(now) {
+      FX.raf = requestAnimationFrame(cuadro);
+      if (now - FX.ult < 30) return; // ~30 cuadros por segundo: suficiente y gasta poca batería
+      FX.ult = now; FX.t++;
+      const c = FX.ctx; const W = FX.cv.width / FX.dpr, H = FX.cv.height / FX.dpr; const t = FX.tipo;
+      c.clearRect(0, 0, W, H);
+      if (FX.t % 30 === 0) FX.cv.style.zIndex = ($('#pre') || $('#splash')) ? 205 : 45;
+      if (t === 'fuegos' && FX.t % 38 === 0 && FX.ps.length < 220) {
+        const cx = rnd(W * .15, W * .85), cy = rnd(H * .12, H * .45), col = COL.fuegos[Math.floor(Math.random() * 5)];
+        for (let i = 0; i < 38; i++) { const a = i / 38 * 6.283, v = rnd(1.2, 3.2); FX.ps.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rnd(1.2, 2.2), c: col, vida: rnd(40, 70), o: 1 }); }
+      }
+      for (let i = FX.ps.length - 1; i >= 0; i--) {
+        const p = FX.ps[i];
+        if (t === 'fuegos') { p.vy += .035; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.vida--; p.o = Math.max(0, p.vida / 60); c.globalAlpha = p.o; c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); if (p.vida <= 0) FX.ps.splice(i, 1); continue; }
+        p.a += p.va; p.y += p.vy; p.x += p.vx + Math.sin((FX.t + i * 13) * .02 * p.f) * .35;
+        c.globalAlpha = p.o;
+        if (t === 'nieve') { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); }
+        else if (t === 'estrellas') { c.globalAlpha = p.o * (.55 + .45 * Math.sin(FX.t * .08 * p.f + i)); c.fillStyle = '#f2c94c'; estrella(c, p.x, p.y, p.r * 1.6); }
+        else if (t === 'chispas') { const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); g.addColorStop(0, 'rgba(255,214,120,1)'); g.addColorStop(1, 'rgba(255,140,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r * 3, 0, 6.283); c.fill(); }
+        else if (t === 'corazones') { c.fillStyle = p.c; corazon(c, p.x, p.y, p.r); }
+        else { c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.c; if (t === 'petalos') { c.beginPath(); c.ellipse(0, 0, p.w, p.h, 0, 0, 6.283); c.fill(); } else c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); }
+        if (p.y > H + 20 || p.y < -80 || p.x < -40 || p.x > W + 40) FX.ps[i] = nueva(t);
+      }
+      c.globalAlpha = 1;
+    }
+    function tamano() { if (!FX.cv) return; FX.dpr = Math.min(2, devicePixelRatio || 1); FX.cv.width = innerWidth * FX.dpr; FX.cv.height = innerHeight * FX.dpr; FX.ctx.setTransform(FX.dpr, 0, 0, FX.dpr, 0, 0); }
+    function parar() { cancelAnimationFrame(FX.raf); FX.raf = 0; if (FX.cv) { FX.cv.remove(); FX.cv = null; } FX.ps = []; FX.tipo = ''; }
+    function iniciar(t) {
+      if (FX.tipo === t && FX.cv) return;
+      parar(); if (!t) return;
+      const ahorro = navigator.connection && navigator.connection.saveData;
+      if (reduceMotion() || ahorro) return; // solo la decoración fija
+      FX.tipo = t; FX.cv = document.createElement('canvas'); FX.cv.className = 'wk6-fx'; FX.cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(FX.cv); FX.ctx = FX.cv.getContext('2d'); tamano();
+      const n = t === 'fuegos' ? 0 : Math.round(Math.min(innerWidth < 700 ? 34 : 60, innerWidth * innerHeight / 21000) * (document.body.classList.contains('wk6-feed') ? .55 : 1));
+      for (let i = 0; i < n; i++) FX.ps.push(nueva(t, true));
+      FX.raf = requestAnimationFrame(cuadro);
+    }
+    addEventListener('resize', debounce(tamano, 200));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(FX.raf); FX.raf = 0; } else if (FX.cv && !FX.raf) FX.raf = requestAnimationFrame(cuadro); });
+    /* ---------- decoración fija: luces, faroles, franjas y banderines ---------- */
+    function lucesSvg(tipo) {
+      const n = 26, w = 1200; let s = `<svg viewBox="0 0 ${w} 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 ${Array.from({ length: n }, (x, i) => `Q ${(i + .5) * w / n} 20 ${(i + 1) * w / n} 4`).join(' ')}" fill="none" stroke="#2b3a2f" stroke-width="1.6"/>`;
+      const cols = tipo === 'faroles' ? ['#ffb347', '#ffd27a', '#ff9f1c'] : ['#ff3b3b', '#f2c94c', '#3ddc84', '#4ea8ff', '#ff6fb5'];
+      for (let i = 0; i < n; i++) { const x = (i + .5) * w / n; s += tipo === 'faroles' ? `<rect class="b b${i % 3}" x="${x - 4}" y="11" width="8" height="12" rx="3" fill="${cols[i % 3]}"/>` : `<ellipse class="b b${i % 3}" cx="${x}" cy="17" rx="4" ry="6" fill="${cols[i % cols.length]}"/>`; }
+      return s + '</svg>';
+    }
+    function banderinesSvg() { const n = 30, w = 1200, cols = ['#c8102e', '#f2b51d', '#1d4ed8', '#18b5a4', '#c6f432']; let s = `<svg viewBox="0 0 ${w} 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 H${w}" stroke="#555" stroke-width="1.4"/>`; for (let i = 0; i < n; i++) { const x = i * w / n; s += `<path d="M${x + 4} 3 L${x + w / n - 4} 3 L${x + w / n / 2} 22 Z" fill="${cols[i % 5]}"/>`; } return s + '</svg>'; }
+    function decorar(tema) {
+      $$('.wk6-deco').forEach(x => x.remove());
+      document.body.dataset.wk6Tema = tema ? tema.id : '';
+      if (!tema) return;
+      const d = TEMAS[tema.id].deco; const hd = $('#hd'); if (!hd) return;
+      const el = document.createElement('div'); el.className = 'wk6-deco wk6-deco-' + d; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = d === 'luces' || d === 'faroles' ? lucesSvg(d) : d === 'banderines' || d === 'carnaval' ? banderinesSvg() : '';
+      hd.appendChild(el);
+    }
+    function saludo(tema) {
+      if (!tema) return;
+      const k = 'saludo_' + tema.id + '_' + new Date().getFullYear(); if (ls.get(k)) return;
+      let intentos = 0;
+      const mostrar = () => { // espera a que no haya guía, ventana ni bienvenida abiertas
+        if (TOUR.on || MODAL || $('#splash') || $('#pre') || $('.pp')) { if (++intentos < 20) setTimeout(mostrar, 3000); return; }
+        ls.set(k, '1'); toast(tema.nombre + ' · ' + (S.cfg.APP_NOMBRE || NOMBRE) + ' se vistió de fiesta', 'info');
+      };
+      setTimeout(mostrar, 4000);
+    }
+    function aplicar() {
+      const t = actual(); V6.tema = t;
+      decorar(t); iniciar(t ? TEMAS[t.id].fx() : '');
+      if (t) saludo(t);
+    }
+    return { aplicar, hoy, actual, TEMAS, parar };
+  })();
+  V6.temporada = Temporada;
+
+  /* =====================================================================
+   * 4. NAVEGACIÓN: barra de abajo con el logo al centro
+   * ===================================================================== */
+  const _navItems6 = navItems;
+  navItems = function () {
+    const items = _navItems6(); const r = role();
+    if (cliente() && si('FEED_ACTIVO')) {
+      const sin = items.filter(i => i[0] !== '');
+      return [['feed', 'play', 'Inicio'], ['', 'search', 'Explorar']].concat(sin);
+    }
+    if (r === 'vendedor' && jefe()) { const i = items.findIndex(x => x[0] === 'mis-estados'); items.splice(i >= 0 ? i + 1 : items.length, 0, ['wk-videos', 'video', 'Videos de productos'], ['wk-aliados', 'moto', 'Domiciliarios aliados']); }
+    if (r === 'admin' || r === 'gestor') { const i = items.findIndex(x => x[0] === 'estados'); items.splice(i >= 0 ? i + 1 : items.length, 0, ['wk-videos-rev', 'video', 'Videos de productos']); }
+    return items;
+  };
+  const _renderShell6 = renderShell;
+  renderShell = function () {
+    forzarNombre();
+    _renderShell6();
+    if (cliente() && si('FEED_ACTIVO')) {
+      const b = $('#bnav'); const it = [['', 'search', 'Explorar'], ['pedidos', 'package', 'Pedidos'], ['feed', '', 'Inicio'], ['favoritos', 'heart', 'Favoritos'], ['cuenta', role() === 'anon' ? 'login' : 'user', role() === 'anon' ? 'Ingresar' : 'Cuenta']];
+      b.innerHTML = it.map(i => i[0] === 'feed' ? `<a href="#/feed" data-r="feed" class="wk6-mid" aria-label="Inicio: videos de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${MID}<span>${esc(i[2])}</span></a>` : `<a href="#/${i[0]}" data-r="${i[0]}">${ic(i[1])}<span>${esc(i[2])}</span></a>`).join('');
+      b.classList.add('wk6-bn'); S.masItems = [];
+      markNav(hashRuta());
+    } else $('#bnav').classList.remove('wk6-bn');
+    Temporada.aplicar();
+  };
+
+  /* clases del cuerpo según la ruta (feed inmersivo, modo domiciliario oscuro) */
+  addEventListener('hashchange', () => { const h = hashRuta(); document.body.classList.toggle('wk6-feed', /^feed(\/|$)/.test(h)); document.body.classList.toggle('wk6-domi', h === 'entregas'); if (!/^feed/.test(h)) Feed.salir(); });
+
+  /* =====================================================================
+   * 5. FEED DE VIDEOS
+   * ===================================================================== */
+  const Feed = (() => {
+    const F = { io: null, act: null, son: false, tm: 0, flush: 0, lista: [] };
+    const modo = () => { const m = ls.get('vid') || 'auto'; if (m !== 'auto') return m; const c = navigator.connection; return c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) ? 'ahorro' : 'siempre'; };
+    const mayor = () => ls.get('18') === '1';
+    async function producto(id) {
+      if (!id) return null; if (V6.prods[id] !== undefined) return V6.prods[id];
+      try { V6.prods[id] = await call('get', { e: 'Productos', id }); } catch (e) { V6.prods[id] = null; }
+      return V6.prods[id];
+    }
+    function tarjeta(v, i) {
+      const lic = v.licor || (window.WK_V2 && WK_V2.esLicor && WK_V2.esLicor((v.producto_nombre || '') + ' ' + (v.descripcion || ''), v.tienda_id));
+      return `<article class="wk6-card${v.img ? ' img' : ''}" data-i="${i}" data-id="${esc(v.id)}" aria-label="${esc(v.producto_nombre || v.descripcion || 'Video')}">
+        <div class="wk6-media">${v.img ? `<img class="wk6-po kb" src="${esc(v.img)}" alt="" referrerpolicy="no-referrer" loading="${i < 2 ? 'eager' : 'lazy'}">` : `${v.portada ? `<img class="wk6-po" src="${esc(v.portada)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">` : ''}<video class="wk6-v" muted playsinline loop preload="none" data-src="${esc(v.url)}"${v.portada ? ` poster="${esc(v.portada)}"` : ''}></video>`}</div>
+        <button type="button" class="wk6-play hide" data-v6="play" aria-label="Reproducir">${ic('play', 'lg')}</button>
+        ${v.patrocinado ? '<span class="wk6-tag">Patrocinado</span>' : ''}
+        ${lic && !mayor() ? `<div class="wk6-18"><b>+18</b><p>Contenido sobre bebidas alcohólicas. Solo para mayores de edad.</p><button type="button" class="btn lime" data-v6="18">Soy mayor de 18 años</button></div>` : ''}
+        <div class="wk6-info">
+          <a class="wk6-store" href="#/t/${esc(v.tienda_id)}">${ic('store', 'sm')}<b>${esc(v.tienda_nombre || 'Negocio')}</b></a>
+          <h3 class="wk6-pn">${esc(v.producto_nombre || '')}</h3>${v.descripcion ? `<p class="wk6-desc">${esc(v.descripcion)}</p>` : ''}
+          <div class="wk6-row"><span class="wk6-precio" data-p="${esc(v.producto_id || '')}">${v.precio ? pesos(v.precio) : ''}</span>${v.producto_id ? `<button type="button" class="btn lime sm wk6-quiero" data-v6="quiero">${ic('cart', 'sm')} Lo quiero</button>` : `<a class="btn lime sm wk6-quiero" href="#/t/${esc(v.tienda_id)}">${ic('store', 'sm')} Ver negocio</a>`}</div>
+          <small class="wk6-leg">Le compras a ${esc(v.tienda_nombre || 'este negocio')}. ${esc(S.cfg.APP_NOMBRE || NOMBRE)} conecta, no vende ni cobra.${lic ? ' El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Prohibido el expendio a menores de edad (Ley 124 de 1994).' : ''}</small>
+        </div>
+        <div class="wk6-rail">
+          ${v.producto_id ? `<button type="button" data-v6="fav" aria-label="Favorito" aria-pressed="false">${ic('heart')}<span>Favorito</span></button>` : ''}
+          <button type="button" data-v6="share" aria-label="Compartir">${ic('up')}<span>Compartir</span></button>
+          ${v.img ? '' : `<button type="button" data-v6="son" aria-label="Activar sonido">${ic('mute')}<span>Sonido</span></button>`}
+          ${v.img ? '' : `<button type="button" data-v6="rep" aria-label="Reportar este video">${ic('alert')}<span>Reportar</span></button>`}
+        </div>
+      </article>`;
+    }
+    async function cargar() {
+      let vids = [];
+      try { vids = (await call('wk.feed', { municipio_id: S.mun || '' })).videos || []; } catch (e) { vids = []; }
+      if (vids.length) return { vids, demo: false };
+      // Sin videos aún: lo más pedido de la vitrina, en fotos que se mueven.
+      try {
+        const d = await call('list', { e: 'Productos', g: 0, f: {}, q: '', s: 'vendidos', d: -1, n: 24, p: 1 });
+        const ps = toObjs(d).recs.filter(p => safeUrl(p.imagen || p.imagen_url));
+        ps.forEach(p => { V6.prods[p.id] = p; });
+        return { demo: true, vids: ps.map(p => ({ id: 'p-' + p.id, img: safeUrl(p.imagen || p.imagen_url), tienda_id: p.tienda_id, tienda_nombre: p.tienda_id__n || '', producto_id: p.id, producto_nombre: p.nombre, precio: p.precio, descripcion: '' })) };
+      } catch (e) { return { vids: [], demo: true }; }
+    }
+    async function vista(main, desdeId) {
+      main.innerHTML = `<section class="wk6-feed-w" aria-label="Videos de los negocios">
+        <div class="wk6-top"><a href="#/feed" class="wk6-brand" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${wkWord('wk6-w')}</a><span class="wk6-mun">${S.mun ? ic('pin', 'sm') + esc(munNombre(S.mun) || '') : ''}</span><span class="grow"></span>
+          <a href="#/" class="wk6-tb" aria-label="Buscar en Explorar">${ic('search')}</a><a href="#/carrito" class="wk6-tb" aria-label="Carrito">${ic('cart')}<i class="wk6-dot hide" id="wk6Cd"></i></a></div>
+        <div class="wk6-sc" id="wk6S" tabindex="0"><div class="wk6-card wk6-sk"><div class="skel"></div></div></div></section>`;
+      const n = Object.values(S.cart || {}).reduce((a, i) => a + (i.c || 0), 0); const cd = $('#wk6Cd'); if (n && cd) { cd.textContent = n > 9 ? '9+' : n; cd.classList.remove('hide'); }
+      const { vids, demo } = await cargar();
+      const sc = $('#wk6S'); if (!sc || !sc.isConnected) return;
+      F.lista = vids;
+      if (!vids.length) { sc.innerHTML = `<div class="wk6-vacio">${ic('film', 'lg')}<h2>Pronto verás aquí los videos de los negocios</h2><p>Mientras tanto, entra a la vitrina del pueblo.</p><a class="btn lime" href="#/">${ic('search', 'sm')} Explorar</a></div>`; return; }
+      let ini = desdeId ? Math.max(0, vids.findIndex(v => v.id === desdeId)) : 0;
+      sc.innerHTML = (demo ? `<div class="wk6-aviso">${ic('film', 'sm')} Aún no hay videos publicados: mira lo más pedido</div>` : '') + vids.map(tarjeta).join('');
+      vids.forEach(v => { if (v.producto_id) { const fv = !!S.favs[v.producto_id]; const b = $(`.wk6-card[data-id="${CSS.escape(v.id)}"] [data-v6=fav]`, sc); if (b) { b.classList.toggle('on', fv); b.setAttribute('aria-pressed', fv); } } });
+      observar(sc);
+      if (ini) { const c = sc.querySelector(`.wk6-card[data-i="${ini}"]`); if (c) c.scrollIntoView(); }
+      if (!store.get('tour_wk6_feed_' + (S.user ? S.user.id : 'anon'))) setTimeout(() => { if (/^feed/.test(hashRuta())) Guias.iniciar('feed', true); }, 1400);
+    }
+    function observar(sc) {
+      if (F.io) F.io.disconnect();
+      F.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .6) activar(e.target); }), { root: sc, threshold: [.6] });
+      $$('.wk6-card[data-i]', sc).forEach(c => F.io.observe(c));
+    }
+    async function activar(card) {
+      if (F.act === card) return;
+      const prev = F.act; F.act = card;
+      $$('.wk6-card.on').forEach(c => c.classList.remove('on')); card.classList.add('on');
+      if (prev) { const pv = $('video', prev); if (pv) { pv.pause(); } }
+      // Solo se mantiene cargado el video de al lado: así el celular no se llena de memoria
+      const i = Number(card.dataset.i);
+      $$('.wk6-card[data-i] video[src]').forEach(v => { const j = Number(v.closest('.wk6-card').dataset.i); if (Math.abs(j - i) > 1) { v.removeAttribute('src'); v.load(); } });
+      const sig = $(`.wk6-card[data-i="${i + 1}"] video`); if (sig && !sig.getAttribute('src') && modo() !== 'ahorro') { sig.preload = 'metadata'; sig.src = sig.dataset.src; }
+      const v = $('video', card); const vid = F.lista[i];
+      clearTimeout(F.tm); F.tm = setTimeout(() => { if (F.act === card && vid && !vid.img) { V6.vis[vid.id] = (V6.vis[vid.id] || 0) + 1; programarEnvio(); } }, 3000);
+      if (vid && vid.producto_id && !vid.precio) { const p = await producto(vid.producto_id); const pe = $(`.wk6-precio`, card); if (p && pe) { pe.innerHTML = (Number(p.precio_antes) > Number(p.precio) ? `<s>${pesos(p.precio_antes)}</s> ` : '') + pesos(p.precio); } }
+      if (!v) return;
+      const bloqueado = $('.wk6-18', card);
+      if (bloqueado || modo() === 'ahorro') { $('.wk6-play', card).classList.remove('hide'); return; }
+      reproducir(card);
+    }
+    function reproducir(card) {
+      const v = $('video', card); if (!v) return;
+      if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+      v.muted = !F.son; $('.wk6-play', card).classList.add('hide');
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => $('.wk6-play', card).classList.remove('hide')); });
+      v.onerror = () => { card.classList.add('err'); };
+      pintarSon();
+    }
+    function pintarSon() { $$('[data-v6=son]').forEach(b => { b.innerHTML = ic(F.son ? 'vol' : 'mute') + `<span>${F.son ? 'Con sonido' : 'Sonido'}</span>`; b.setAttribute('aria-label', F.son ? 'Silenciar' : 'Activar sonido'); }); }
+    function programarEnvio() { clearTimeout(F.flush); F.flush = setTimeout(enviar, 25000); }
+    function enviar() {
+      const vis = V6.vis, com = V6.com; if (!Object.keys(vis).length && !Object.keys(com).length) return;
+      V6.vis = {}; V6.com = {}; call('wk.video.contar', { vistas: vis, compartidos: com }).catch(() => { });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { enviar(); const v = F.act && $('video', F.act); if (v) v.pause(); } else if (F.act && /^feed/.test(hashRuta()) && modo() !== 'ahorro' && !$('.wk6-18', F.act)) reproducir(F.act); });
+    function salir() { if (F.io) { F.io.disconnect(); F.io = null; } if (F.act) { const v = $('video', F.act); if (v) v.pause(); } F.act = null; enviar(); }
+    async function accion(b) {
+      const card = b.closest('.wk6-card'); const vid = card && F.lista[Number(card.dataset.i)]; if (!vid) return;
+      const a = b.dataset.v6;
+      if (a === 'play') { reproducir(card); return; }
+      if (a === '18') { ls.set('18', '1'); $$('.wk6-18').forEach(x => x.remove()); reproducir(card); return; }
+      if (a === 'son') { F.son = !F.son; const v = $('video', card); if (v) { v.muted = !F.son; if (v.paused) reproducir(card); } pintarSon(); return; }
+      if (a === 'quiero') { const p = await producto(vid.producto_id); if (p) openProduct(p); else toast('Este producto ya no está disponible.', 'err'); return; }
+      if (a === 'fav') { const p = await producto(vid.producto_id); if (!p) return; toggleFav(p); const on = !!S.favs[p.id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) { b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 600); } return; }
+      if (a === 'share') {
+        const url = location.href.split('#')[0] + '#/feed/' + encodeURIComponent(vid.id);
+        const txt = (vid.producto_nombre || vid.descripcion || 'Mira esto') + ' · ' + (vid.tienda_nombre || '') + ' en ' + (S.cfg.APP_NOMBRE || NOMBRE);
+        if (!vid.img) V6.com[vid.id] = (V6.com[vid.id] || 0) + 1, programarEnvio();
+        if (navigator.share) { try { await navigator.share({ title: S.cfg.APP_NOMBRE || NOMBRE, text: txt, url }); } catch (e) { /* canceló */ } }
+        else window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
+        return;
+      }
+      if (a === 'rep') reportar(vid);
+    }
+    function reportar(vid) {
+      const mot = ['Precio o información engañosa', 'Producto prohibido o peligroso', 'Contenido ofensivo o violento', 'Alcohol o tabaco dirigido a menores', 'Usa imágenes o música de otros', 'Otro motivo'];
+      const box = openModal(mHead('Reportar video', 'alert') + `<div class="mb stack"><p class="mut" style="margin:0">El administrador lo revisa. Con varios reportes, el video se oculta mientras tanto.</p>
+        <div class="stack wk6-mot">${mot.map((m, i) => `<label class="wk6-op"><input type="radio" name="w6m" value="${esc(m)}" ${i ? '' : 'checked'}> ${esc(m)}</label>`).join('')}</div>
+        <div class="fld"><label for="w6Rd">Cuéntanos más (opcional)</label><textarea id="w6Rd" rows="2" maxlength="300"></textarea></div>
+        <div class="ffoot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="w6Ro">${ic('check', 'sm')} Enviar reporte</button></div></div>`, { centro: true });
+      $('#w6Ro', box).onclick = e => busy(e.currentTarget, 'Enviando…', async () => {
+        try { await call('wk.video.reportar', { id: vid.id, motivo: $('input[name=w6m]:checked', box).value, detalle: $('#w6Rd', box).value.trim(), dispositivo: devId() }); closeModal(); popup({ type: 'ok', title: 'Gracias por reportar', msg: 'Lo revisaremos pronto.' }); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+    }
+    document.addEventListener('click', ev => { const b = ev.target.closest('[data-v6]'); if (b && b.closest('.wk6-feed-w')) { ev.preventDefault(); accion(b); } });
+    document.addEventListener('keydown', ev => {
+      if (!/^feed/.test(hashRuta()) || MODAL || TOUR.on || /input|textarea|select/i.test((ev.target.tagName || ''))) return;
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      const sc = $('#wk6S'); if (!sc || !F.act) return; ev.preventDefault();
+      const n = $(`.wk6-card[data-i="${Number(F.act.dataset.i) + (ev.key === 'ArrowDown' ? 1 : -1)}"]`, sc); if (n) n.scrollIntoView({ behavior: 'smooth' });
+    });
+    return { vista, salir, modo, F };
+  })();
+  V6.feed = Feed;
+  ROUTES.push([/^feed(?:\/([\w-]+))?$/, (main, id) => { document.body.classList.add('wk6-feed'); Feed.vista(main, id); }]);
+
+  /* =====================================================================
+   * 6. VIDEOS DEL NEGOCIO (subir) Y REVISIÓN (administración)
+   * ===================================================================== */
+  const ESTV = { pendiente: ['En revisión', 'b-warn'], aprobado: ['Publicado', 'b-ok'], rechazado: ['Rechazado', 'b-err'], revisar: ['Oculto por reportes', 'b-err'] };
+  function vCard(v, adm) {
+    const e = ESTV[v.revision] || [v.revision, ''];
+    return `<article class="card wk6-vc" data-id="${esc(v.id)}"><div class="wk6-vth">${v.portada_previa ? `<img src="${esc(v.portada_previa)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ic('film', 'lg')}<span class="badge ${e[1]}">${esc(e[0])}</span><span class="wk6-dur">${ic('play', 'sm')} ${Math.round(v.duracion)} s</span></div>
+      <div class="pad stack" style="gap:6px">${adm ? `<b>${esc(v.tienda_nombre)}</b>` : ''}<span>${esc(v.producto_nombre || 'Sin producto')}</span>${v.descripcion ? `<small class="mut">${esc(v.descripcion)}</small>` : ''}
+        <small class="mut">${ic('eye', 'sm')} ${num(v.vistas)} vistas · ${num(v.compartidos)} compartidos${v.reportes ? ` · <b style="color:var(--err)">${num(v.reportes)} reportes</b>` : ''}${v.licor ? ' · +18' : ''}${v.patrocinado ? ' · Patrocinado' : ''}</small>
+        ${v.motivo && v.revision === 'rechazado' ? `<small style="color:var(--err)">${esc(v.motivo)}</small>` : ''}
+        <div class="row wrap" style="gap:6px">${v.vista_previa ? '<button class="btn sm" data-w6="ver">' + ic('play', 'sm') + ' Ver</button>' : ''}${adm && v.revision !== 'aprobado' ? `<button class="btn sm pri" data-w6="ok">${ic('check', 'sm')} Aprobar y publicar</button>` : ''}${adm && v.revision !== 'rechazado' ? '<button class="btn sm danger" data-w6="no">Rechazar</button>' : ''}${!adm ? `<button class="btn sm ghost danger" data-w6="del">${ic('trash', 'sm')} Borrar</button>` : ''}</div></div></article>`;
+  }
+  function verVideo(v) {
+    openModal(mHead(v.producto_nombre || 'Video', 'film') + `<div class="mb"><div class="wk6-prev"><iframe src="${esc(v.vista_previa)}" allow="autoplay" title="Vista previa del video" loading="lazy"></iframe></div><small class="mut">Vista previa desde Google Drive (copia liviana que se publicará).</small></div>`, { wide: true });
+  }
+
+  /** Comprime el video en el celular: 540 px de lado corto, ~600 kbps. Devuelve la copia liviana y la portada. */
+  async function comprimir(file, maxSeg, prog) {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video'); v.src = url; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('No se pudo leer el video. Usa uno grabado con el celular (MP4).')); });
+    const dur = v.duration;
+    if (!isFinite(dur) || dur <= 0) throw new Error('No se pudo leer la duración del video.');
+    if (dur > maxSeg + 0.5) throw new Error(`El video dura ${Math.round(dur)} s. El máximo es ${maxSeg} s: recórtalo en la galería del celular.`);
+    const lado = Math.min(v.videoWidth, v.videoHeight); const k = Math.min(1, 540 / lado);
+    const cw = Math.round(v.videoWidth * k / 2) * 2, ch = Math.round(v.videoHeight * k / 2) * 2;
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d');
+    // portada
+    v.currentTime = Math.min(0.8, dur / 3); await new Promise(r => { v.onseeked = r; });
+    cx.drawImage(v, 0, 0, cw, ch); const portada = cv.toDataURL('image/jpeg', 0.8);
+    const tipos = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    const mime = window.MediaRecorder && cv.captureStream ? tipos.find(t => MediaRecorder.isTypeSupported(t)) : '';
+    if (!mime) { URL.revokeObjectURL(url); if (file.size > 8 * 1048576) throw new Error('Este navegador no puede preparar el video. Grábalo más corto o en calidad 720p.'); return { blob: file, mime: file.type || 'video/mp4', dur, portada, sinComprimir: true }; }
+    const stream = cv.captureStream(30);
+    let ac = null;
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(v); const dest = ac.createMediaStreamDestination(); src.connect(dest); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); } catch (e) { /* sin audio */ }
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 600000, audioBitsPerSecond: 64000 });
+    const partes = []; rec.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
+    v.currentTime = 0; await new Promise(r => { v.onseeked = r; });
+    cx.drawImage(v, 0, 0, cw, ch); if (ac && ac.state === 'suspended') ac.resume().catch(() => { });
+    let vivo = true;
+    const pintar = () => { if (!vivo) return; cx.drawImage(v, 0, 0, cw, ch); prog && prog(Math.min(1, v.currentTime / dur)); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(pintar); else requestAnimationFrame(pintar); };
+    rec.start(1000); v.muted = false;
+    try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
+    pintar();
+    await new Promise(r => { v.onended = r; setTimeout(r, (Math.min(dur, maxSeg) + 1.5) * 1000); });
+    vivo = false; v.pause();
+    await new Promise(r => { rec.onstop = r; rec.stop(); });
+    stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => { }); URL.revokeObjectURL(url);
+    const blob = new Blob(partes, { type: mime.split(';')[0] });
+    if (!blob.size) throw new Error('No se pudo preparar el video. Intenta de nuevo.');
+    // Si la "copia" quedó más pesada que el original (pasa con videos ya livianos), se usa el original
+    if (blob.size > file.size && file.size < 8 * 1048576 && /mp4|webm/.test(file.type)) return { blob: file, mime: file.type, dur, portada, sinComprimir: true };
+    return { blob, mime: mime.split(';')[0], dur, portada };
+  }
+  const aDataUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('No se pudo leer el archivo.')); r.readAsDataURL(b); });
+
+  async function vVideos(main) {
+    if (!guard(['vendedor', 'admin'])) return;
+    if (role() === 'vendedor' && !jefe()) { location.hash = '#/panel'; return; }
+    main.innerHTML = pageH('video', 'Videos de productos', `<button class="btn pri" data-w6="nuevo">${ic('plus', 'sm')} Subir video</button>`) + `<p class="mut" style="margin-top:-4px">Videos cortos de tus productos para el inicio de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}. El administrador los revisa antes de publicarlos.</p><div class="wk6-vg" id="w6L"><div class="skel" style="height:220px"></div></div>`;
+    let d; try { d = await call('wk.videos.mios', {}); } catch (e) { $('#w6L').innerHTML = `<div class="empty">${ic('alert')}<p>${esc(e.message)}</p></div>`; return; }
+    V6.mios = d;
+    const L = $('#w6L'); if (!L) return;
+    L.innerHTML = d.videos.length ? d.videos.map(v => vCard(v, false)).join('') : `<div class="empty">${ic('film')}<p>Aún no has subido videos. Un video de ${d.max_seg} segundos mostrando el producto vende más que una foto.</p></div>`;
+    L.onclick = e => { const b = e.target.closest('[data-w6]'); if (!b) return; const v = d.videos.find(x => x.id === b.closest('[data-id]').dataset.id); if (!v) return;
+      if (b.dataset.w6 === 'ver') verVideo(v);
+      if (b.dataset.w6 === 'del') busy(b, 'Borrando…', async () => { if (!confirm('¿Borrar este video? Se retira del inicio.')) return; try { await call('wk.video.borrar', { id: v.id }); toast('Video borrado'); vVideos(main); } catch (err) { toast(err.message, 'err'); } }); };
+    if (!store.get('tour_wk6_videos_' + (S.user ? S.user.id : ''))) setTimeout(() => Guias.iniciar('videos', true), 800);
+  }
+  async function subirVideo() {
+    const d = V6.mios || { max: 3, max_seg: 30, max_mb: 25, videos: [] };
+    const act = d.videos.filter(v => ['pendiente', 'aprobado', 'revisar'].includes(v.revision)).length;
+    if (act >= d.max) return popup({ type: 'info', title: `Ya tienes ${act} videos activos`, msg: 'Borra uno para subir otro.' });
+    let prods = [];
+    try { const r = await call('list', { e: 'Productos', g: 1, f: S.user && S.user.tienda_id ? { tienda_id: S.user.tienda_id } : {}, q: '', s: 'nombre', d: 1, n: 300, p: 1 }); prods = toObjs(r).recs; } catch (e) { prods = []; }
+    const st = { file: null, listo: null };
+    const box = openModal(mHead('Subir video de producto', 'video') + `<div class="mb stack">
+      <div class="fld"><label for="w6P">Producto que muestra el video</label><select id="w6P"><option value="">Selecciona…</option>${prods.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} · ${pesos(p.precio)}</option>`).join('')}</select><small class="hint">El precio lo toma la app de la ficha del producto, nunca del video.</small></div>
+      <div class="fld"><label>Video <span class="req">*</span></label><div class="row wrap" style="gap:8px"><label class="btn">${ic('film', 'sm')} Elegir video<input type="file" accept="video/mp4,video/webm,video/quicktime" class="hide" id="w6F"></label><label class="btn">${ic('camera', 'sm')} Grabar<input type="file" accept="video/*" capture="environment" class="hide" id="w6G"></label></div>
+        <small class="hint">Vertical, máximo ${d.max_seg} segundos y ${d.max_mb} MB. Muestra el producto real, con buena luz.</small><div id="w6Pr" class="wk6-prog hide"><i></i><span></span></div><div id="w6Pv"></div></div>
+      <div class="fld"><label for="w6D">Descripción corta</label><textarea id="w6D" rows="2" maxlength="160" placeholder="Ej: Hamburguesa al carbón con papas, lista en 15 minutos"></textarea></div>
+      <label class="wk-ckl"><input type="checkbox" id="w6L18"><span>El video muestra bebidas alcohólicas (se verá solo para mayores de 18).</span></label>
+      <label class="wk-ckl"><input type="checkbox" id="w6Ok"><span>Confirmo que el video muestra el producto real y su precio vigente, que tengo permiso de las personas que aparecen y que la música es propia o libre de derechos. <span class="req">*</span></span></label>
+      <div class="ffoot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="w6Go">${ic('upload', 'sm')} Enviar a revisión</button></div></div>`, { wide: true });
+    const prog = (p, txt) => { const b = $('#w6Pr', box); if (!b) return; b.classList.remove('hide'); $('i', b).style.width = Math.round(p * 100) + '%'; $('span', b).textContent = txt; };
+    const elegir = async f => {
+      if (!f) return; st.file = f; st.listo = null; $('#w6Pv', box).innerHTML = '';
+      if (f.size > d.max_mb * 1048576) { toast(`El video pesa ${(f.size / 1048576).toFixed(1)} MB. El máximo es ${d.max_mb} MB.`, 'err'); st.file = null; return; }
+      const go = $('#w6Go', box); go.disabled = true;
+      st.prep = (async () => {
+        try {
+          prog(0, 'Preparando el video… no cierres esta ventana (tarda lo mismo que dura el video)');
+          st.listo = await comprimir(f, d.max_seg, p => prog(p, `Preparando el video… ${Math.round(p * 100)} %`));
+          prog(1, `Listo: ${Math.round(st.listo.dur)} s · ${(st.listo.blob.size / 1048576).toFixed(1)} MB${st.listo.sinComprimir ? ' (sin comprimir)' : ' (copia liviana)'}`);
+          $('#w6Pv', box).innerHTML = `<img src="${esc(st.listo.portada)}" alt="" style="max-height:200px;border-radius:12px;margin-top:8px">`;
+        } catch (err) { st.listo = null; prog(0, ''); $('#w6Pr', box).classList.add('hide'); toast(err.message, 'err'); }
+        finally { go.disabled = false; }
+      })();
+    };
+    $('#w6F', box).onchange = e => elegir(e.target.files[0]);
+    $('#w6G', box).onchange = e => elegir(e.target.files[0]);
+    $('#w6Go', box).onclick = e => busy(e.currentTarget, 'Subiendo…', async () => {
+      if (st.prep) await st.prep;
+      if (!st.listo) return toast('Elige o graba el video.', 'err');
+      if (!$('#w6Ok', box).checked) return toast('Confirma que el video cumple las condiciones.', 'err');
+      try {
+        prog(1, 'Subiendo la copia liviana…');
+        const r = await call('wk.video.subir', { producto_id: $('#w6P', box).value, descripcion: $('#w6D', box).value.trim(), duracion: st.listo.dur, licor: $('#w6L18', box).checked, copia: await aDataUrl(st.listo.blob), portada: st.listo.portada });
+        closeModal(); popup({ type: 'ok', title: '¡Video enviado!', msg: 'El administrador lo revisa y te avisamos cuando quede publicado.' });
+        // El original se guarda en Drive después, sin hacer esperar al dueño
+        if (!st.listo.sinComprimir) aDataUrl(st.file).then(data => call('wk.video.original', { id: r.id, data: data.replace(/^data:video\/[\w.-]+;/, 'data:' + (/webm/.test(st.file.type) ? 'video/webm' : /quicktime/.test(st.file.type) ? 'video/quicktime' : 'video/mp4') + ';') })).catch(() => toast('El original no se pudo guardar en Drive; el video sí quedó enviado.', 'info'));
+        if (/^wk-videos$/.test(hashRuta())) vVideos($('#main'));
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-w6="nuevo"]'); if (b) subirVideo(); });
+
+  async function vVideosRev(main, est) {
+    if (!guard(['admin'])) return;
+    est = est || 'pendiente';
+    const tabs = [['pendiente', 'Por revisar'], ['aprobado', 'Publicados'], ['rechazado', 'Rechazados'], ['todos', 'Todos']];
+    main.innerHTML = pageH('video', 'Videos de productos', '') + `<div class="card pad wk6-gh" id="w6Gh"><div class="skel" style="height:22px"></div></div>
+      <div class="chips" style="margin:12px 0">${tabs.map(t => `<a class="chip ${t[0] === est ? 'on' : ''}" href="#/wk-videos-rev/${t[0]}">${t[1]}</a>`).join('')}</div><div class="wk6-vg" id="w6L"><div class="skel" style="height:220px"></div></div>`;
+    let d; try { d = await call('wk.videos.revision', { estado: est }); } catch (e) { $('#w6L').innerHTML = `<div class="empty">${ic('alert')}<p>${esc(e.message)}</p></div>`; return; }
+    const g = d.github;
+    $('#w6Gh').innerHTML = `<div class="row wrap" style="gap:10px">${ic(g.configurado ? 'okcircle' : 'alert')}<div class="grow"><b>Publicación en GitHub Pages ${g.configurado ? 'configurada' : 'sin configurar'}</b><small class="mut" style="display:block">${g.configurado ? `Repositorio ${esc(g.repo)} · rama ${esc(g.rama)} · carpeta ${esc(g.carpeta)}` : 'Falta el token WK_GH_TOKEN en las propiedades del script. Sigue el paso 6 de la guía de instalación.'}</small></div><button class="btn sm" id="w6Pb">${ic('refresh', 'sm')} Probar conexión</button></div>`;
+    $('#w6Pb').onclick = e => busy(e.currentTarget, 'Probando…', async () => { try { const r = await call('wk.gh.probar', {}); popup({ type: r.ok ? 'ok' : 'err', title: r.ok ? 'GitHub conectado' : 'Revisa la conexión', msg: r.mensaje, stay: 5000 }); } catch (err) { toast(err.message, 'err'); } });
+    const L = $('#w6L');
+    L.innerHTML = d.videos.length ? d.videos.map(v => vCard(v, true)).join('') : `<div class="empty">${ic('film')}<p>No hay videos en esta pestaña.</p></div>`;
+    L.onclick = e => {
+      const b = e.target.closest('[data-w6]'); if (!b) return; const v = d.videos.find(x => x.id === b.closest('[data-id]').dataset.id); if (!v) return;
+      if (b.dataset.w6 === 'ver') verVideo(v);
+      if (b.dataset.w6 === 'ok') {
+        const box = openModal(mHead('Aprobar y publicar', 'check') + `<div class="mb stack"><p style="margin:0"><b>${esc(v.tienda_nombre)}</b> · ${esc(v.producto_nombre || '')}</p>
+          <ul class="mut wk6-chk"><li>El video muestra el producto real y no promete un precio distinto al de la ficha.</li><li>No hay menores consumiendo alcohol, ni contenido ofensivo o engañoso.</li><li>La música es del negocio o libre de derechos.</li></ul>
+          <label class="wk-ckl"><input type="checkbox" id="w6Pa"><span>Es pauta pagada: mostrar la etiqueta <b>Patrocinado</b>.</span></label>
+          <label class="wk-ckl"><input type="checkbox" id="w6A18" ${v.licor ? 'checked' : ''}><span>Contenido para mayores de 18 (bebidas alcohólicas).</span></label>
+          <div class="ffoot"><button class="btn ghost" data-close>Cancelar</button><button class="btn pri" id="w6Ap">${ic('check', 'sm')} Publicar</button></div></div>`, { centro: true });
+        $('#w6Ap', box).onclick = ev => busy(ev.currentTarget, 'Publicando en GitHub…', async () => { try { await call('wk.video.aprobar', { id: v.id, patrocinado: $('#w6Pa', box).checked, licor: $('#w6A18', box).checked }); closeModal(); popup({ type: 'ok', title: 'Video publicado', msg: 'GitHub Pages tarda 1 o 2 minutos en mostrarlo en el inicio.' }); vVideosRev(main, est); } catch (err) { toast(err.message, 'err'); } });
+      }
+      if (b.dataset.w6 === 'no') {
+        const box = openModal(mHead('Rechazar video', 'x') + `<div class="mb stack"><div class="fld"><label for="w6M">Motivo (lo verá el negocio)</label><textarea id="w6M" rows="3" maxlength="200" placeholder="Ej: el precio que se dice en el video no coincide con la ficha."></textarea></div><div class="ffoot"><button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="w6Rj">Rechazar</button></div></div>`, { centro: true });
+        $('#w6Rj', box).onclick = ev => busy(ev.currentTarget, 'Guardando…', async () => { try { await call('wk.video.rechazar', { id: v.id, motivo: $('#w6M', box).value.trim() }); closeModal(); toast('Video rechazado'); vVideosRev(main, est); } catch (err) { toast(err.message, 'err'); } });
+      }
+    };
+  }
+  ROUTES.push([/^wk-videos$/, vVideos], [/^wk-videos-rev(?:\/(\w+))?$/, vVideosRev]);
+
+  /* =====================================================================
+   * 7. DOMICILIARIOS ALIADOS Y OFERTAS DE DOMICILIO (opción A)
+   * ===================================================================== */
+  async function vAliados(main) {
+    if (!guard(['vendedor', 'admin'])) return;
+    main.innerHTML = pageH('moto', 'Domiciliarios aliados', '') + `<div class="banner b-info">${ic('shield')}<div>Cada domiciliario pide vincularse a tu negocio desde su app y tú lo apruebas. Solo los aliados aprobados ven tus pedidos que buscan domiciliario, y solo ven el barrio: la dirección y el teléfono del cliente aparecen cuando el cliente lo elige y él toma el pedido. El domicilio se le paga directo al domiciliario.</div></div><div class="stack" id="w6Al" style="margin-top:12px"><div class="skel" style="height:120px"></div></div>`;
+    let l; try { l = await call('wk.domi.vinculos', {}); } catch (e) { $('#w6Al').innerHTML = `<div class="empty">${ic('alert')}<p>${esc(e.message)}</p></div>`; return; }
+    const pinta = () => { $('#w6Al').innerHTML = l.length ? l.map(x => `<div class="card pad row wrap wk6-al" data-id="${esc(x.id)}" style="gap:10px">${avatarHtml({ nombre: x.repartidor_nombre })}<div class="grow"><b>${esc(x.repartidor_nombre)}</b><small class="mut" style="display:block">${x.estado === 'activo' ? 'Aliado activo' : 'Pide vincularse'} · desde ${esc(String(x.solicitado || '').slice(0, 10))}${x.repartidor_tel ? ' · ' + esc(x.repartidor_tel) : ''}</small></div>
+      ${x.estado === 'pendiente' ? `<button class="btn sm pri" data-al="aprobar">${ic('check', 'sm')} Aprobar</button><button class="btn sm danger" data-al="rechazar">Rechazar</button>` : '<button class="btn sm ghost danger" data-al="retirar">Retirar</button>'}</div>`).join('') : `<div class="empty">${ic('moto')}<p>Aún no tienes domiciliarios aliados. Pídeles que entren a ${esc(S.cfg.APP_NOMBRE || NOMBRE)} como domiciliarios y en <b>Entregas → Mis negocios</b> elijan tu negocio.</p></div>`; };
+    pinta();
+    $('#w6Al').onclick = e => { const b = e.target.closest('[data-al]'); if (!b) return; const id = b.closest('[data-id]').dataset.id;
+      busy(b, 'Guardando…', async () => { try { const r = await call('wk.domi.responder', { id, accion: b.dataset.al }); const x = l.find(y => y.id === id); x.estado = r.estado; if (r.estado === 'retirado') l = l.filter(y => y.id !== id); pinta(); toast(r.estado === 'activo' ? 'Domiciliario aprobado' : 'Listo'); } catch (err) { toast(err.message, 'err'); } }); };
+  }
+  ROUTES.push([/^wk-aliados$/, vAliados]);
+
+  /* ---------- checkout: el cliente propone el valor del domicilio ---------- */
+  const CO = { on: false, valor: 0, zona: '' };
+  function inyectarCheckout(main) {
+    const form = $('#coForm', main); const btn = $('#coBtn', main); if (!form || !btn || $('#wk6Of', main)) return;
+    const min = Number(cf('DOMICILIO_MINIMO')) || 2000;
+    CO.on = false; CO.valor = 0;
+    const tarifa = () => { const z = S.zonas.find(x => x.id === $('#coZona').value); return z ? Number(z.tarifa) || 0 : 0; };
+    const blk = document.createElement('div'); blk.className = 'fld full'; blk.id = 'wk6Of';
+    blk.innerHTML = `<label class="sw" style="margin:0"><input type="checkbox" id="wk6OfOn"><span></span><em>Quiero recibir ofertas de los domiciliarios aliados del negocio</em></label>
+      <div id="wk6OfB" class="hide wk6-ofb"><div class="wk6-ofv"><button type="button" data-d="-500" aria-label="Bajar 500">−</button><label class="sr" for="wk6OfV">Valor que propones</label><input id="wk6OfV" inputmode="numeric" autocomplete="off"><button type="button" data-d="500" aria-label="Subir 500">+</button></div>
+      <small class="hint">Propón cuánto pagas por el domicilio (mínimo ${pesos(min)}). Los domiciliarios aliados aceptan o te contraofertan y tú eliges. Ese valor reemplaza la tarifa de la zona y se le paga <b>directo al domiciliario</b>.</small></div>`;
+    const ref = $('#fViaje', form) || $('#fUb', form); (ref ? ref.parentNode.insertBefore(blk, ref.nextSibling) : $('.frm', form).appendChild(blk));
+    const inp = $('#wk6OfV', blk);
+    const fija = v => { CO.valor = Math.max(min, Math.round((Number(String(v).replace(/\D/g, '')) || 0) / 100) * 100); inp.value = money(CO.valor); };
+    $('#wk6OfOn', blk).onchange = e => { CO.on = e.target.checked; $('#wk6OfB', blk).classList.toggle('hide', !CO.on); if (CO.on && !CO.valor) fija(tarifa() || min); };
+    inp.onchange = () => fija(inp.value);
+    blk.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) fija(CO.valor + Number(b.dataset.d)); });
+    form.addEventListener('change', e => { if (e.target.name === 'tipo') blk.classList.toggle('hide', e.target.value !== 'domicilio'); });
+    // Quién le vende y quién cobra (Ley 1480, art. 53: portal de contacto)
+    const tiendas = [...new Set(Object.values(S.cart || {}).map(i => i.tn || i.tienda_nombre || '').filter(Boolean))];
+    const leg = document.createElement('div'); leg.className = 'wk6-legal';
+    leg.innerHTML = `${ic('shield', 'sm')}<span>${tiendas.length ? `Le compras a <b>${tiendas.map(esc).join(', ')}</b>. ` : 'Le compras directamente a cada negocio. '}${esc(S.cfg.APP_NOMBRE || NOMBRE)} conecta tu pedido con el negocio: no vende, no recibe tu dinero ni cobra el domicilio.</span>`;
+    btn.parentNode.insertBefore(leg, btn);
+  }
+  const _call6 = call;
+  call = function (action, payload) {
+    if (action === 'checkout' && CO.on && payload && payload.tipo_entrega === 'domicilio') {
+      payload = Object.assign({}, payload, { nota: ((payload.nota || '') + ' · Domicilio por oferta: el cliente propone ' + money(CO.valor)).replace(/^ · /, '').slice(0, 300) });
+      const zona = (S.zonas.find(z => z.id === payload.zona_id) || {}).nombre || '';
+      const valor = CO.valor;
+      return _call6(action, payload).then(d => {
+        const peds = (d && d.pedidos) || [];
+        Promise.all(peds.map(p => _call6('wk.domi.solicitar', { pedido_id: p.id, valor, zona }).then(() => p).catch(() => null))).then(ok => { const l = ok.filter(Boolean); if (l.length) setTimeout(() => Buscar.abrir(l[0].id, l[0].codigo), 700); });
+        CO.on = false;
+        return d;
+      });
+    }
+    return _call6(action, payload);
+  };
+
+  /* ---------- "Buscando domiciliarios…" (lo ve el cliente) ---------- */
+  const Buscar = (() => {
+    const B = { tm: 0, n: 0, tip: 0 };
+    const TIPS = [['¡Brrrum!', 'Los domiciliarios aliados del negocio están viendo tu pedido.'], ['¡Cha-ching!', 'Si nadie acepta, sube un poquito el valor.'], ['¡Ojo!', 'El domicilio se le paga directo al domiciliario, no a la app.'], ['¡Toc toc!', 'Puedes cerrar esta ventana: las ofertas también salen en el detalle del pedido.']];
+    function cerrar() { clearInterval(B.tm); clearInterval(B.tip); const o = $('#wk6Bus'); if (o) o.remove(); document.body.style.overflow = ''; }
+    async function abrir(pid, codigo) {
+      cerrar(); B.n = 0;
+      const ov = document.createElement('div'); ov.id = 'wk6Bus'; ov.className = 'wk6-bus'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Buscando domiciliario');
+      ov.innerHTML = `<div class="wk6-bus-in"><button class="icon-btn wk6-x" data-b="x" aria-label="Cerrar">${ic('x')}</button>
+        <div class="wk6-radar" aria-hidden="true"><i></i><i></i><i></i><span>${ic('moto', 'lg')}</span></div>
+        <h2>Buscando domiciliario…</h2><p class="wk6-cod">Pedido ${esc(codigo || '')}</p>
+        <div class="wk6-tipb"><span class="burst" id="wk6Tx">¡Brrrum!</span><p id="wk6Tt">${esc(TIPS[0][1])}</p></div>
+        <div class="wk6-val"><small>Tu oferta</small><b id="wk6Vv">—</b><div class="row" style="gap:6px;justify-content:center"><button class="btn sm white" data-b="sube" data-d="500">+ $500</button><button class="btn sm white" data-b="sube" data-d="1000">+ $1.000</button></div><small id="wk6Vt" class="mut"></small></div>
+        <div class="wk6-ofs" id="wk6Ofs"></div>
+        <button class="btn ghost block" data-b="cancel">Cancelar la búsqueda</button></div>`;
+      document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+      let i = 0; B.tip = setInterval(() => { i = (i + 1) % TIPS.length; const x = $('#wk6Tx'), t = $('#wk6Tt'); if (x) { x.textContent = TIPS[i][0]; x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); } if (t) t.textContent = TIPS[i][1]; }, 4200);
+      let estado = null;
+      const pinta = async () => {
+        try { estado = await call('wk.domi.ofertas', { pedido_id: pid }); } catch (e) { return; }
+        if (!$('#wk6Bus')) return;
+        $('#wk6Vv').textContent = money(estado.valor_cliente);
+        const seg = Math.max(0, Math.round(((Number(estado.vence) || 0) - Date.now()) / 1000));
+        $('#wk6Vt').textContent = estado.estado === 'buscando' ? `Quedan ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}` : estado.estado === 'vencido' ? 'Se acabó el tiempo: sube la oferta para buscar otra vez.' : '';
+        const ofs = estado.ofertas.filter(o => o.estado === 'abierta');
+        if (ofs.length > B.n) sonar('oferta'); B.n = ofs.length;
+        if (estado.estado === 'asignado') { $('#wk6Ofs').innerHTML = `<div class="wk6-ok">${ic('okcircle', 'lg')}<b>${esc(estado.repartidor_nombre)} lleva tu pedido</b><span>Domicilio acordado: ${money(estado.valor_final)}, se le paga directo.</span></div>`; clearInterval(B.tm); return; }
+        $('#wk6Ofs').innerHTML = ofs.length ? ofs.map(o => `<div class="wk6-of"><span class="wk6-av">${ic(vehIc(o.vehiculo), 'sm')}</span><div class="grow"><b>${esc(o.repartidor_nombre)}</b><small>${o.tipo === 'acepta' ? 'Acepta tu valor' : 'Te contraoferta'}</small></div><b class="wk6-pr">${money(o.valor)}</b><button class="btn sm lime" data-b="elegir" data-id="${esc(o.id)}">Elegir</button></div>`).join('') : '<p class="mut wk6-nada">Aún no hay ofertas.</p>';
+      };
+      ov.addEventListener('click', e => {
+        const b = e.target.closest('[data-b]'); if (!b) return;
+        if (b.dataset.b === 'x') return cerrar();
+        if (b.dataset.b === 'sube') busy(b, '…', async () => { try { await call('wk.domi.solicitar', { pedido_id: pid, valor: (estado ? estado.valor_cliente : 0) + Number(b.dataset.d) }); pinta(); } catch (err) { toast(err.message, 'err'); } });
+        if (b.dataset.b === 'elegir') busy(b, '…', async () => { try { const r = await call('wk.domi.elegir', { oferta_id: b.dataset.id }); sonar('exito'); popup({ type: 'ok', title: '¡Listo!', msg: `${r.repartidor_nombre} lleva tu pedido por ${money(r.valor_final)}.` }); pinta(); } catch (err) { toast(err.message, 'err'); } });
+        if (b.dataset.b === 'cancel') busy(b, '…', async () => { try { await call('wk.domi.cancelar', { pedido_id: pid }); } catch (err) { /* sigue */ } cerrar(); toast('Búsqueda cancelada. El negocio puede asignarte un domiciliario.', 'info'); });
+      });
+      pinta(); B.tm = setInterval(pinta, 5000);
+    }
+    return { abrir, cerrar };
+  })();
+  V6.buscar = Buscar;
+
+  /* ---------- detalle del pedido: ofertas (cliente) y elegido (negocio) ---------- */
+  const _renderPedido6 = renderPedido;
+  renderPedido = function (box, o) {
+    _renderPedido6(box, o);
+    if (o.tipo_entrega !== 'domicilio' || !S.user) return;
+    const a = actorOf(o); if (!['cliente', 'vendedor', 'admin'].includes(a)) return;
+    call('wk.domi.ofertas', { pedido_id: o.id }).then(d => {
+      if (!d || d.estado === 'sin_solicitud' || !box.isConnected || $('.wk6-pof', box)) return;
+      const el = document.createElement('div'); el.className = 'banner b-info wk6-pof';
+      el.innerHTML = d.estado === 'asignado' ? `${ic('moto')}<div><b>Domicilio por oferta:</b> ${esc(d.repartidor_nombre)} · ${money(d.valor_final)} (se le paga directo al domiciliario; reemplaza la tarifa de la zona).</div>`
+        : `${ic('moto')}<div><b>Domicilio por oferta:</b> el cliente propone ${money(d.valor_cliente)} · ${d.ofertas.filter(x => x.estado === 'abierta').length} oferta(s).${a === 'cliente' && d.estado !== 'cancelado' ? ` <button class="btn sm" data-b6="ver">Ver ofertas</button>` : ''}</div>`;
+      const mb = $('.mb', box); if (mb) mb.prepend(el);
+      const bv = $('[data-b6=ver]', el); if (bv) bv.onclick = () => { closeModal(); Buscar.abrir(o.id, o.codigo); };
+    }).catch(() => { });
+  };
+  const _assignDlg6 = assignDlg;
+  assignDlg = async function (o) {
+    const r = _assignDlg6(o);
+    call('wk.domi.elegido', { pedido_id: o.id }).then(x => {
+      if (!x || x.estado !== 'asignado') return; const mb = MODAL && MODAL.el && $('.mb', MODAL.el); if (!mb) return;
+      const el = document.createElement('div'); el.className = 'banner b-ok'; el.style.marginBottom = '10px';
+      el.innerHTML = `${ic('okcircle')}<div>El cliente eligió a <b>${esc(x.repartidor_nombre)}</b> por ${money(x.valor_final)}. Asígnalo aquí si él no ha podido tomar el pedido.</div>`; mb.prepend(el);
+    }).catch(() => { });
+    return r;
+  };
+
+  /* ---------- modo domiciliario (Entregas) ---------- */
+  const Domi = { tm: 0, n: -1, ult: '' };
+  async function panelDomi(main) {
+    if (role() !== 'repartidor' || $('#wk6Dp', main)) return;
+    const p = document.createElement('section'); p.id = 'wk6Dp'; p.className = 'wk6-dp';
+    p.innerHTML = `<div class="wk6-dh"><span class="wk6-dlogo">${WK_MARK}</span><div class="grow"><b>Modo domiciliario</b><small id="wk6Dn">Cargando tus negocios…</small></div><button class="btn sm" id="wk6Neg">${ic('store', 'sm')} Mis negocios</button><a class="btn sm danger" id="wk6Seg" href="tel:123">${ic('shield', 'sm')} 123</a></div>
+      <div id="wk6El"></div><h3 class="wk6-dt">${ic('bell', 'sm')} Solicitudes de tus negocios</h3><div class="stack" id="wk6Sol"><div class="skel" style="height:90px"></div></div>
+      <p class="wk6-dnote">${ic('alert', 'sm')} Solo llevas la mercancía del pedido. No recibas paquetes cerrados ni encargos que no sean del pedido. Ante una emergencia, llama al 123.</p>`;
+    const ph = $('.page-h', main); if (ph) ph.after(p); else main.prepend(p);
+    $('#wk6Neg').onclick = () => misNegocios();
+    p.addEventListener('click', e => {
+      const b = e.target.closest('[data-d6]'); if (!b) return; const pid = b.closest('[data-p]').dataset.p;
+      const sol = (Domi.lista || []).find(x => String(x.pedido_id) === pid);
+      if (b.dataset.d6 === 'acepta') busy(b, '…', async () => { try { await call('wk.domi.ofertar', { pedido_id: pid, valor: sol.valor_cliente, vehiculo: S.user.vehiculo || '' }); toast('Oferta enviada. El cliente elige.'); cargarDomi(); } catch (err) { toast(err.message, 'err'); } });
+      if (b.dataset.d6 === 'contra') { const v = sol.valor_cliente + Number(b.dataset.v); busy(b, '…', async () => { try { await call('wk.domi.ofertar', { pedido_id: pid, valor: v, vehiculo: S.user.vehiculo || '' }); toast('Contraoferta de ' + money(v) + ' enviada.'); cargarDomi(); } catch (err) { toast(err.message, 'err'); } }); }
+      if (b.dataset.d6 === 'retira') busy(b, '…', async () => { try { await call('wk.domi.retirar', { pedido_id: pid }); cargarDomi(); } catch (err) { toast(err.message, 'err'); } });
+      if (b.dataset.d6 === 'tomar') busy(b, 'Tomando…', async () => {
+        try { await call('tomar', { id: pid }); await call('wk.domi.tomado', { pedido_id: pid }); sonar('exito'); popup({ type: 'ok', title: '¡Pedido tomado!', msg: 'Ya lo ves en "Mis entregas". ¡Buen viaje!' }); clearCache && clearCache('Pedidos'); route(); }
+        catch (err) { popup({ type: 'err', title: 'No se pudo tomar', msg: err.message + ' Pídele al negocio que te asigne desde "Pedir domiciliario".', stay: 6000 }); }
+      });
+    });
+    await cargarDomi(true);
+    clearInterval(Domi.tm); Domi.tm = setInterval(() => { if (hashRuta() !== 'entregas') { clearInterval(Domi.tm); return; } cargarDomi(); }, 15000);
+    if (!store.get('tour_wk6_domi_' + S.user.id)) setTimeout(() => Guias.iniciar('domi', true), 900);
+  }
+  async function cargarDomi(primera) {
+    let d; try { d = await call('wk.domi.disponibles', {}); } catch (e) { const s = $('#wk6Sol'); if (s) s.innerHTML = `<p class="mut">${esc(e.message)}</p>`; return; }
+    if (!$('#wk6Dp')) return;
+    Domi.lista = d.pedidos;
+    $('#wk6Dn').textContent = d.negocios ? `${d.negocios} ${d.negocios === 1 ? 'negocio aliado' : 'negocios aliados'}` : 'Aún no estás vinculado a ningún negocio';
+    $('#wk6El').innerHTML = d.elegidos.map(x => `<div class="wk6-eleg" data-p="${esc(x.pedido_id)}"><span class="burst">¡Te eligieron!</span><div class="grow"><b>${esc(x.tienda_nombre)} · ${esc(x.codigo)}</b><small>Domicilio acordado: ${money(x.valor_final)}</small></div><button class="btn lime" data-d6="tomar">${ic('moto', 'sm')} Tomar pedido</button></div>`).join('');
+    const firma = d.pedidos.map(x => x.pedido_id).join(',') + '|' + d.elegidos.map(x => x.pedido_id).join(',');
+    if (!primera && firma !== Domi.ult && (d.pedidos.length > Math.max(0, Domi.n) || d.elegidos.length)) sonar('oferta');
+    Domi.ult = firma; Domi.n = d.pedidos.length;
+    $('#wk6Sol').innerHTML = d.pedidos.length ? d.pedidos.map(x => `<article class="wk6-sol" data-p="${esc(x.pedido_id)}"><div class="row" style="gap:8px"><b class="grow">${esc(x.tienda_nombre)}</b><small>${esc(ago(x.creado))}</small></div>
+      <div class="row" style="gap:8px"><span class="mut">${ic('pin', 'sm')} ${esc(x.zona || 'Zona del cliente')}</span><span class="grow"></span><span class="wk6-pr">${money(x.valor_cliente)}</span></div>
+      ${x.mi_oferta ? `<div class="row" style="gap:8px"><small class="grow">Tu oferta: <b>${money(x.mi_oferta)}</b> · esperando al cliente</small><button class="btn sm ghost" data-d6="retira">Retirar</button></div>`
+        : `<div class="row wrap" style="gap:6px"><button class="btn sm lime" data-d6="acepta">${ic('check', 'sm')} Aceptar ${money(x.valor_cliente)}</button><button class="btn sm" data-d6="contra" data-v="500">+500</button><button class="btn sm" data-d6="contra" data-v="1000">+1.000</button><button class="btn sm" data-d6="contra" data-v="2000">+2.000</button></div>`}</article>`).join('')
+      : `<p class="mut wk6-nada">${d.negocios ? 'No hay pedidos buscando domiciliario ahora. Te avisamos con un sonido.' : 'Toca <b>Mis negocios</b> y pide vincularte a los negocios con los que trabajas.'}</p>`;
+  }
+  async function misNegocios() {
+    const box = openModal(mHead('Mis negocios aliados', 'store') + `<div class="mb stack"><div id="w6Mn"><div class="skel" style="height:80px"></div></div>
+      <div class="fld"><label for="w6Nt">Pedir vincularme a un negocio</label><div class="row" style="gap:8px"><select id="w6Nt" class="grow"><option value="">Cargando…</option></select><button class="btn pri" id="w6Nv">Pedir</button></div><small class="hint">El dueño del negocio lo aprueba. Solo verás pedidos de los negocios que te aprueben.</small></div></div>`, { centro: true });
+    const pinta = async () => { const l = await call('wk.domi.vinculos', {}).catch(() => []); const m = $('#w6Mn', box); if (!m) return; m.innerHTML = l.length ? l.map(x => `<div class="row wk6-mn" style="gap:8px" data-id="${esc(x.id)}">${ic('store', 'sm')}<b class="grow">${esc(x.tienda_nombre)}</b><span class="badge ${x.estado === 'activo' ? 'b-ok' : 'b-warn'}">${x.estado === 'activo' ? 'Aliado' : 'Esperando aprobación'}</span><button class="btn sm ghost" data-mn="retirar" aria-label="Retirarme de ${esc(x.tienda_nombre)}">${ic('x', 'sm')}</button></div>`).join('') : '<p class="mut" style="margin:0">Aún no estás vinculado a ningún negocio.</p>'; };
+    pinta();
+    try { const d = await call('list', { e: 'Tiendas', g: 0, f: {}, q: '', s: 'nombre', d: 1, n: 300, p: 1 }); const t = toObjs(d).recs; $('#w6Nt', box).innerHTML = '<option value="">Selecciona el negocio…</option>' + t.map(x => `<option value="${esc(x.id)}">${esc(x.nombre)}</option>`).join(''); } catch (e) { $('#w6Nt', box).innerHTML = '<option value="">No se pudo cargar</option>'; }
+    $('#w6Nv', box).onclick = e => busy(e.currentTarget, '…', async () => { const tid = $('#w6Nt', box).value; if (!tid) return toast('Elige el negocio.', 'err'); try { const r = await call('wk.domi.vincular', { tienda_id: tid }); toast(r.estado === 'activo' ? 'Ya eres aliado de ese negocio.' : 'Solicitud enviada al negocio.'); pinta(); } catch (err) { toast(err.message, 'err'); } });
+    box.addEventListener('click', e => { const b = e.target.closest('[data-mn]'); if (!b) return; busy(b, '…', async () => { try { await call('wk.domi.responder', { id: b.closest('[data-id]').dataset.id, accion: 'retirar' }); pinta(); cargarDomi(); } catch (err) { toast(err.message, 'err'); } }); });
+  }
+
+  /* ---------- envolver vistas existentes ---------- */
+  function envolver(prueba, despues) {
+    const r = ROUTES.find(x => x[0] && x[0].test && x[0].test(prueba)); if (!r) return;
+    const f = r[1]; r[1] = function (main, ...a) { const x = f(main, ...a); Promise.resolve(x).then(() => despues(main, ...a)).catch(() => { }); setTimeout(() => despues(main, ...a), 450); return x; };
+  }
+  envolver('checkout', main => inyectarCheckout(main));
+  envolver('entregas', main => { document.body.classList.add('wk6-domi'); panelDomi(main); });
+  envolver('cuenta', main => cuentaV6(main));
+  envolver('', main => { if (cliente() && !store.get('tour_wk6_explorar_' + (S.user ? S.user.id : 'anon')) && store.get('tour_wk6_feed_' + (S.user ? S.user.id : 'anon'))) setTimeout(() => { if (hashRuta() === '') Guias.iniciar('explorar', true); }, 1600); });
+
+  /* ---------- ficha del producto: a quién le compras ---------- */
+  const _openProduct6 = openProduct;
+  openProduct = async function (p) {
+    const r = await _openProduct6(p);
+    const mb = MODAL && MODAL.el && $('.mb', MODAL.el);
+    if (mb && !$('.wk6-legal', mb) && (p.tienda_id__n || p.tienda_nombre)) { const d = document.createElement('div'); d.className = 'wk6-legal'; d.innerHTML = `${ic('store', 'sm')}<span>Le compras a <b>${esc(p.tienda_id__n || p.tienda_nombre)}</b>. El precio lo fija el negocio. ${esc(S.cfg.APP_NOMBRE || NOMBRE)} no vende ni cobra.</span>`; mb.appendChild(d); }
+    return r;
+  };
+
+  /* =====================================================================
+   * 8. CUENTA: preferencias, guías y modo domiciliario
+   * ===================================================================== */
+  function cuentaV6(main) {
+    if ($('#wk6Cu', main) || !/^cuenta$/.test(hashRuta())) return;
+    const sec = document.createElement('section'); sec.id = 'wk6Cu'; sec.className = 'card pad wk6-cu';
+    const op = (k, v, txt, def) => `<label class="wk6-seg-o"><input type="radio" name="${k}" value="${v}" ${(ls.get(k) || def) === v ? 'checked' : ''}><span>${txt}</span></label>`;
+    const r = role();
+    sec.innerHTML = `<h3>${ic('sliders', 'sm')} Preferencias de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</h3>
+      <div class="wk6-pref" id="wk6Vid"><b>Videos del inicio</b><div class="wk6-seg">${op('vid', 'auto', 'Automático', 'auto')}${op('vid', 'siempre', 'Siempre', 'auto')}${op('vid', 'ahorro', 'Ahorro de datos', 'auto')}</div><small class="mut">Automático: se reproducen solos con buena señal y se detienen con el ahorro de datos del celular.</small></div>
+      <div class="wk6-pref" id="wk6Snd"><b>Sonido de avisos</b><div class="wk6-seg">${op('snd', 'wuaki', 'Wuaki', 'wuaki')}${op('snd', 'clasico', 'Clásico', 'wuaki')}${op('snd', 'silencio', 'Silencio', 'wuaki')}</div><div class="row wrap" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-ps="aviso">${ic('vol', 'sm')} Aviso</button><button class="btn sm ghost" data-ps="pedido">Pedido nuevo</button><button class="btn sm ghost" data-ps="mensaje">Mensaje</button><button class="btn sm ghost" data-ps="oferta">Oferta de domicilio</button></div></div>
+      <div class="wk6-pref" id="wk6Tem"><b>Decoración de temporada</b><div class="wk6-seg">${op('deco', 'si', 'Activada', 'si')}${op('deco', 'no', 'Desactivada', 'si')}</div><small class="mut">${V6.tema ? 'Hoy: ' + esc(V6.tema.nombre) + '.' : 'Se activa sola en Navidad, Carnaval, Semana Santa y otras fechas.'}</small></div>
+      <div class="wk6-pref" id="wk6Guias"><b>Guías paso a paso</b><div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div></div>
+      <div class="wk6-pref"><b>Modo domiciliario</b>${r === 'repartidor' ? `<p class="mut" style="margin:4px 0 8px">Recibe solicitudes de tus negocios aliados y haz tus ofertas.</p><a class="btn lime" href="#/entregas">${ic('moto', 'sm')} Abrir modo domiciliario</a>` : `<p class="mut" style="margin:4px 0 8px">¿Haces domicilios en tu pueblo? Regístrate y vincúlate a los negocios con los que trabajas.</p><a class="btn" href="#/domiciliario">${ic('moto', 'sm')} Quiero ser domiciliario</a>`}</div>`;
+    main.appendChild(sec);
+    sec.addEventListener('change', e => { const t = e.target; if (!t.name) return; ls.set(t.name, t.value); if (t.name === 'deco') Temporada.aplicar(); if (t.name === 'snd') sonar('aviso'); toast('Preferencia guardada'); });
+    sec.addEventListener('click', e => { const g = e.target.closest('[data-guia]'); if (g) Guias.iniciar(g.dataset.guia); const s = e.target.closest('[data-ps]'); if (s) { audUnlock(); cargarSonidos(); setTimeout(() => sonar(s.dataset.ps), 120); } });
+  }
+
+  /* =====================================================================
+   * 9. GUÍAS CON ONOMATOPEYAS (usa el mismo recorrido de la app)
+   * ===================================================================== */
+  const Guias = (() => {
+    const c1 = () => $('.wk6-card.on') || $('.wk6-card[data-i]');
+    const G = {
+      feed: { t: 'El inicio con videos', x: '¡Zuum!', r: 'feed', pasos: [
+        { r: 'feed', el: () => c1() && $('.wk6-media', c1()), x: '¡Zuum!', t: 'Desliza hacia arriba', d: 'Cada video es un producto de un negocio de tu pueblo. Desliza para ver el siguiente.' },
+        { r: 'feed', el: () => c1() && $('.wk6-store', c1()), x: '¡Toc toc!', t: 'El negocio que vende', d: 'Toca el nombre para entrar a su vitrina. Siempre le compras directo al negocio.' },
+        { r: 'feed', el: () => c1() && $('.wk6-quiero', c1()), x: '¡Ñam!', t: 'Lo quiero', d: 'Abre el producto con su precio real y lo agregas al carrito.' },
+        { r: 'feed', el: () => c1() && ($('[data-v6=fav]', c1()) || $('[data-v6=share]', c1())), x: '¡Muak!', t: 'Favorito y compartir', d: 'Guárdalo para después o compártelo por WhatsApp.' },
+        { r: 'feed', el: () => c1() && $('[data-v6=rep]', c1()), x: '¡Ojo!', t: 'Reportar', d: 'Si un video engaña o no es apropiado, repórtalo. El administrador lo revisa.' },
+        { r: 'feed', el: () => $('#bnav .wk6-mid'), x: '¡Pum!', t: 'Siempre vuelves aquí', d: 'El logo del centro te trae a los videos.' },
+        { r: 'feed', el: () => $('#bnav a[data-r=""]'), x: '¡Bip!', t: 'Explorar', d: 'Busca productos, categorías, ofertas y los estados de los negocios.' }] },
+      explorar: { t: 'Explorar la vitrina', x: '¡Bip!', r: '', pasos: [
+        { r: '', el: () => $('#topSearch') || $('#q'), x: '¡Bip!', t: 'Busca lo que necesitas', d: 'Escribe el producto o el negocio. Ej.: "pollo", "arroz", "droguería".' },
+        { r: '', el: () => $('.stories-top:not(.hide)'), x: '¡Plop!', t: 'Estados de 24 horas', d: 'Las novedades del día de cada negocio. Los nuevos tienen el círculo de color.' },
+        { r: '', el: () => $('#band'), x: '¡Zas!', t: 'Promociones', d: 'Las pautas de los negocios. Las pagadas dicen que son publicidad.' },
+        { r: '', el: () => $('#depU:not(:empty)') || $('.atajos'), x: '¡Tin!', t: 'Categorías', d: 'Comidas, mercado, droguería, ropa y más.' },
+        { r: '', el: () => $('.biz'), x: '¡Ding!', t: '¿Tienes negocio o moto?', d: 'Registra tu negocio o hazte domiciliario aliado.' }] },
+      pedido: { t: 'Hacer un pedido', x: '¡Rrrum!', r: 'checkout', antes: () => { if (!Object.keys(S.cart || {}).length) { popup({ type: 'info', title: 'Tu carrito está vacío', msg: 'Agrega un producto y vuelve a abrir esta guía.' }); return false; } return true; }, pasos: [
+        { r: 'checkout', el: () => $('#coForm .radio-cards'), x: '¡Rrrum!', t: '¿Domicilio o recoger?', d: 'Elige si te lo llevan o pasas por él.' },
+        { r: 'checkout', el: () => $('#fDir:not(.hide)') || $('#coZona'), x: '¡Aquí!', t: 'Tu dirección', d: 'Con referencias: "casa azul frente al parque".' },
+        { r: 'checkout', el: () => $('#wk6Of:not(.hide)'), x: '¡Cha-ching!', t: 'Propón el valor del domicilio', d: 'Actívalo y los domiciliarios aliados te harán ofertas. Tú eliges.' },
+        { r: 'checkout', el: () => $('#coPago'), x: '¡Clin!', t: 'Cómo pagas', d: 'Le pagas directo al negocio (efectivo o transferencia).' },
+        { r: 'checkout', el: () => $('.wk6-legal') , x: '¡Ojo!', t: 'A quién le compras', d: 'El negocio te vende y responde por el producto. La app solo los conecta.' },
+        { r: 'checkout', el: () => $('#coBtn'), x: '¡Listo!', t: 'Confirma', d: 'Te avisamos con sonido cuando el negocio acepte.' }] },
+      seguimiento: { t: 'Seguir mi pedido', x: '¡Tic tac!', r: 'pedidos', pasos: [
+        { r: 'pedidos', el: () => $('.ped'), x: '¡Tic tac!', t: 'Tu pedido', d: 'Aquí ves en qué va: aceptado, preparando, en camino, entregado.' },
+        { r: 'pedidos', el: () => $('.ped .actions'), x: '¡Toc!', t: 'Detalle y ayuda', d: 'Abre el detalle para ver el domiciliario, escribirle al negocio o cancelar si aún no lo aceptan.' },
+        { r: 'pedidos', el: () => $('#bnav a[data-r="pedidos"]') || $('#side a[data-r="pedidos"]'), x: '¡Ding!', t: 'Siempre a la mano', d: 'Desde la barra de abajo vuelves a tus pedidos.' }] },
+      cuenta: { t: 'Mi cuenta', x: '¡Clic!', r: 'cuenta', pasos: [
+        { r: 'cuenta', el: () => $('#wk6Vid'), x: '¡Clic!', t: 'Ahorra datos', d: 'Elige si los videos se reproducen solos o solo cuando los tocas.' },
+        { r: 'cuenta', el: () => $('#wk6Snd'), x: '¡Ring!', t: 'Tus sonidos', d: 'Escoge el sonido de los avisos y pruébalo.' },
+        { r: 'cuenta', el: () => $('#wk6Tem'), x: '¡Tachán!', t: 'Decoración de temporada', d: 'En Navidad, Carnaval y otras fechas la app se viste de fiesta. Puedes apagarla.' },
+        { r: 'cuenta', el: () => $('#wk6Guias'), x: '¡Pum!', t: 'Repite las guías', d: 'Aquí vuelves a ver cualquier guía cuando quieras.' }] },
+      domi: { t: 'Modo domiciliario', x: '¡Brrrum!', r: 'entregas', rol: 'repartidor', pasos: [
+        { r: 'entregas', el: () => $('#swDispo') && $('#swDispo').closest('label'), x: '¡Clic!', t: 'Conéctate', d: 'Actívalo cuando estés listo para trabajar. Apágalo al terminar.' },
+        { r: 'entregas', el: () => $('#wk6Neg'), x: '¡Choque!', t: 'Tus negocios aliados', d: 'Pide vincularte a los negocios con los que trabajas. El dueño te aprueba.' },
+        { r: 'entregas', el: () => $('#wk6Sol'), x: '¡Ring ring!', t: 'Solicitudes', d: 'Cuando un cliente pide domicilio, suena y aparece aquí. Acepta su valor o contraoferta.' },
+        { r: 'entregas', el: () => $('#wk6El:not(:empty)') || $('#wk6Sol'), x: '¡Yuju!', t: 'Si te eligen', d: 'Toca "Tomar pedido". Ahí ves la dirección y el teléfono del cliente.' },
+        { r: 'entregas', el: () => $('#wk6Seg'), x: '¡Uiuu!', t: 'Seguridad', d: 'Ante cualquier emergencia, llama al 123. Solo llevas la mercancía del pedido.' }] },
+      videos: { t: 'Subir videos (negocio)', x: '¡Acción!', r: 'wk-videos', rol: 'jefe', pasos: [
+        { r: 'wk-videos', el: () => $('[data-w6=nuevo]'), x: '¡Acción!', t: 'Sube un video', d: 'Máximo 30 segundos, vertical, mostrando el producto real.' },
+        { r: 'wk-videos', el: () => $('#w6L'), x: '¡Tic tac!', t: 'Revisión', d: 'El administrador lo revisa. Cuando lo aprueba, sale en el inicio de todos.' },
+        { r: 'wk-videos', el: () => $('#side a[data-r="wk-aliados"]') || $('[data-w6=nuevo]'), x: '¡Brrrum!', t: 'Domiciliarios aliados', d: 'Aprueba a los domiciliarios que trabajan con tu negocio.' }] }
+    };
+    const puede = g => !g.rol || (g.rol === 'repartidor' ? role() === 'repartidor' : g.rol === 'jefe' ? (role() === 'vendedor' && jefe()) || esAdm() : true);
+    function lista() { return Object.keys(G).filter(k => puede(G[k])).map(k => [k, G[k].t, G[k].x]); }
+    function iniciar(k, auto) {
+      const g = G[k]; if (!g || !puede(g) || TOUR.on || MODAL) return;
+      if (g.antes && !g.antes()) return;
+      const key = 'tour_wk6_' + k + '_' + (S.user ? S.user.id : 'anon');
+      if (auto) store.set(key, '1');
+      tourIniciar(g.pasos, key);
+    }
+    return { iniciar, lista, G };
+  })();
+  V6.guias = Guias;
+  // Final de las guías de V6: mensaje general (el de la app es para el dueño que publica su tienda)
+  const _tourIr6 = tourIr;
+  tourIr = async function (i) {
+    if (TOUR.on && /^tour_wk6_/.test(TOUR.key || '') && i >= TOUR.pasos.length) { tourFin(); popup({ title: '¡Guía terminada!', msg: 'Puedes repetirla cuando quieras en Cuenta → Guías.', type: 'ok', sound: 'exito' }); return; }
+    return _tourIr6(i);
+  };
 })();
 
 </script>
