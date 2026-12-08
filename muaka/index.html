@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://adsxervus-ctei.github.io/shop/muaka/">
 <meta property="og:title" content="Wuaki · Lo que conecta al Zode de Loba">
 <meta property="og:description" content="Los negocios de tu pueblo en videos. Pide a domicilio o recoge en tienda.">
-<meta property="og:image" content="https://adsxervus-ctei.github.io/shop/muaka/compartir.png">
+<meta property="og:image" content="https://adsxervus-ctei.github.io/shop/muaka/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wuaki: los negocios de tu pueblo en videos">
@@ -2436,6 +2437,91 @@ body.wk6-feed{background:#000}
 
 /* Explorar sin la fila de estados (círculos de los negocios) */
 body.wk6-sin-estados .stories-top{display:none!important}
+
+
+/* =====================================================================
+ * 6.3 · ZONA SEGURA DEL FEED
+ * Celular: lo de abajo ocupa menos, los botones de la derecha son más angostos y al tocar el video se esconde todo.
+ * Computador: el nombre, la descripción y los botones van al LADO del video; el video queda limpio.
+ * Las medidas coinciden con la plantilla plantillas/wuaki-zona-segura.png (1080 × 1920).
+ * ===================================================================== */
+.wk6-frame::after{background:linear-gradient(180deg,rgba(0,0,0,.38) 0,rgba(0,0,0,0) 11%,rgba(0,0,0,0) 66%,rgba(0,0,0,.72) 100%)}
+.wk6-info{right:58px;padding:0 12px 30px;gap:3px;transition:opacity .25s}
+/* 30 px abajo: el botón W de la barra sobresale encima del video */
+.wk6-who{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.wk6-store{gap:6px;padding:3px 10px 3px 3px;font-size:12.5px;min-width:0;max-width:100%}
+.wk6-lg{width:24px;height:24px;border-radius:50%;flex:none;object-fit:cover;background:var(--acc);color:#14181b;display:grid;place-items:center}
+.wk6-lg .ic{width:14px;height:14px}
+.wk6-who .wk6-tag{position:static;flex:none;font-size:9.5px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.9)}
+.wk6-pn{font-size:16px;line-height:1.25;-webkit-line-clamp:1}
+.wk6-desc{font-size:13px;line-height:1.35;-webkit-line-clamp:1;cursor:pointer}
+.wk6-info.abierta .wk6-desc{-webkit-line-clamp:5}
+.wk6-row{gap:8px;margin-top:2px;flex-wrap:nowrap}
+.wk6-precio{font-size:17px}
+.wk6-precio s{font-size:12px}
+.wk6-quiero{height:32px;padding:0 12px;font-size:13.5px;white-space:nowrap}
+.wk6-leg{font-size:10.5px;opacity:.75;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk6-leg .l{display:none}
+.wk6-alc{display:block;font-size:10.5px;line-height:1.3;margin-top:1px;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-weight:600}
+.wk6-rail{right:2px;bottom:8px;gap:9px}
+.wk6-rail button{min-width:52px;font-size:10px;gap:2px}
+.wk6-rail button .ic{width:40px;height:40px;padding:9px}
+.wk6-top{padding:10px 12px 6px;padding-top:max(10px,env(safe-area-inset-top))}
+.wk6-tb{width:38px;height:38px}
+.wk6-aviso{top:54px}
+.wk6-feed-w.ancho .wk6-card:not(.img) .wk6-media video,.wk6-feed-w.ancho .wk6-card:not(.img) .wk6-media .wk6-po{object-fit:contain}
+/* modo limpio: solo queda el video (y el aviso del alcohol, que la ley pide siempre a la vista) */
+.wk6-feed-w.limpio .wk6-top,.wk6-feed-w.limpio .wk6-rail,.wk6-feed-w.limpio .wk6-navv,.wk6-feed-w.limpio .wk6-aviso{opacity:0;pointer-events:none}
+.wk6-feed-w.limpio .wk6-info>*:not(.wk6-alc){visibility:hidden}
+.wk6-feed-w.limpio .wk6-frame::after{opacity:0}
+.wk6-top,.wk6-rail,.wk6-navv,.wk6-frame::after{transition:opacity .25s}
+.wk6-hint{position:absolute;z-index:6;left:50%;top:46%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:w6hint 2.2s ease forwards}
+@keyframes w6hint{0%{opacity:0;transform:translate(-50%,8px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media (min-width:600px){
+  .wk6-info{right:0;padding:0 14px 16px}
+  .wk6-pn{font-size:18px;-webkit-line-clamp:2}
+  .wk6-desc{-webkit-line-clamp:2}
+  .wk6-leg{white-space:normal}
+  .wk6-leg .c{display:none}.wk6-leg .l{display:inline}
+  .wk6-rail{bottom:auto;right:auto}
+}
+
+/* computador (carrusel 3D): video limpio a la izquierda, información y botones a la derecha */
+.w6-3d .wk6-card{top:var(--w6-top,0);bottom:auto;height:var(--w6-ch,100%)}
+.w6-3d .wk6-card .wk6-frame{overflow:visible;background:transparent;box-shadow:none}
+.w6-3d .wk6-card .wk6-media{border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.w6-3d .wk6-card .wk6-marca,.w6-3d .wk6-card .wk6-18{border-radius:16px}
+.w6-3d .wk6-frame::after{display:none}
+.w6-3d .wk6-card.on .wk6-frame{-webkit-box-reflect:none}
+.w6-3d .wk6-card.on .wk6-media{-webkit-box-reflect:below 6px linear-gradient(transparent 82%,rgba(255,255,255,.10))}
+.w6-3d .wk6-card .wk6-info{left:calc(100% + 22px);right:auto;bottom:84px;width:var(--w6-pw,300px);padding:0;gap:9px}
+.w6-3d .wk6-store{font-size:15px;padding:4px 14px 4px 4px;background:rgba(255,255,255,.08)}
+.w6-3d .wk6-lg{width:34px;height:34px}
+.w6-3d .wk6-lg .ic{width:18px;height:18px}
+.w6-3d .wk6-who{flex-wrap:wrap}
+.w6-3d .wk6-who .wk6-tag{font-size:10.5px}
+.w6-3d .wk6-pn{font-size:23px;-webkit-line-clamp:3;text-shadow:none}
+.w6-3d .wk6-desc{font-size:15px;line-height:1.45;-webkit-line-clamp:7;opacity:.82;cursor:default}
+.w6-3d .wk6-row{flex-wrap:wrap;margin-top:4px}
+.w6-3d .wk6-precio{font-size:26px}
+.w6-3d .wk6-quiero{height:40px;font-size:15px;padding:0 16px}
+.w6-3d .wk6-leg{font-size:12px;opacity:.65;line-height:1.4}
+.w6-3d .wk6-alc{font-size:12px;background:#1a1f21}
+.w6-3d .wk6-card .wk6-rail{left:calc(100% + 22px);bottom:0;flex-direction:row;gap:12px}
+.w6-3d .wk6-card .wk6-rail button{min-width:58px;font-size:11px}
+.w6-3d .wk6-card .wk6-rail button .ic{width:44px;height:44px;padding:11px}
+.w6-3d .wk6-card .wk6-play{top:50%}
+.w6-3d .wk6-card.lado .wk6-info{visibility:hidden}
+
+/* 6.3 · subir video: plantillas de zona segura y vista previa con la capa encima */
+.wk6-zl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--pri-l);font-size:13px;color:var(--ink-2)}
+.wk6-zl>span{flex:1 1 220px}
+.wk6-zl a{font-weight:700;color:var(--pri);text-decoration:underline}
+.wk6-zp{position:relative;width:min(220px,60vw);aspect-ratio:9/16;margin-top:10px;border-radius:14px;overflow:hidden;background:#000}
+.wk6-zp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk6-zp .capa{object-fit:fill;opacity:0;transition:opacity .2s}
+.wk6-zp.on .capa{opacity:1}
+.wk6-zt{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px}
 </style>
 </head>
 <body>
@@ -9318,8 +9404,8 @@ const WK_LEGAL = (() => {
 (() => {
   'use strict';
   if (window.WK_V6) return;
-  const V6 = window.WK_V6 = { version: '6.2.0', prods: {}, vis: {}, com: {} };
-  const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO' };
+  const V6 = window.WK_V6 = { version: '6.3.0', prods: {}, vis: {}, com: {} };
+  const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO', DATOS_EPOCA: '' };
   const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
   const si = k => /^(si|sí|true|1)$/i.test(cf(k));
   const ls = { get: k => { try { return localStorage.getItem('wk6_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('wk6_' + k, v); } catch (e) { /* sin espacio */ } } };
@@ -9576,17 +9662,20 @@ const WK_LEGAL = (() => {
     }
     function tarjeta(v, i) {
       const lic = v.licor || (window.WK_V2 && WK_V2.esLicor && WK_V2.esLicor((v.producto_nombre || '') + ' ' + (v.descripcion || ''), v.tienda_id));
+      const logo = safeUrl(v.tienda_logo || '');
+      const tn = esc(v.tienda_nombre || 'Negocio'); const app = esc(S.cfg.APP_NOMBRE || NOMBRE);
+      // 6.3: lo que va encima del video ocupa menos (zona segura de la plantilla). En el computador va al lado del video.
       return `<article class="wk6-card${v.img ? ' img' : ''}" data-i="${i}" data-id="${esc(v.id)}" aria-label="${esc(v.producto_nombre || v.descripcion || 'Video')}">
         <div class="wk6-unit"><div class="wk6-frame">${MARCA_CARGA}
         <div class="wk6-media">${v.img ? `<img class="wk6-po kb" src="${esc(v.img)}" alt="" referrerpolicy="no-referrer" loading="${i < 2 ? 'eager' : 'lazy'}">` : `${v.portada ? `<img class="wk6-po" src="${esc(v.portada)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">` : ''}<video class="wk6-v" muted playsinline loop preload="none" data-src="${esc(v.url)}"${v.portada ? ` poster="${esc(v.portada)}"` : ''}></video>`}</div>
         <button type="button" class="wk6-play hide" data-v6="play" aria-label="Reproducir">${ic('play', 'lg')}</button>
-        ${v.patrocinado ? '<span class="wk6-tag">Patrocinado</span>' : ''}
         ${lic && !mayor() ? `<div class="wk6-18"><b>+18</b><p>Contenido sobre bebidas alcohólicas. Solo para mayores de edad.</p><button type="button" class="btn lime" data-v6="18">Soy mayor de 18 años</button></div>` : ''}
         <div class="wk6-info">
-          <a class="wk6-store" href="#/t/${esc(v.tienda_id)}">${ic('store', 'sm')}<b>${esc(v.tienda_nombre || 'Negocio')}</b></a>
-          <h3 class="wk6-pn">${esc(v.producto_nombre || '')}</h3>${v.descripcion ? `<p class="wk6-desc">${esc(v.descripcion)}</p>` : ''}
+          <div class="wk6-who"><a class="wk6-store" href="#/t/${esc(v.tienda_id)}">${logo ? `<img class="wk6-lg" src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wk6-lg">${ic('store', 'sm')}</span>`}<b>${tn}</b></a>${v.patrocinado ? '<span class="wk6-tag">Patrocinado</span>' : ''}</div>
+          ${v.producto_nombre ? `<h3 class="wk6-pn">${esc(v.producto_nombre)}</h3>` : ''}${v.descripcion ? `<p class="wk6-desc" data-v6="mas" title="Ver más">${esc(v.descripcion)}</p>` : ''}
           <div class="wk6-row"><span class="wk6-precio" data-p="${esc(v.producto_id || '')}">${v.precio ? pesos(v.precio) : ''}</span>${v.producto_id ? `<button type="button" class="btn lime sm wk6-quiero" data-v6="quiero">${ic('cart', 'sm')} Lo quiero</button>` : `<a class="btn lime sm wk6-quiero" href="#/t/${esc(v.tienda_id)}">${ic('store', 'sm')} Ver negocio</a>`}</div>
-          <small class="wk6-leg">Le compras a ${esc(v.tienda_nombre || 'este negocio')}. ${esc(S.cfg.APP_NOMBRE || NOMBRE)} conecta, no vende ni cobra.${lic ? ' El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Prohibido el expendio a menores de edad (Ley 124 de 1994).' : ''}</small>
+          <small class="wk6-leg"><span class="c">Le compras al negocio · ${app} conecta, no vende ni cobra.</span><span class="l">Le compras a ${tn}. ${app} conecta, no vende ni cobra.</span></small>
+          ${lic ? '<small class="wk6-alc">El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986). Prohibido el expendio a menores de edad (Ley 124 de 1994).</small>' : ''}
         </div></div>
         <div class="wk6-rail">
           ${v.producto_id ? `<button type="button" data-v6="fav" aria-label="Favorito" aria-pressed="false">${ic('heart')}<span>Favorito</span></button>` : ''}
@@ -9609,7 +9698,7 @@ const WK_LEGAL = (() => {
       } catch (e) { return { vids: [], demo: true }; }
     }
     async function vista(main, desdeId) {
-      main.innerHTML = `<section class="wk6-feed-w" aria-label="Videos de los negocios">
+      main.innerHTML = `<section class="wk6-feed-w${F.limpio ? ' limpio' : ''}" aria-label="Videos de los negocios">
         <div class="wk6-top"><a href="#/feed" class="wk6-brand" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${wkWord('wk6-w')}</a><span class="grow"></span>
           <a href="#/" class="wk6-tb" aria-label="Buscar en Explorar">${ic('search')}</a><a href="#/carrito" class="wk6-tb" aria-label="Carrito">${ic('cart')}<i class="wk6-dot hide" id="wk6Cd"></i></a></div>
         <div class="wk6-sc" id="wk6S" tabindex="0"><div class="wk6-card wk6-sk" aria-label="Cargando videos">${MARCA_CARGA}</div></div>
@@ -9622,27 +9711,36 @@ const WK_LEGAL = (() => {
       let ini = desdeId ? Math.max(0, vids.findIndex(v => v.id === desdeId)) : 0;
       sc.innerHTML = (demo ? `<div class="wk6-aviso">${ic('film', 'sm')} Aún no hay videos publicados: mira lo más pedido</div>` : '') + vids.map(tarjeta).join('');
       vids.forEach(v => { if (v.producto_id) { const fv = !!S.favs[v.producto_id]; const b = $(`.wk6-card[data-id="${CSS.escape(v.id)}"] [data-v6=fav]`, sc); if (b) { b.classList.toggle('on', fv); b.setAttribute('aria-pressed', fv); } } });
-      F.modo3d = carrusel();
+      F.modo3d = carrusel(); forma();
       if (F.modo3d) { sc.classList.add('w6-3d'); medir(); irA(ini, true); }
       else { observar(sc); if (ini) { const c = sc.querySelector(`.wk6-card[data-i="${ini}"]`); if (c) c.scrollIntoView(); } }
       if (!store.get('tour_wk6_feed_' + (S.user ? S.user.id : 'anon'))) setTimeout(() => { if (/^feed/.test(hashRuta())) Guias.iniciar('feed', true); }, 1400);
     }
     /* ---------- carrusel 3D (computador): el video del centro y los vecinos girados a los lados ---------- */
-    const carrusel = () => matchMedia('(min-width:900px)').matches;
+    /* 6.3: el nombre, la descripción y los botones van al LADO del video (panel de --w6-pw). Si no cabe, se usa el diseño de tableta. */
+    const PANEL = W => Math.round(Math.min(340, Math.max(250, W * .24)));
+    const ladoW = () => document.body.classList.contains('wk6-mini') ? 76 : 244;
+    function carrusel() {
+      if (!matchMedia('(min-width:900px)').matches) return false;
+      const W = innerWidth - ladoW(); return W - PANEL(W) - 22 - 180 >= 300;
+    }
     function medir() {
       const sc = $('#wk6S'); if (!sc) return;
-      const fh = Math.max(320, sc.clientHeight - 40); const fw = Math.round(fh * 9 / 16);
-      sc.style.setProperty('--w6-fw', fw + 'px'); F.fw = fw;
+      const W = sc.clientWidth, H = sc.clientHeight; const pw = PANEL(W);
+      let fh = Math.max(320, H - 40); let fw = Math.round(fh * 9 / 16);
+      const cabe = W - pw - 22 - 180; if (fw > cabe) { fw = Math.max(260, cabe); fh = Math.round(fw * 16 / 9); }
+      sc.style.setProperty('--w6-fw', fw + 'px'); sc.style.setProperty('--w6-pw', pw + 'px'); sc.style.setProperty('--w6-ch', (fh + 40) + 'px'); sc.style.setProperty('--w6-top', Math.max(0, Math.round((H - fh - 40) / 2)) + 'px');
+      F.fw = fw; F.extra = pw + 22; F.desp = (pw + 22) / 2;
     }
     function irA(i, sinAnim) {
       const sc = $('#wk6S'); if (!sc) return; const cards = $$('.wk6-card[data-i]', sc); if (!cards.length) return;
       i = Math.max(0, Math.min(cards.length - 1, i)); F.idx = i; const fw = F.fw || 480;
       cards.forEach(c => {
         const d = Number(c.dataset.i) - i; const a = Math.abs(d); const sg = Math.sign(d);
-        const x = a === 0 ? 0 : a === 1 ? fw * 1.04 : a === 2 ? fw * 1.75 : fw * 2.3;
+        const x = (a === 0 ? 0 : sg * (a === 1 ? fw * 1.04 : a === 2 ? fw * 1.75 : fw * 2.3) + (d > 0 ? (F.extra || 0) + 40 : 0)) - (F.desp || 0);
         const z = a === 0 ? 0 : a === 1 ? -300 : a === 2 ? -560 : -800;
         const r = a === 0 ? 0 : a === 1 ? 38 : 50;
-        c.style.transform = `translateX(${sg * x}px) translateZ(${z}px) rotateY(${-sg * r}deg)`;
+        c.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${-sg * r}deg)`;
         c.style.zIndex = String(10 - a); c.style.opacity = a > 2 ? '0' : a === 2 ? '.45' : '1';
         c.classList.toggle('lado', a !== 0); c.classList.toggle('lejos', a > 2);
         c.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
@@ -9650,8 +9748,10 @@ const WK_LEGAL = (() => {
       });
       activar(cards[i]);
     }
+    /* 6.3: en pantallas más anchas que 9:16 (celulares viejos, Safari con sus barras) el video se ve completo, sin cortar arriba ni abajo */
+    function forma() { const w = $('.wk6-feed-w'); if (w) w.classList.toggle('ancho', !F.modo3d && innerWidth < 600 && w.clientWidth / Math.max(1, w.clientHeight) > .575); }
     addEventListener('resize', debounce(() => {
-      if (!/^feed/.test(hashRuta()) || !$('#wk6S')) return;
+      if (!/^feed/.test(hashRuta()) || !$('#wk6S')) return; forma();
       if (carrusel() !== !!F.modo3d) { const id = F.act && F.act.dataset.id; vista($('#main'), id); return; }
       if (F.modo3d) { medir(); irA(F.idx || 0, true); }
     }, 200));
@@ -9708,6 +9808,7 @@ const WK_LEGAL = (() => {
       const card = b.closest('.wk6-card'); const vid = card && F.lista[Number(card.dataset.i)]; if (!vid) return;
       const a = b.dataset.v6;
       if (a === 'play') { reproducir(card); return; }
+      if (a === 'mas') { $('.wk6-info', card).classList.toggle('abierta'); return; }
       if (a === '18') { ls.set('18', '1'); $$('.wk6-18').forEach(x => x.remove()); reproducir(card); return; }
       if (a === 'son') { F.son = !F.son; const v = $('video', card); if (v) { v.muted = !F.son; if (v.paused) reproducir(card); } pintarSon(); return; }
       if (a === 'quiero') { const p = await producto(vid.producto_id); if (p) openProduct(p); else toast('Este producto ya no está disponible.', 'err'); return; }
@@ -9734,6 +9835,21 @@ const WK_LEGAL = (() => {
       });
     }
     function mover(d) { if (F.modo3d) { irA((F.idx || 0) + d); return; } const sc = $('#wk6S'); if (!sc) return; const i = F.act ? Number(F.act.dataset.i) : 0; const n = $(`.wk6-card[data-i="${i + d}"]`, sc); if (n) n.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+    /* 6.3: tocar el video esconde lo que tiene encima (y otro toque lo devuelve). En el computador, pausa o sigue. */
+    function limpiar(card) {
+      const w = $('.wk6-feed-w'); if (!w) return;
+      const on = w.classList.toggle('limpio'); F.limpio = on;
+      if (on && !ls.get('limpio_visto')) { ls.set('limpio_visto', '1'); const h = document.createElement('div'); h.className = 'wk6-hint'; h.textContent = 'Toca otra vez para ver la información'; w.appendChild(h); setTimeout(() => h.remove(), 2200); }
+    }
+    document.addEventListener('click', ev => {
+      const fr = ev.target.closest('.wk6-feed-w .wk6-card.on .wk6-frame');
+      if (fr && !ev.target.closest('button,a,input,label,.wk6-18,.wk6-info')) {
+        const card = fr.closest('.wk6-card');
+        if (F.modo3d) { const v = $('video', card); if (v && v.getAttribute('src')) { if (v.paused) reproducir(card); else { v.pause(); $('.wk6-play', card).classList.remove('hide'); } } return; }
+        limpiar(card); return;
+      }
+      if (ev.target.closest('.wk6-feed-w.limpio .wk6-info') && !ev.target.closest('button,a')) { limpiar(); return; }
+    });
     document.addEventListener('click', ev => {
       const n = ev.target.closest('[data-v6n]'); if (n && n.closest('.wk6-feed-w')) { mover(Number(n.dataset.v6n)); return; }
       const b = ev.target.closest('[data-v6]'); if (b && b.closest('.wk6-feed-w')) { ev.preventDefault(); accion(b); }
@@ -9743,7 +9859,7 @@ const WK_LEGAL = (() => {
       const k = { ArrowDown: 1, ArrowUp: -1, ArrowRight: F.modo3d ? 1 : 0, ArrowLeft: F.modo3d ? -1 : 0 }[ev.key];
       if (!k || !$('#wk6S') || !F.act) return; ev.preventDefault(); mover(k);
     });
-    return { vista, salir, modo, mover, irA, F };
+    return { vista, salir, modo, mover, irA, F, carrusel };
   })();
   V6.feed = Feed;
   ROUTES.push([/^feed(?:\/([\w-]+))?$/, (main, id) => { document.body.classList.add('wk6-feed'); Feed.vista(main, id); }]);
@@ -9887,6 +10003,7 @@ const WK_LEGAL = (() => {
     main.innerHTML = pageH('video', 'Videos de productos', '') + `<div class="card pad wk6-gh" id="w6Gh"><div class="skel" style="height:22px"></div></div>
       <div class="chips" style="margin:12px 0">${tabs.map(t => `<a class="chip ${t[0] === est ? 'on' : ''}" href="#/wk-videos-rev/${t[0]}">${t[1]}</a>`).join('')}</div><div class="wk6-vg" id="w6L"><div class="skel" style="height:220px"></div></div>`;
     let d; try { d = await call('wk.videos.revision', { estado: est }); } catch (e) { $('#w6L').innerHTML = `<div class="empty">${ic('alert')}<p>${esc(e.message)}</p></div>`; return; }
+    V6.revVideos = d.videos;
     const g = d.github;
     $('#w6Gh').innerHTML = `<div class="row wrap" style="gap:10px">${ic(g.configurado ? 'okcircle' : 'alert')}<div class="grow"><b>Publicación en GitHub Pages ${g.configurado ? 'configurada' : 'sin configurar'}</b><small class="mut" style="display:block">${g.configurado ? `Repositorio ${esc(g.repo)} · rama ${esc(g.rama)} · carpeta ${esc(g.carpeta)}` : 'Falta el token WK_GH_TOKEN en las propiedades del script. Sigue el paso 6 de la guía de instalación.'}</small></div><button class="btn sm" id="w6Pb">${ic('refresh', 'sm')} Probar conexión</button></div>`;
     $('#w6Pb').onclick = e => busy(e.currentTarget, 'Probando…', async () => { try { const r = await call('wk.gh.probar', {}); popup({ type: r.ok ? 'ok' : 'err', title: r.ok ? 'GitHub conectado' : 'Revisa la conexión', msg: r.mensaje, stay: 5000 }); } catch (err) { toast(err.message, 'err'); } });
@@ -10269,6 +10386,7 @@ const WK_LEGAL = (() => {
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-side="mini"]'); if (!m) return;
     const mini = !document.body.classList.contains('wk6-mini'); ls.set('side', mini ? 'mini' : ''); lateral();
+    setTimeout(() => dispatchEvent(new Event('resize')), 60); // el carrusel se vuelve a medir con el nuevo ancho
   });
   document.addEventListener('submit', e => {
     const f = e.target.closest('.wk6-sq'); if (!f) return; e.preventDefault();
@@ -10356,6 +10474,132 @@ const WK_LEGAL = (() => {
   renderShell = function () {
     estados(); _renderShell62();
   };
+
+  /* =====================================================================
+   * 12. VERSIÓN 6.3: imagen para compartir de cada video, zona segura al subir y reinicio a cero
+   * ===================================================================== */
+  const WORD_D = ['M3.1 3.1L17.5 36.9L34.0 12L50.5 36.9L64.9 3.1', 'M78.1 3.1V20.0A16.9 16.9 0 0 0 111.9 20.0V3.1', '*M128.9 2.1Q116.0 20 128.9 37.9', '*M140.1 27.6L153.0 3.1L165.9 27.6', '*M177.1 2.1Q190.0 20 177.1 37.9', 'M194.1 3.1V36.9', 'M226.9 3.1L197.1 20L226.9 36.9', 'M243.1 3.1V36.9'];
+  const cargarImg = (src, cors) => new Promise((res, rej) => { if (!src) return rej(new Error('sin imagen')); const im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => rej(new Error('no cargó')); im.referrerPolicy = 'no-referrer'; im.src = src; });
+  function lineas(cx, txt, ancho, max) {
+    const pal = String(txt || '').split(/\s+/).filter(Boolean); const out = []; let l = '';
+    for (const w of pal) { const t = l ? l + ' ' + w : w; if (cx.measureText(t).width <= ancho) l = t; else { if (l) out.push(l); l = w; if (out.length === max) break; } }
+    if (out.length < max && l) out.push(l);
+    if (out.length === max && pal.join(' ').length > out.join(' ').length) { let u = out[max - 1]; while (u && cx.measureText(u + '…').width > ancho) u = u.slice(0, -1); out[max - 1] = u.replace(/[\s,.;:]+$/, '') + '…'; }
+    return out;
+  }
+  /**
+   * Imagen de 1200 × 630 para WhatsApp y Facebook: la captura del video, el nombre y el logo del negocio y el sello de Wuaki.
+   * No lleva precio: los precios cambian y la imagen queda guardada en los chats.
+   */
+  async function tarjetaDe(o) {
+    const por = await cargarImg(o.portada);
+    let logo = null; if (o.logo) { try { logo = await cargarImg(o.logo, true); } catch (e) { logo = null; } }
+    const FF = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
+    const pintar = conLogo => {
+      const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630; const cx = cv.getContext('2d');
+      cx.fillStyle = '#062a2e'; cx.fillRect(0, 0, 1200, 630);
+      // fondo: la captura, borrosa y oscura
+      const k = Math.max(1200 / por.width, 630 / por.height);
+      cx.save(); cx.filter = 'blur(26px) brightness(.42) saturate(1.2)'; cx.drawImage(por, (1200 - por.width * k) / 2, (630 - por.height * k) / 2, por.width * k, por.height * k); cx.restore();
+      const g = cx.createLinearGradient(0, 0, 1200, 0); g.addColorStop(0, 'rgba(6,42,46,.94)'); g.addColorStop(.6, 'rgba(6,42,46,.72)'); g.addColorStop(1, 'rgba(6,42,46,.2)'); cx.fillStyle = g; cx.fillRect(0, 0, 1200, 630);
+      // la captura en vertical, con el botón de reproducir
+      const fh = 550, fw = Math.round(fh * 9 / 16), fx = 1200 - 70 - fw, fy = 40;
+      cx.save(); cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = 40; cx.shadowOffsetY = 14; cx.fillStyle = '#000'; cx.beginPath(); cx.roundRect(fx, fy, fw, fh, 26); cx.fill(); cx.restore();
+      cx.save(); cx.beginPath(); cx.roundRect(fx, fy, fw, fh, 26); cx.clip(); const k2 = Math.max(fw / por.width, fh / por.height); cx.drawImage(por, fx + (fw - por.width * k2) / 2, fy + (fh - por.height * k2) / 2, por.width * k2, por.height * k2); cx.restore();
+      cx.lineWidth = 3; cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.beginPath(); cx.roundRect(fx, fy, fw, fh, 26); cx.stroke();
+      cx.fillStyle = 'rgba(198,244,50,.95)'; cx.beginPath(); cx.arc(fx + fw / 2, fy + fh / 2, 46, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#14181b'; cx.beginPath(); cx.moveTo(fx + fw / 2 - 14, fy + fh / 2 - 22); cx.lineTo(fx + fw / 2 + 24, fy + fh / 2); cx.lineTo(fx + fw / 2 - 14, fy + fh / 2 + 22); cx.closePath(); cx.fill();
+      // sello de Wuaki: el símbolo y el logotipo WU(Λ)KI
+      cx.save(); cx.translate(64, 56); cx.fillStyle = '#c6f432'; cx.beginPath(); cx.roundRect(0, 0, 64, 64, 15); cx.fill();
+      cx.lineWidth = 6.2; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#14181b'; cx.stroke(new Path2D('M10 18 L21 47 L32 25 L43 47 L54 18')); cx.fillStyle = '#14181b'; cx.beginPath(); cx.arc(32, 54, 4, 0, Math.PI * 2); cx.fill(); cx.restore();
+      cx.save(); cx.translate(146, 70); cx.scale(.86, .86); cx.lineWidth = 6.2; cx.lineCap = 'round'; cx.lineJoin = 'round';
+      WORD_D.forEach(d => { const ac = d[0] === '*'; cx.strokeStyle = ac ? '#c6f432' : '#fff'; cx.stroke(new Path2D(ac ? d.slice(1) : d)); }); cx.fillStyle = '#c6f432'; cx.beginPath(); cx.arc(153, 35.6, 3.3, 0, Math.PI * 2); cx.fill(); cx.restore();
+      // negocio
+      let y = 196; const ancho = fx - 64 - 50;
+      if (conLogo && logo) { cx.save(); cx.beginPath(); cx.arc(64 + 34, y + 34, 34, 0, Math.PI * 2); cx.clip(); const k3 = Math.max(68 / logo.width, 68 / logo.height); cx.drawImage(logo, 64 + 34 - logo.width * k3 / 2, y + 34 - logo.height * k3 / 2, logo.width * k3, logo.height * k3); cx.restore(); }
+      else { cx.fillStyle = '#c6f432'; cx.beginPath(); cx.arc(64 + 34, y + 34, 34, 0, Math.PI * 2); cx.fill(); cx.fillStyle = '#14181b'; cx.font = `800 32px ${FF}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText((String(o.tienda || 'W').trim()[0] || 'W').toUpperCase(), 64 + 34, y + 36); cx.textAlign = 'left'; }
+      cx.textBaseline = 'alphabetic'; cx.fillStyle = '#fff'; cx.font = `700 30px ${FF}`;
+      const tn = lineas(cx, o.tienda || 'Negocio', ancho - 84, 1)[0] || ''; cx.fillText(tn, 64 + 84, y + 46);
+      // producto y descripción
+      y += 128; cx.font = `800 50px ${FF}`; const pl = lineas(cx, o.producto || o.desc || 'Mira este video', ancho, 2);
+      pl.forEach((l, i) => cx.fillText(l, 64, y + i * 60)); y += (pl.length - 1) * 60 + 50;
+      if (o.desc && o.producto) { cx.font = `500 26px ${FF}`; cx.fillStyle = 'rgba(255,255,255,.85)'; lineas(cx, o.desc, ancho, 2).forEach((l, i) => cx.fillText(l, 64, y + i * 36)); }
+      // llamado
+      cx.fillStyle = '#c6f432'; cx.beginPath(); cx.roundRect(64, 520, 318, 60, 30); cx.fill(); cx.fillStyle = '#14181b'; cx.font = `700 26px ${FF}`; cx.textAlign = 'center'; cx.fillText('Míralo en ' + (S.cfg.APP_NOMBRE || NOMBRE), 64 + 159, 559); cx.textAlign = 'left';
+      return cv.toDataURL('image/jpeg', .86);
+    };
+    try { return pintar(true); } catch (e) { return pintar(false); } // si el logo viene de otro sitio sin permiso, va sin logo
+  }
+  V6.tarjetaDe = tarjetaDe;
+  async function tarjetaDeVideo(v) {
+    const r = await call('wk.video.portada', { id: v.id });
+    let logo = r.tienda_logo || '';
+    if (!logo && v.tienda_id) { try { const t = await call('get', { e: 'Tiendas', id: v.tienda_id }); logo = safeUrl((t && (t.logo || t.logo_url)) || ''); } catch (e) { logo = ''; } }
+    return tarjetaDe({ portada: r.data, logo, tienda: v.tienda_nombre, producto: v.producto_nombre, desc: v.descripcion });
+  }
+
+  /* al subir el video: la imagen para compartir va con él */
+  const _call63 = call;
+  call = function (action, payload) {
+    if (action === 'wk.video.subir' && payload && payload.portada && !payload.tarjeta) {
+      const t = S.tienda || {};
+      const sel = $('#w6P'); const prod = sel && sel.selectedOptions[0] && sel.value ? sel.selectedOptions[0].textContent.replace(/\s·\s.*$/, '') : '';
+      return tarjetaDe({ portada: payload.portada, logo: safeUrl(t.logo || t.logo_url || ''), tienda: t.nombre || (S.user && S.user.tienda_nombre) || '', producto: prod, desc: payload.descripcion })
+        .catch(() => '').then(tj => _call63(action, Object.assign({}, payload, tj ? { tarjeta: tj } : {})));
+    }
+    if (action === 'wk.video.aprobar' && payload && V6.revVideos) {
+      const v = V6.revVideos.find(x => x.id === payload.id);
+      if (v && !v.tiene_tarjeta) return tarjetaDeVideo(v).catch(() => '').then(tj => _call63(action, Object.assign({}, payload, tj ? { tarjeta: tj } : {})));
+    }
+    return _call63(action, payload);
+  };
+
+  /* zona segura: plantillas para descargar y vista previa de la portada con la capa encima */
+  const ZONA_LINKS = `<div class="wk6-zl">${ic('film', 'sm')}<span>Deja libres los bordes del video: lo de abajo y la derecha lo tapa la app.</span><a href="plantillas/wuaki-zona-segura-guia.jpg" target="_blank" rel="noopener" download>Ver la plantilla</a><a href="plantillas/wuaki-zona-segura-capa.png" download>Capa para CapCut o Canva</a></div>`;
+  new MutationObserver(() => {
+    const go = $('#w6Go'); if (!go) return; const box = go.closest('.modal, .mb, [role=dialog]') || document;
+    const hint = $('#w6F', box) && $('#w6F', box).closest('.fld'); if (hint && !$('.wk6-zl', hint)) hint.insertAdjacentHTML('beforeend', ZONA_LINKS);
+    const pv = $('#w6Pv', box); const im = pv && $('img', pv);
+    if (im && !$('.wk6-zp', pv)) {
+      pv.innerHTML = `<div class="wk6-zp on"><img src="${esc(im.src)}" alt="Portada del video"><img class="capa" src="plantillas/wuaki-zona-segura-capa.png" alt=""></div><label class="wk6-zt"><input type="checkbox" checked> Ver la zona segura encima</label>`;
+      $('input', pv).onchange = e => $('.wk6-zp', pv).classList.toggle('on', e.target.checked);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
+  /* administración: botón "Imagen para compartir" en cada video */
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-w6="tarjeta"]'); if (!b) return;
+    const card = b.closest('[data-id]'); const v = (V6.revVideos || []).find(x => x.id === card.dataset.id); if (!v) return;
+    busy(b, 'Creando…', async () => {
+      try {
+        const tj = await tarjetaDeVideo(v);
+        const r = await call('wk.video.tarjeta', { id: v.id, data: tj });
+        Object.assign(v, r);
+        openModal(mHead('Imagen para compartir', 'up') + `<div class="mb stack"><img src="${tj}" alt="Imagen para compartir" style="width:100%;border-radius:12px"><p class="mut" style="margin:0">${r.revision === 'aprobado' ? 'Ya quedó publicada: así se verá el enlace del video en WhatsApp y Facebook (GitHub tarda 1 o 2 minutos). WhatsApp puede seguir mostrando la imagen vieja en los chats donde ya se compartió.' : 'Se publica cuando apruebes el video.'}</p><button class="btn pri block" data-close>Listo</button></div>`, { centro: true });
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  });
+  const _vCard63 = vCard;
+  vCard = function (v, adm) {
+    const h = _vCard63(v, adm); if (!adm) return h;
+    return h.replace('<div class="row wrap" style="gap:6px">', `<div class="row wrap" style="gap:6px"><button class="btn sm ghost" data-w6="tarjeta" title="La imagen que sale al compartir el video">${ic(v.tiene_tarjeta ? 'okcircle' : 'up', 'sm')} Imagen para compartir</button>`);
+  };
+
+  /* reinicio a cero: si la administración borró los datos de prueba, el celular olvida su carrito y favoritos viejos */
+  function epoca() {
+    const e = cf('DATOS_EPOCA'); if (!e) return;
+    let ya = null; try { ya = localStorage.getItem('wk6_epoca'); } catch (x) { ya = null; }
+    if (ya === e) return;
+    try {
+      S.cart = {}; if (typeof saveCart === 'function') saveCart();
+      S.favs = {}; store.set('favs', '{}'); S.hist = []; store.set('hist', '[]'); store.set('estv', '');
+      if (typeof clearCache === 'function') { clearCache('Productos'); clearCache('Pedidos'); clearCache('Tiendas'); }
+      localStorage.setItem('wk6_epoca', e);
+    } catch (x) { /* sin espacio */ }
+  }
+  const _applyBoot63 = applyBoot;
+  applyBoot = function (d) { _applyBoot63(d); epoca(); };
+  setTimeout(epoca, 3000);
 })();
 
 </script>
