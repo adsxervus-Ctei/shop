@@ -2192,32 +2192,33 @@ body.wk6-feed .totop{display:none}
 /* ---------- menú lateral del feed en el computador ---------- */
 .wk6-side{display:none}
 @media (min-width:900px){
-  body.wk6-feed .wk6-side{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:21;left:0;top:0;bottom:0;width:var(--w6-side);padding:16px 12px;background:#000;color:#f1f4f5;overflow-y:auto;scrollbar-width:none}
-  body.wk6-feed .side{display:none!important}
+  body.wk6-feed .wk6-side,body.wk6-lat .wk6-side{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:21;left:0;top:0;bottom:0;width:var(--w6-side);padding:16px 12px;background:var(--sd-bg);color:var(--sd-tx);border-right:1px solid var(--sd-line);overflow-y:auto;scrollbar-width:none}
+  body.wk6-feed .side,body.wk6-lat .side{display:none!important}
 }
 .wk6-sh{display:flex;align-items:center;gap:8px;min-height:44px}
-.wk6-sb{display:flex;align-items:center;gap:10px;color:#fff;min-width:0;flex:1}
+.wk6-sb{display:flex;align-items:center;gap:10px;color:var(--sd-tx);min-width:0;flex:1}
 .wk6-sb .logo.wk{width:38px;height:38px;flex:none}
-.wk6-sb .wk-word{height:17px;color:#fff}
-.wk6-sx{width:40px;height:40px;border-radius:10px;border:0;background:none;color:#cfd6d8;display:grid;place-items:center;cursor:pointer;flex:none}
-.wk6-sx:hover{background:#1a2326}
-.wk6-sq{display:flex;align-items:center;gap:8px;background:#1a2326;border-radius:99px;padding:0 14px;height:44px;color:#9aa7ab}
-.wk6-sq input{flex:1;min-width:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;outline:none}
+.wk6-sb .wk-word{height:17px;color:var(--sd-tx)}
+.wk6-sb .wk-word .ac{stroke:var(--sd-ac)}.wk6-sb .wk-word .dot{fill:var(--sd-ac)}
+.wk6-sx{width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--sd-mut);display:grid;place-items:center;cursor:pointer;flex:none}
+.wk6-sx:hover{background:var(--sd-hv)}
+.wk6-sq{display:flex;align-items:center;gap:8px;background:var(--sd-q);border-radius:99px;padding:0 14px;height:44px;color:var(--sd-mut)}
+.wk6-sq input{flex:1;min-width:0;border:0;background:none;color:var(--sd-tx);font:inherit;font-size:15px;outline:none}
 .wk6-sq:focus-within{box-shadow:0 0 0 2px var(--acc)}
 .wk6-sn{display:flex;flex-direction:column;gap:2px;margin-top:4px}
-.wk6-sn a{position:relative;display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;color:#f1f4f5;font-weight:700;font-size:16px}
-.wk6-sn a:hover{background:#121a1d}
-.wk6-sn a.on{color:var(--acc)}
-.wk6-sn a.on .ic{stroke:var(--acc)}
+.wk6-sn a{position:relative;display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;color:var(--sd-tx);font-weight:700;font-size:16px}
+.wk6-sn a:hover{background:var(--sd-hv)}
+.wk6-sn a.on{color:var(--sd-on);background:var(--sd-on-bg)}
+.wk6-sn a.on .ic{stroke:var(--sd-on)}
 .wk6-cnt{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#14181b;font:800 11px/20px var(--font);font-style:normal;text-align:center;padding:0 5px}
 .wk6-sing{margin-top:6px;justify-content:center}
-.wk6-sf{margin-top:auto;padding-top:14px;border-top:1px solid #1d2629;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.wk6-sf a{color:#aeb8bb;font-weight:600}.wk6-sf small{color:#7b878b}
-body.wk6-mini .wk6-sb .wk-word,body.wk6-mini .wk6-sn a span,body.wk6-mini .wk6-sq input,body.wk6-mini .wk6-sf,body.wk6-mini .wk6-sing span{display:none}
-body.wk6-mini .wk6-sh{flex-direction:column}
-body.wk6-mini .wk6-sq{width:44px;padding:0;justify-content:center}
-body.wk6-mini .wk6-sn a{justify-content:center;padding:12px 0}
-body.wk6-mini .wk6-cnt{position:absolute;top:2px;right:2px}
+.wk6-sf{margin-top:auto;padding-top:14px;border-top:1px solid var(--sd-line);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.wk6-sf a{color:var(--sd-mut);font-weight:600}.wk6-sf small{color:var(--sd-mut2)}
+body.wk6-mini:not(.wk6-asoma) .wk6-sb .wk-word,body.wk6-mini:not(.wk6-asoma) .wk6-sn a span,body.wk6-mini:not(.wk6-asoma) .wk6-sq input,body.wk6-mini:not(.wk6-asoma) .wk6-sf,body.wk6-mini:not(.wk6-asoma) .wk6-sing span{display:none}
+body.wk6-mini:not(.wk6-asoma) .wk6-sh{flex-direction:column}
+body.wk6-mini:not(.wk6-asoma) .wk6-sq{width:44px;padding:0;justify-content:center}
+body.wk6-mini:not(.wk6-asoma) .wk6-sn a{justify-content:center;padding:12px 0}
+body.wk6-mini:not(.wk6-asoma) .wk6-cnt{position:absolute;top:2px;right:2px}
 /* botón "Videos" en el encabezado del computador */
 .wk6-hv{display:none}
 @media (min-width:861px){.wk6-hv{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}.wk6-hv:hover{background:var(--pri)}.wk6-hv .ic{fill:var(--acc);stroke:var(--acc)}}
@@ -2522,6 +2523,224 @@ body.wk6-sin-estados .stories-top{display:none!important}
 .wk6-zp .capa{object-fit:fill;opacity:0;transition:opacity .2s}
 .wk6-zp.on .capa{opacity:1}
 .wk6-zt{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px}
+
+
+/* =====================================================================
+ * 6.4 · MENÚ LATERAL EN TODAS LAS PÁGINAS DEL COMPUTADOR Y ENCABEZADO DE UN SOLO PISO
+ * ===================================================================== */
+.wk6-side{transition:width .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;overflow-x:hidden}
+.wk6-sn a span,.wk6-sing span{white-space:nowrap}
+.wk6-feed-w{transition:left .45s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:900px){
+  body.wk6-lat:not(.wk6-feed){padding-left:var(--w6-side);transition:padding-left .45s cubic-bezier(.2,.8,.2,1)}
+  /* con el mouse encima de la barra angosta: se abre por encima, sin mover la página */
+  body.wk6-asoma .wk6-side{width:244px;box-shadow:16px 0 48px rgba(0,0,0,.45)}
+  body.wk6-asoma .wk6-sh{flex-direction:row}
+  /* encabezado: [ubicación] [Categorías | buscador] [cuenta] [carrito] */
+  body.wk6-lat .utilbar{display:none!important}
+  body.wk6-lat .hd{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px max(24px,calc((100% - 1320px) / 2 + 20px))}
+  body.wk6-lat .hd .top,body.wk6-lat .hd .top-in,body.wk6-lat .hd .hnav,body.wk6-lat .hd .hnav-in{display:contents}
+  body.wk6-lat #btnMenu,body.wk6-lat .hd .brand,body.wk6-lat .hd .hnav .grow,body.wk6-lat #openN,body.wk6-lat #favBtn,body.wk6-lat #wk6Hv{display:none!important}
+  body.wk6-lat .zona-b{order:1;margin:0;padding:4px 16px 4px 0}
+  body.wk6-lat .dep-w{order:2;flex:none}
+  body.wk6-lat .dep-btn{height:48px;margin:0;border-radius:10px 0 0 10px;padding:0 16px}
+  body.wk6-lat .dep-full{display:none}body.wk6-lat .dep-short{display:inline}
+  body.wk6-lat .search{order:3;flex:1;min-width:0;max-width:none;width:auto;margin:0;height:48px;border-radius:0 10px 10px 0;border-left:0}
+  body.wk6-lat .search select{display:none}
+  body.wk6-lat .tact{order:4;margin-left:6px}
+}
+@media (min-width:900px) and (max-width:1180px){
+  body.wk6-lat .zona-b small{display:none}
+  body.wk6-lat .zona-b b{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+}
+
+/* feed sin videos: bienvenida */
+.wk6-feed-w.vacio .wk6-navv{display:none}
+.wk6-vacio{max-width:520px;margin:auto;padding:24px;text-align:center;color:#f1f4f5;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wk6-vacio .wk6-vm{width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:var(--acc);color:#14181b;animation:w6vm 2.6s ease-in-out infinite}
+.wk6-vacio .wk6-vm svg{width:46px;height:46px}
+.wk6-vacio h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:6px 0 0;color:#fff}
+.wk6-vacio p{margin:0;color:#b8c3c6;font-size:15.5px;line-height:1.5}
+.wk6-vacio p a{color:var(--acc);font-weight:700;text-decoration:underline}
+.wk6-vb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.wk6-vb .btn{height:46px;padding:0 20px;font-size:15px}
+.wk6-vb2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.wk6-vb2:hover{border-color:var(--acc);color:var(--acc)}
+.wk6-vt{font-size:14px!important}
+@keyframes w6vm{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wk6-lento{position:absolute;left:0;right:0;top:calc(50% + 70px);text-align:center;color:#7d898d;font-size:14px;margin:0;animation:w6fade .6s ease both}
+@keyframes w6fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wk6-side,.wk6-feed-w,body.wk6-lat{transition:none!important}.wk6-vacio .wk6-vm{animation:none}}
+
+
+/* =====================================================================
+ * 6.5 · APARIENCIA CLARA U OSCURA Y EL NOMBRE DE LA MARCA ARRIBA
+ * ===================================================================== */
+/* menú lateral: claro (por defecto) */
+:root{--sd-bg:#ffffff;--sd-tx:#14181b;--sd-mut:#5d686c;--sd-mut2:#8a9498;--sd-hv:#f1f3f2;--sd-q:#f1f3f2;--sd-line:#e3e6e5;--sd-on:#0d5c63;--sd-on-bg:color-mix(in srgb,#0d5c63 10%,#fff);--sd-ac:#0d5c63;--pri-tx:var(--pri)}
+/* modo oscuro: solo pantallas de clientes (la app pone html.wk-oscuro) */
+html.wk-oscuro{
+  --bg:#0c1113;--sur:#151c1f;--sur-2:#1d2629;--ink:#eef2f3;--ink-2:#bcc6c9;--mut:#8e9a9e;--line:#2a3539;
+  --pri:#1b8088;--pri-d:#23959e;--pri-l:color-mix(in srgb,#1b8088 22%,#151c1f);--pri-tx:#6fd0d6;
+  --ok:#4ccb7f;--ok-l:#14301f;--warn:#e6ad45;--warn-l:#33280f;--err:#ff6b6b;--err-l:#3b1818;--info:#8aa9ff;--info-l:#18234a;
+  --sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--sh-2:0 16px 44px rgba(0,0,0,.6);--w3-borde:#2a3539;
+  --sd-bg:#000;--sd-tx:#f1f4f5;--sd-mut:#aeb8bb;--sd-mut2:#7b878b;--sd-hv:#121a1d;--sd-q:#1a2326;--sd-line:#1d2629;--sd-on:var(--acc);--sd-on-bg:transparent;--sd-ac:var(--acc);
+  color-scheme:dark
+}
+html.wk-oscuro body{background:var(--bg)}
+html.wk-oscuro .btn.pri,html.wk-oscuro .sbtn{color:#fff}
+html.wk-oscuro img{color-scheme:normal}
+/* fondos claros fijos de la app que en oscuro pasan a superficie */
+html.wk-oscuro :is(.sl-arr,.gal-nav,.sc-st:not(.b-ok),.has-cov .mun-esc,.w3-pat,.w3-btw,.w3-tabs,.w3-trow,.qty button,.wk5-buscar,.wk5-al,.wk4-aviso,.wk4-m,.wk4-conv,.wk4-tabs button,.wk4-rc,.wk4-ap){background:var(--sur);color:var(--ink)}
+html.wk-oscuro .sl-arr:hover{background:var(--sur-2)}
+html.wk-oscuro :is(.rt-propio,.w3-tf,.w3-duef.w3-ini,.wk4-av,.wk5-var){background:var(--pri-l)}
+html.wk-oscuro :is(.cat-ic.w3-catf,.car-seg,.au-mes:not(.act) .au-cal,.wk4-rc.libre,.wk4-rc.reservada,.wk4-rc.aseo,.wk5-ir.porv,.wk6-ofv input,.strip){background:var(--sur-2)}
+html.wk-oscuro :is(.rt-zona,.wk4-ie.listo,.citem .th.nt-cliente){background:var(--info-l)}
+html.wk-oscuro :is(.rt-viaje,.wk-pend,.wk4-pend,.wk4-ie,.wk4-est.warn,.citem .th.nt-solicitud){background:var(--warn-l)}
+html.wk-oscuro :is(.wk4-est.ok,.wk4-pr.libre,.wk4-pasos li.ok,.wk5-cambio,.wk4-ie.servido,.citem .th.nt-tienda){background:var(--ok-l)}
+html.wk-oscuro :is(.wk4-est.err,.wk5-cambio.falta,.wk5-rx,.wk5-ir.vencido){background:var(--err-l)}
+html.wk-oscuro .citem .th.nt-domiciliario{background:color-mix(in srgb,#7c3aed 22%,#151c1f)}
+html.wk-oscuro .w3-cup{background:color-mix(in srgb,var(--w3-rojo) 14%,#151c1f)}
+html.wk-oscuro .w3-tabs button.on{color:var(--ink)}
+html.wk-oscuro :is(.wk5-al.err b,.wk5-st.cero b,.wk5-err){color:var(--err)}
+/* el nombre de la marca en el encabezado: acentos en verde petróleo sobre blanco, en lima sobre negro */
+html.wk-oscuro .wk-word.hdr .ac{stroke:var(--acc)}html.wk-oscuro .wk-word.hdr .dot{fill:var(--acc)}
+html.wk-oscuro .hd{box-shadow:0 1px 0 var(--line)}
+html.wk-oscuro .wk6-deco{opacity:.9}
+
+/* ---------- el nombre WU(Λ)KI cuando el menú está angosto ---------- */
+.wk6-hw,.wk6-fw{display:none}
+.wk6-hw{order:0;align-items:center;flex:none;padding-right:6px;color:var(--ink)}
+.wk6-hw svg{height:20px;width:auto;display:block;overflow:visible;color:var(--ink)}
+.wk6-hw .ac{stroke:var(--pri)}.wk6-hw .dot{fill:var(--pri)}
+html.wk-oscuro .wk6-hw .ac{stroke:var(--acc)}html.wk-oscuro .wk6-hw .dot{fill:var(--acc)}
+.wk6-fw{position:fixed;z-index:22;top:22px;left:calc(var(--w6-side) + 26px);color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6));transition:left .45s cubic-bezier(.2,.8,.2,1)}
+.wk6-fw svg{height:22px;width:auto;display:block;overflow:visible;color:#fff}
+.wk6-fw .ac{stroke:var(--acc)}.wk6-fw .dot{fill:var(--acc)}
+@media (min-width:900px){
+  body.wk6-lat.wk6-mini:not(.wk6-feed) .wk6-hw{display:flex}
+  body.wk6-feed.wk6-mini .wk6-fw{display:block}
+  body.wk6-asoma .wk6-sb .wk-word{display:none}
+}
+.wk6-espera{visibility:hidden}
+.wk6-vuelo{position:fixed;left:0;top:0;z-index:80;pointer-events:none;will-change:transform}
+.wk6-vuelo svg{display:block;width:auto;overflow:visible;color:inherit}
+.wk6-vuelo .ac{stroke:var(--pri)}.wk6-vuelo .dot{fill:var(--pri)}
+html.wk-oscuro .wk6-vuelo .ac,.wk6-vuelo.feed .ac{stroke:var(--acc)}html.wk-oscuro .wk6-vuelo .dot,.wk6-vuelo.feed .dot{fill:var(--acc)}
+.wk6-vuelo.feed{filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+/* al llegar: la Λ rebota y el punto se enciende */
+.wk6-llega .lam{animation:w6lam .7s cubic-bezier(.3,1.6,.5,1)}
+.wk6-llega .dot{animation:w6dot .7s ease}
+.wk6-lam,.wk6-llega .lam,.wk6-llega .dot{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes w6lam{0%{transform:translateY(0)}35%{transform:translateY(-7px) scaleY(1.1)}70%{transform:translateY(1px)}100%{transform:none}}
+@keyframes w6dot{0%,30%{transform:scale(1)}55%{transform:scale(1.9)}100%{transform:scale(1)}}
+/* se dibuja letra por letra (al cambiar entre el feed y Explorar, o al abrir el menú) */
+.wk6-dib path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:w6dib .42s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i) * .07s)}
+.wk6-dib .dot{opacity:0;animation:w6pt .3s .36s ease forwards}
+@keyframes w6dib{to{stroke-dashoffset:0}}
+@keyframes w6pt{to{opacity:1}}
+
+/* ---------- página Apariencia ---------- */
+.wk6-ap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;max-width:760px}
+.wk6-ap-o{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--sur);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.wk6-ap-o input{position:absolute;opacity:0;pointer-events:none}
+.wk6-ap-o:hover{border-color:var(--pri)}
+.wk6-ap-o.on{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.wk6-ap-o:focus-within{outline:2px solid var(--pri);outline-offset:2px}
+.wk6-ap-o b{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--ink)}
+.wk6-ap-o small{color:var(--mut);line-height:1.4}
+.wk6-ap-pv{display:grid;grid-template-columns:28% 1fr;grid-template-rows:30% 1fr;gap:5px;height:92px;padding:7px;border-radius:10px;margin-bottom:4px;overflow:hidden}
+.wk6-ap-pv i{border-radius:5px}
+.wk6-ap-pv i:first-child{grid-row:1/3}
+.wk6-ap-pv.claro{background:#f1f3f2}.wk6-ap-pv.claro i{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}.wk6-ap-pv.claro i:nth-child(2){background:#c6f432}
+.wk6-ap-pv.oscuro{background:#0c1113}.wk6-ap-pv.oscuro i{background:#1d2629}.wk6-ap-pv.oscuro i:first-child{background:#000}.wk6-ap-pv.oscuro i:nth-child(2){background:#c6f432}
+.wk6-ap-pv.auto{background:linear-gradient(135deg,#f1f3f2 50%,#0c1113 50%)}.wk6-ap-pv.auto i{background:linear-gradient(135deg,#fff 50%,#1d2629 50%)}.wk6-ap-pv.auto i:nth-child(2){background:#c6f432}
+.wk6-ap-n{display:flex;align-items:center;gap:6px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.wk6-dib path{animation:none;stroke-dashoffset:0}.wk6-llega .lam,.wk6-llega .dot{animation:none}}
+html.wk-oscuro .clock span{color:#14181b}html.wk-oscuro .clock small{color:#4a525c}
+html.wk-oscuro .wk6-seg-o input:checked+span{background:var(--acc);color:#14181b;border-color:var(--acc)}
+</style>
+<style id="wk-tema-gen">
+/* generado por construir-v6.py: textos en --pri pasan a --pri-tx en modo oscuro */
+:where(html.wk-oscuro) a{color:var(--pri-tx)}
+:where(html.wk-oscuro) .strip-k{color:var(--pri-tx)}
+:where(html.wk-oscuro) .ub-r a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .b-t b em{color:var(--pri-tx)}
+:where(html.wk-oscuro) .panel-l{color:var(--pri-tx)}
+:where(html.wk-oscuro) .hnav a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .hnav a.on{color:var(--pri-tx)}
+:where(html.wk-oscuro) .zona-b .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .dm-grid a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .dm-f a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .avatar{color:var(--pri-tx)}
+:where(html.wk-oscuro) .side a.on{color:var(--pri-tx)}
+:where(html.wk-oscuro) .bnav .on{color:var(--pri-tx)}
+:where(html.wk-oscuro) .b-pri{color:var(--pri-tx)}
+:where(html.wk-oscuro) .slogo{color:var(--pri-tx)}
+:where(html.wk-oscuro) .kpi .l .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .sec-h a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .aj-i{color:var(--pri-tx)}
+:where(html.wk-oscuro) .aj-t em{color:var(--pri-tx)}
+:where(html.wk-oscuro) .st-img{color:var(--pri-tx)}
+:where(html.wk-oscuro) .dep-l a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .mini-logo{color:var(--pri-tx)}
+:where(html.wk-oscuro) .dep-more:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .qadd{color:var(--pri-tx)}
+:where(html.wk-oscuro) .ptitle:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .sc-logo{color:var(--pri-tx)}
+:where(html.wk-oscuro) .foot a.inl{color:var(--pri-tx)}
+:where(html.wk-oscuro) .foot a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .crumbs a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .zitem .zt{color:var(--pri-tx)}
+:where(html.wk-oscuro) .inst-feat .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .search .mic:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .du-links a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .gc-t:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .tk-c li::before{color:var(--pri-tx)}
+:where(html.wk-oscuro) .imp-drop .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .rt-propio{color:var(--pri-tx)}
+:where(html.wk-oscuro) .codebox b{color:var(--pri-tx)}
+:where(html.wk-oscuro) .gg-m.soft .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .bsheet a.on{color:var(--pri-tx)}
+:where(html.wk-oscuro) .bnav button.on{color:var(--pri-tx)}
+:where(html.wk-oscuro) .g-card .th{color:var(--pri-tx)}
+:where(html.wk-oscuro) .fg-i{color:var(--pri-tx)}
+:where(html.wk-oscuro) .citem .th.nt-aviso{color:var(--pri-tx)}
+:where(html.wk-oscuro) .citem .th.nt-{color:var(--pri-tx)}
+:where(html.wk-oscuro) .dr-v input:checked+span{color:var(--pri-tx)}
+:where(html.wk-oscuro) .tl-kpi a{color:var(--pri-tx)}
+:where(html.wk-oscuro) .tl-i:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .cat-pick input:checked+label{color:var(--pri-tx)}
+:where(html.wk-oscuro) .munit em{color:var(--pri-tx)}
+:where(html.wk-oscuro) .mun-esc{color:var(--pri-tx)}
+:where(html.wk-oscuro) .au-ch i{color:var(--pri-tx)}
+:where(html.wk-oscuro) .cfg-t em{color:var(--pri-tx)}
+:where(html.wk-oscuro) .foot .wk-links a:hover{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk-ckl a{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk-co a{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk-legal-txt a{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk-radnum{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-tf{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-tchips .w3-tipo.on .w3-tn{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-dst:hover span{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-logo{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-duef.w3-ini{color:var(--pri-tx)}
+:where(html.wk-oscuro) .w3-ent li .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-av{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-de{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-pr>.ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-cover .wk4-big{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-cvc .wk4-big{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-pi .grow span{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-rcd>.ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-rcc{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk4-info>.ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk5-buscar>.ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk5-var{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk5-vn{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk6-legal .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk6-gh .ic{color:var(--pri-tx)}
+:where(html.wk-oscuro) .wk6-zl a{color:var(--pri-tx)}
 </style>
 </head>
 <body>
@@ -2592,6 +2811,7 @@ body.wk6-sin-estados .stories-top{display:none!important}
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M2 12h20"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a6.9 6.9 0 0 0 11 11z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2"/><path d="M12 17.7h.01"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
 </svg>
 
@@ -9404,7 +9624,7 @@ const WK_LEGAL = (() => {
 (() => {
   'use strict';
   if (window.WK_V6) return;
-  const V6 = window.WK_V6 = { version: '6.3.0', prods: {}, vis: {}, com: {} };
+  const V6 = window.WK_V6 = { version: '6.5.0', prods: {}, vis: {}, com: {} };
   const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO', DATOS_EPOCA: '' };
   const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
   const si = k => /^(si|sí|true|1)$/i.test(cf(k));
@@ -9704,10 +9924,20 @@ const WK_LEGAL = (() => {
         <div class="wk6-sc" id="wk6S" tabindex="0"><div class="wk6-card wk6-sk" aria-label="Cargando videos">${MARCA_CARGA}</div></div>
         <div class="wk6-navv"><button type="button" data-v6n="-1" aria-label="Video anterior">${FLECHA(0)}</button><button type="button" data-v6n="1" aria-label="Video siguiente">${FLECHA(180)}</button></div></section>`;
       const n = Object.values(S.cart || {}).reduce((a, i) => a + (i.c || 0), 0); const cd = $('#wk6Cd'); if (n && cd) { cd.textContent = n > 9 ? '9+' : n; cd.classList.remove('hide'); }
+      clearTimeout(F.lento); F.lento = setTimeout(() => { const k = $('#wk6S .wk6-sk'); if (k && !$('.wk6-lento', k)) k.insertAdjacentHTML('beforeend', '<p class="wk6-lento">Cargando los videos…</p>'); }, 3500);
       const { vids, demo } = await cargar();
       const sc = $('#wk6S'); if (!sc || !sc.isConnected) return;
       F.lista = vids;
-      if (!vids.length) { sc.innerHTML = `<div class="wk6-vacio">${ic('film', 'lg')}<h2>Pronto verás aquí los videos de los negocios</h2><p>Mientras tanto, entra a Explorar.</p><a class="btn lime" href="#/">${ic('search', 'sm')} Explorar</a></div>`; return; }
+      clearTimeout(F.lento);
+      if (!vids.length) {
+        const w = $('.wk6-feed-w'); if (w) w.classList.add('vacio');
+        sc.innerHTML = `<div class="wk6-vacio"><span class="wk6-vm">${WK_MARK}</span><h2>Pronto verás aquí los videos de los negocios de tu pueblo</h2>
+          <p>Los negocios están llegando. Mientras tanto, mira lo que ya hay en Explorar.</p>
+          <div class="wk6-vb"><a class="btn lime" href="#/">${ic('search', 'sm')} Explorar</a>${role() === 'vendedor' ? '' : `<a class="btn wk6-vb2" href="#/vender">${ic('store', 'sm')} Registra tu negocio</a>`}</div>
+          ${role() === 'vendedor' ? `<p class="wk6-vt">Tu negocio puede ser el primero: sube un video en <a href="#/wk-videos">Videos de productos</a>.</p>` : ''}</div>`;
+        return;
+      }
+      { const w = $('.wk6-feed-w'); if (w) w.classList.remove('vacio'); }
       let ini = desdeId ? Math.max(0, vids.findIndex(v => v.id === desdeId)) : 0;
       sc.innerHTML = (demo ? `<div class="wk6-aviso">${ic('film', 'sm')} Aún no hay videos publicados: mira lo más pedido</div>` : '') + vids.map(tarjeta).join('');
       vids.forEach(v => { if (v.producto_id) { const fv = !!S.favs[v.producto_id]; const b = $(`.wk6-card[data-id="${CSS.escape(v.id)}"] [data-v6=fav]`, sc); if (b) { b.classList.toggle('on', fv); b.setAttribute('aria-pressed', fv); } } });
@@ -10231,12 +10461,13 @@ const WK_LEGAL = (() => {
     sec.innerHTML = `<h3>${ic('sliders', 'sm')} Preferencias de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</h3>
       <div class="wk6-pref" id="wk6Vid"><b>Videos del inicio</b><div class="wk6-seg">${op('vid', 'auto', 'Automático', 'auto')}${op('vid', 'siempre', 'Siempre', 'auto')}${op('vid', 'ahorro', 'Ahorro de datos', 'auto')}</div><small class="mut">Automático: se reproducen solos con buena señal y se detienen con el ahorro de datos del celular.</small></div>
       <div class="wk6-pref" id="wk6Snd"><b>Sonido de avisos</b><div class="wk6-seg">${op('snd', 'wuaki', 'Wuaki', 'wuaki')}${op('snd', 'clasico', 'Clásico', 'wuaki')}${op('snd', 'silencio', 'Silencio', 'wuaki')}</div><div class="row wrap" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-ps="aviso">${ic('vol', 'sm')} Aviso</button><button class="btn sm ghost" data-ps="pedido">Pedido nuevo</button><button class="btn sm ghost" data-ps="mensaje">Mensaje</button><button class="btn sm ghost" data-ps="oferta">Oferta de domicilio</button></div></div>
+      ${cliente() ? `<div class="wk6-pref" id="wk6Apa"><b>Apariencia</b><div class="wk6-seg">${op('apariencia', 'claro', 'Claro', 'auto')}${op('apariencia', 'oscuro', 'Oscuro', 'auto')}${op('apariencia', 'auto', 'Automático', 'auto')}</div><small class="mut">Automático: igual que tu celular o computador. El inicio con videos siempre se ve en oscuro.</small></div>` : ''}
       <div class="wk6-pref" id="wk6Tem"><b>Decoración de temporada</b><div class="wk6-seg">${op('deco', 'si', 'Activada', 'si')}${op('deco', 'no', 'Desactivada', 'si')}</div><small class="mut">${V6.tema ? 'Hoy: ' + esc(V6.tema.nombre) + '.' : 'Se activa sola en Navidad, Carnaval, Semana Santa y otras fechas.'}</small></div>
       ${instalada() ? '' : `<div class="wk6-pref"><b>Instalar la app</b><small class="mut">Ábrela como cualquier aplicación, sin la barra del navegador.</small><button class="btn lime" data-w6inst style="align-self:flex-start">${ic('download', 'sm')} Instalar la app</button></div>`}
       <div class="wk6-pref" id="wk6Guias"><b>Guías paso a paso</b><div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div></div>
       <div class="wk6-pref"><b>Modo domiciliario</b>${r === 'repartidor' ? `<p class="mut" style="margin:4px 0 8px">Recibe solicitudes de tus negocios aliados y haz tus ofertas.</p><a class="btn lime" href="#/entregas">${ic('moto', 'sm')} Abrir modo domiciliario</a>` : `<p class="mut" style="margin:4px 0 8px">¿Haces domicilios en tu pueblo? Regístrate y vincúlate a los negocios con los que trabajas.</p><a class="btn" href="#/domiciliario">${ic('moto', 'sm')} Quiero ser domiciliario</a>`}</div>`;
     main.appendChild(sec);
-    sec.addEventListener('change', e => { const t = e.target; if (!t.name) return; ls.set(t.name, t.value); if (t.name === 'deco') Temporada.aplicar(); if (t.name === 'snd') sonar('aviso'); toast('Preferencia guardada'); });
+    sec.addEventListener('change', e => { const t = e.target; if (!t.name) return; ls.set(t.name, t.value); if (t.name === 'deco') Temporada.aplicar(); if (t.name === 'apariencia') V6.Apariencia.aplicar(); if (t.name === 'snd') sonar('aviso'); toast('Preferencia guardada'); });
     sec.addEventListener('click', e => { const g = e.target.closest('[data-guia]'); if (g) Guias.iniciar(g.dataset.guia); const s = e.target.closest('[data-ps]'); if (s) { audUnlock(); cargarSonidos(); setTimeout(() => sonar(s.dataset.ps), 120); } });
   }
 
@@ -10367,26 +10598,63 @@ const WK_LEGAL = (() => {
   /* ---------- botón "volver arriba" con la flecha de la marca ---------- */
   function flechaArriba() { const t = $('#toTop'); if (t && !t.dataset.w6) { t.dataset.w6 = '1'; t.innerHTML = FLECHA(0); } }
 
-  /* ---------- menú lateral del feed en el computador (como TikTok) ---------- */
+  /* ---------- menú lateral en el computador (como TikTok) ----------
+   * 6.4: también en Explorar y en las demás páginas de los clientes. Al abrir la app sale abierto 3 segundos
+   * y se esconde solo (una vez por visita); con el mouse encima de la barra angosta, se abre mientras esté ahí. */
+  const LAT = { peek: false, hecho: false, t: 0, h: 0 };
+  const ses = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v === '') sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* privado */ } } };
+  const escritorio = () => matchMedia('(min-width:900px)').matches;
+  const latMini = () => !LAT.peek && ses.get('wk6_side') !== 'abierto';
+  const remedir = () => setTimeout(() => dispatchEvent(new Event('resize')), 480); // el carrusel se vuelve a medir cuando termina la animación
+  function latAplicar() {
+    const mini = latMini(); const antes = document.body.classList.contains('wk6-mini');
+    const src = !antes && mini && escritorio() ? $('#wk6Side .wk6-sb .wk-word') : null; const r0 = src && src.getBoundingClientRect();
+    document.body.classList.toggle('wk6-mini', mini); if (mini === false) document.body.classList.remove('wk6-asoma');
+    if (V6.Marca) { if (r0 && r0.width) V6.Marca.volar(r0); else if (antes && !mini) V6.Marca.dibujar($('#wk6Side .wk6-sb .wk-word')); }
+    const x = $('#wk6Side .wk6-sx'); if (x) { const t = (mini ? 'Ampliar' : 'Contraer') + ' el menú'; x.setAttribute('aria-label', t); x.title = t; }
+    remedir();
+  }
+  function latCerrar() {
+    clearTimeout(LAT.t); const a = $('#wk6Side');
+    if (a && a.matches(':hover')) { a.addEventListener('mouseleave', () => { LAT.t = setTimeout(latCerrar, 700); }, { once: true }); return; }
+    LAT.peek = false; latAplicar();
+  }
+  function latInicio() {
+    if (LAT.hecho) return; LAT.hecho = true;
+    if (!escritorio() || ses.get('wk6_peek') || ses.get('wk6_side') === 'abierto') return;
+    ses.set('wk6_peek', '1'); LAT.peek = true;
+    const listo = () => { const sp = $('#splash'), pr = $('#pre'); return (!sp || sp.classList.contains('out')) && (!pr || pr.classList.contains('out')); };
+    const esperar = () => { if (listo()) LAT.t = setTimeout(latCerrar, V6.PEEK_MS || 3000); else setTimeout(esperar, 300); };
+    esperar();
+  }
+  V6.lat = LAT;
   function lateral() {
     let a = $('#wk6Side');
-    if (!a) { a = document.createElement('aside'); a.id = 'wk6Side'; a.className = 'wk6-side'; a.setAttribute('aria-label', 'Menú'); document.body.appendChild(a); }
-    if (ls.get('side') === 'mini') document.body.classList.add('wk6-mini'); else document.body.classList.remove('wk6-mini');
+    if (!a) {
+      a = document.createElement('aside'); a.id = 'wk6Side'; a.className = 'wk6-side'; a.setAttribute('aria-label', 'Menú'); document.body.appendChild(a);
+      a.addEventListener('mouseenter', () => { clearTimeout(LAT.h); if (document.body.classList.contains('wk6-mini')) LAT.h = setTimeout(() => document.body.classList.add('wk6-asoma'), 220); });
+      a.addEventListener('mouseleave', () => { clearTimeout(LAT.h); document.body.classList.remove('wk6-asoma'); });
+      a.addEventListener('click', e => { if (e.target.closest('a[href]')) { clearTimeout(LAT.h); document.body.classList.remove('wk6-asoma'); } });
+    }
+    latInicio();
+    document.body.classList.toggle('wk6-lat', cliente() || /^feed/.test(hashRuta()));
+    document.body.classList.toggle('wk6-mini', latMini());
     const anon = role() === 'anon'; const n = Object.values(S.cart || {}).reduce((x, i) => x + (i.c || 0), 0);
     const it = [['feed', 'play', 'Inicio'], ['', 'search', 'Explorar'], ['c/ofertas', 'tag', 'Ofertas'], ['tiendas', 'store', 'Tiendas'], ['pedidos', 'package', 'Pedidos'], ['favoritos', 'heart', 'Favoritos'], ['carrito', 'cart', 'Carrito'], ['cuenta', anon ? 'login' : 'user', anon ? 'Ingresar' : 'Mi cuenta']];
     a.innerHTML = `<div class="wk6-sh"><a href="#/feed" class="wk6-sb" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}: videos"><span class="logo wk">${WK_MARK}</span>${wkWord('wk6-sw')}</a>
         <button type="button" class="wk6-sx" data-side="mini" aria-label="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú" title="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú">${ic('menu')}</button></div>
       <form class="wk6-sq" role="search"><label class="sr" for="wk6Sq">Buscar</label>${ic('search', 'sm')}<input id="wk6Sq" type="search" placeholder="Buscar productos" autocomplete="off"></form>
       <nav class="wk6-sn">${it.map(x => `<a href="#/${x[0]}" data-r="${x[0]}" title="${esc(x[2])}">${ic(x[1])}<span>${esc(x[2])}</span>${x[0] === 'carrito' && n ? `<i class="wk6-cnt">${n > 9 ? '9+' : n}</i>` : ''}</a>`).join('')}
-        <a href="#/ayuda" data-r="ayuda" title="Ayuda y guías">${ic('play')}<span>Ayuda y guías</span></a>${instalada() ? '' : `<a href="#" data-w6inst title="Instalar la app">${ic('download')}<span>Instalar la app</span></a>`}</nav>
+        <a href="#/ayuda" data-r="ayuda" title="Ayuda y guías">${ic('help')}<span>Ayuda y guías</span></a>${cliente() ? `<a href="#/apariencia" data-r="apariencia" title="Apariencia: claro u oscuro">${ic(V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun')}<span>Apariencia</span></a>` : ''}${instalada() ? '' : `<a href="#" data-w6inst title="Instalar la app">${ic('download')}<span>Instalar la app</span></a>`}</nav>
       ${anon ? `<a class="btn lime wk6-sing" href="#/cuenta">${ic('login', 'sm')}<span>Ingresar</span></a>` : ''}
       <div class="wk6-sf"><a href="#/vender">Vende con nosotros</a>${safeUrl(S.cfg.TERMINOS_URL) ? `<a href="${esc(safeUrl(S.cfg.TERMINOS_URL))}" target="_blank" rel="noopener">Términos y condiciones</a>` : ''}<small>© ${new Date().getFullYear()} ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</small></div>`;
     const h = hashRuta(); $$('.wk6-sn a', a).forEach(x => x.classList.toggle('on', x.dataset.r === (h.split('/')[0] === 'feed' ? 'feed' : h)));
   }
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-side="mini"]'); if (!m) return;
-    const mini = !document.body.classList.contains('wk6-mini'); ls.set('side', mini ? 'mini' : ''); lateral();
-    setTimeout(() => dispatchEvent(new Event('resize')), 60); // el carrusel se vuelve a medir con el nuevo ancho
+    const abrir = document.body.classList.contains('wk6-mini');
+    clearTimeout(LAT.t); clearTimeout(LAT.h); LAT.peek = false; document.body.classList.remove('wk6-asoma');
+    ses.set('wk6_side', abrir ? 'abierto' : ''); latAplicar(); // lo que elige a mano dura toda la visita
   });
   document.addEventListener('submit', e => {
     const f = e.target.closest('.wk6-sq'); if (!f) return; e.preventDefault();
@@ -10418,7 +10686,9 @@ const WK_LEGAL = (() => {
   navItems = function () {
     let it = _navItems62();
     if (estados() && role() === 'vendedor') it = it.filter(x => x[0] !== 'mis-estados');
-    if (!it.some(x => x[0] === 'ayuda')) it = it.concat([['ayuda', 'play', 'Ayuda y guías']]);
+    if (!it.some(x => x[0] === 'ayuda')) it = it.concat([['ayuda', 'help', 'Ayuda y guías']]);
+    it = it.map(x => x[0] === 'ayuda' ? [x[0], 'help'].concat(x.slice(2)) : x);
+    if (cliente() && !it.some(x => x[0] === 'apariencia')) it = it.concat([['apariencia', V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun', 'Apariencia']]);
     return it;
   };
 
@@ -10600,6 +10870,83 @@ const WK_LEGAL = (() => {
   const _applyBoot63 = applyBoot;
   applyBoot = function (d) { _applyBoot63(d); epoca(); };
   setTimeout(epoca, 3000);
+
+  /* =====================================================================
+   * 13. VERSIÓN 6.5: el nombre de la marca sale del menú y se queda arriba; apariencia clara, oscura o automática
+   * ===================================================================== */
+  /* ---------- el nombre WU(Λ)KI: en el encabezado (Explorar) o arriba a la izquierda (feed) cuando el menú está angosto ---------- */
+  const Marca = (() => {
+    const destino = () => document.body.classList.contains('wk6-feed') ? $('#wk6Fw') : $('#wk6Hw');
+    function poner() {
+      const tin = $('#hd .top-in');
+      if (tin && !$('#wk6Hw')) tin.insertAdjacentHTML('afterbegin', `<a id="wk6Hw" class="wk6-hw" href="#/feed" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}: ver los videos">${wkWord('')}</a>`);
+      if (!$('#wk6Fw')) document.body.insertAdjacentHTML('beforeend', `<a id="wk6Fw" class="wk6-fw" href="#/feed" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${wkWord('')}</a>`);
+    }
+    function dibujar(el) {
+      if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const w = el.matches('svg') ? el : $('svg', el); if (!w) return;
+      w.classList.remove('wk6-dib'); void w.getBoundingClientRect(); w.classList.add('wk6-dib');
+      clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('wk6-dib'), 1500);
+    }
+    /** El nombre vuela desde el menú (r0) hasta su puesto, que se sigue moviendo mientras el menú se cierra. */
+    function volar(r0) {
+      poner(); const dest = destino(); if (!dest || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      dest.classList.add('wk6-espera');
+      const cl = document.createElement('div'); cl.className = 'wk6-vuelo'; cl.setAttribute('aria-hidden', 'true'); cl.innerHTML = wkWord('');
+      const svg = $('svg', cl); svg.style.height = r0.height + 'px';
+      cl.style.color = getComputedStyle(dest).color; cl.classList.toggle('feed', dest.id === 'wk6Fw');
+      document.body.appendChild(cl);
+      const t0 = performance.now(), D = 820;
+      const paso = now => {
+        const k = Math.min(1, (now - t0) / D); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const r1 = $('svg', dest).getBoundingClientRect();
+        const x = r0.left + (r1.left - r0.left) * e, y = r0.top + (r1.top - r0.top) * e - Math.sin(Math.PI * e) * 46, h = r0.height + (r1.height - r0.height) * e;
+        cl.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * e) * -4}deg)`; svg.style.height = h + 'px';
+        if (k < 1) requestAnimationFrame(paso);
+        else { cl.remove(); dest.classList.remove('wk6-espera'); dest.classList.remove('wk6-llega'); void dest.offsetWidth; dest.classList.add('wk6-llega'); setTimeout(() => dest.classList.remove('wk6-llega'), 900); }
+      };
+      requestAnimationFrame(paso);
+    }
+    // al pasar del feed a Explorar (o al revés) con el menú angosto, el nombre se dibuja en su nuevo puesto
+    let eraFeed = null;
+    addEventListener('hashchange', () => setTimeout(() => {
+      poner(); const f = document.body.classList.contains('wk6-feed');
+      if (eraFeed !== null && f !== eraFeed && escritorio() && document.body.classList.contains('wk6-mini')) dibujar(destino());
+      eraFeed = f;
+    }, 120));
+    return { poner, dibujar, volar, destino };
+  })();
+  V6.Marca = Marca;
+
+  /* ---------- apariencia: claro, oscuro o automático (igual que el celular o el computador) ---------- */
+  const Apariencia = (() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const pref = () => { const v = ls.get('apariencia'); return v === 'claro' || v === 'oscuro' ? v : 'auto'; };
+    const oscuro = () => pref() === 'oscuro' || (pref() === 'auto' && mq.matches);
+    function aplicar() {
+      // por ahora, las pantallas de los clientes; los paneles de negocios y administración siguen en claro
+      const on = oscuro() && cliente() && !(S.tok && !S.user);
+      const h = document.documentElement; h.classList.toggle('wk-oscuro', on); h.style.colorScheme = on ? 'dark' : '';
+      const m = $('meta[name="theme-color"]'); if (m) { if (!m.dataset.claro) m.dataset.claro = m.content; m.content = on ? '#0c1113' : m.dataset.claro; }
+      const a = $('#wk6Side a[data-r="apariencia"] use'); if (a) a.setAttribute('href', '#i-' + (oscuro() ? 'moon' : 'sun'));
+    }
+    if (mq.addEventListener) mq.addEventListener('change', aplicar); else if (mq.addListener) mq.addListener(aplicar);
+    return { pref, oscuro, aplicar, set: v => { ls.set('apariencia', v); aplicar(); } };
+  })();
+  V6.Apariencia = Apariencia;
+  function vApariencia(main) {
+    const p = Apariencia.pref();
+    const op = (v, i, t, d) => `<label class="wk6-ap-o${p === v ? ' on' : ''}"><input type="radio" name="apariencia" value="${v}" ${p === v ? 'checked' : ''}><span class="wk6-ap-pv ${v}" aria-hidden="true"><i></i><i></i><i></i></span><b>${ic(i, 'sm')} ${t}</b><small>${d}</small></label>`;
+    main.innerHTML = `<div class="page-h"><h1>${ic(Apariencia.oscuro() ? 'moon' : 'sun')} Apariencia</h1><span class="sub">Cómo quieres ver ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</span></div>
+      <div class="wk6-ap" role="radiogroup" aria-label="Apariencia">${op('claro', 'sun', 'Claro', 'Fondo blanco, como de día.')}${op('oscuro', 'moon', 'Oscuro', 'Fondo negro: descansa la vista de noche y ahorra batería.')}${op('auto', 'auto', 'Automático', 'Igual que tu celular o computador.')}</div>
+      <p class="mut wk6-ap-n">${ic('film', 'sm')} El inicio con videos siempre se ve en oscuro.${cliente() ? '' : ' Por ahora el tema oscuro se ve en las pantallas de compra; los paneles de negocios y de administración siguen en claro.'}</p>`;
+    $('.wk6-ap', main).addEventListener('change', e => { Apariencia.set(e.target.value); vApariencia(main); if ($('#wk6Side')) lateral(); toast('Apariencia guardada'); });
+  }
+  ROUTES.push([/^apariencia$/, vApariencia]);
+
+  const _renderShell65 = renderShell;
+  renderShell = function () { _renderShell65(); Apariencia.aplicar(); Marca.poner(); };
+  if (!store.get('tok')) Apariencia.aplicar(); // sin sesión: de una vez, para que no se vea el blanco un momento
 })();
 
 </script>
