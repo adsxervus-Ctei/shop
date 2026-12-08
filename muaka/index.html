@@ -2214,11 +2214,11 @@ body.wk6-feed .totop{display:none}
 .wk6-sing{margin-top:6px;justify-content:center}
 .wk6-sf{margin-top:auto;padding-top:14px;border-top:1px solid var(--sd-line);display:flex;flex-direction:column;gap:6px;font-size:13px}
 .wk6-sf a{color:var(--sd-mut);font-weight:600}.wk6-sf small{color:var(--sd-mut2)}
-body.wk6-mini:not(.wk6-asoma) .wk6-sb .wk-word,body.wk6-mini:not(.wk6-asoma) .wk6-sn a span,body.wk6-mini:not(.wk6-asoma) .wk6-sq input,body.wk6-mini:not(.wk6-asoma) .wk6-sf,body.wk6-mini:not(.wk6-asoma) .wk6-sing span{display:none}
-body.wk6-mini:not(.wk6-asoma) .wk6-sh{flex-direction:column}
-body.wk6-mini:not(.wk6-asoma) .wk6-sq{width:44px;padding:0;justify-content:center}
-body.wk6-mini:not(.wk6-asoma) .wk6-sn a{justify-content:center;padding:12px 0}
-body.wk6-mini:not(.wk6-asoma) .wk6-cnt{position:absolute;top:2px;right:2px}
+body.wk6-mini .wk6-sb .wk-word,body.wk6-mini .wk6-sn a span,body.wk6-mini .wk6-sq input,body.wk6-mini .wk6-sf,body.wk6-mini .wk6-sing span{display:none}
+body.wk6-mini .wk6-sh{flex-direction:column}
+body.wk6-mini .wk6-sq{width:44px;padding:0;justify-content:center}
+body.wk6-mini .wk6-sn a{justify-content:center;padding:12px 0}
+body.wk6-mini .wk6-cnt{position:absolute;top:2px;right:2px}
 /* botón "Videos" en el encabezado del computador */
 .wk6-hv{display:none}
 @media (min-width:861px){.wk6-hv{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}.wk6-hv:hover{background:var(--pri)}.wk6-hv .ic{fill:var(--acc);stroke:var(--acc)}}
@@ -2533,9 +2533,6 @@ body.wk6-sin-estados .stories-top{display:none!important}
 .wk6-feed-w{transition:left .45s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:900px){
   body.wk6-lat:not(.wk6-feed){padding-left:var(--w6-side);transition:padding-left .45s cubic-bezier(.2,.8,.2,1)}
-  /* con el mouse encima de la barra angosta: se abre por encima, sin mover la página */
-  body.wk6-asoma .wk6-side{width:244px;box-shadow:16px 0 48px rgba(0,0,0,.45)}
-  body.wk6-asoma .wk6-sh{flex-direction:row}
   /* encabezado: [ubicación] [Categorías | buscador] [cuenta] [carrito] */
   body.wk6-lat .utilbar{display:none!important}
   body.wk6-lat .hd{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px max(24px,calc((100% - 1320px) / 2 + 20px))}
@@ -2543,9 +2540,9 @@ body.wk6-sin-estados .stories-top{display:none!important}
   body.wk6-lat #btnMenu,body.wk6-lat .hd .brand,body.wk6-lat .hd .hnav .grow,body.wk6-lat #openN,body.wk6-lat #favBtn,body.wk6-lat #wk6Hv{display:none!important}
   body.wk6-lat .zona-b{order:1;margin:0;padding:4px 16px 4px 0}
   body.wk6-lat .dep-w{order:2;flex:none}
-  body.wk6-lat .dep-btn{height:48px;margin:0;border-radius:10px 0 0 10px;padding:0 16px}
+  body.wk6-lat .dep-btn{height:48px;margin:0;border-radius:10px;padding:0 16px}
   body.wk6-lat .dep-full{display:none}body.wk6-lat .dep-short{display:inline}
-  body.wk6-lat .search{order:3;flex:1;min-width:0;max-width:none;width:auto;margin:0;height:48px;border-radius:0 10px 10px 0;border-left:0}
+  body.wk6-lat .search{order:3;flex:1;min-width:0;max-width:none;width:auto;margin:0;height:48px;border-radius:10px}
   body.wk6-lat .search select{display:none}
   body.wk6-lat .tact{order:4;margin-left:6px}
 }
@@ -2620,20 +2617,7 @@ html.wk-oscuro .wk6-hw .ac{stroke:var(--acc)}html.wk-oscuro .wk6-hw .dot{fill:va
 @media (min-width:900px){
   body.wk6-lat.wk6-mini:not(.wk6-feed) .wk6-hw{display:flex}
   body.wk6-feed.wk6-mini .wk6-fw{display:block}
-  body.wk6-asoma .wk6-sb .wk-word{display:none}
 }
-.wk6-espera{visibility:hidden}
-.wk6-vuelo{position:fixed;left:0;top:0;z-index:80;pointer-events:none;will-change:transform}
-.wk6-vuelo svg{display:block;width:auto;overflow:visible;color:inherit}
-.wk6-vuelo .ac{stroke:var(--pri)}.wk6-vuelo .dot{fill:var(--pri)}
-html.wk-oscuro .wk6-vuelo .ac,.wk6-vuelo.feed .ac{stroke:var(--acc)}html.wk-oscuro .wk6-vuelo .dot,.wk6-vuelo.feed .dot{fill:var(--acc)}
-.wk6-vuelo.feed{filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
-/* al llegar: la Λ rebota y el punto se enciende */
-.wk6-llega .lam{animation:w6lam .7s cubic-bezier(.3,1.6,.5,1)}
-.wk6-llega .dot{animation:w6dot .7s ease}
-.wk6-lam,.wk6-llega .lam,.wk6-llega .dot{transform-box:fill-box;transform-origin:50% 100%}
-@keyframes w6lam{0%{transform:translateY(0)}35%{transform:translateY(-7px) scaleY(1.1)}70%{transform:translateY(1px)}100%{transform:none}}
-@keyframes w6dot{0%,30%{transform:scale(1)}55%{transform:scale(1.9)}100%{transform:scale(1)}}
 /* se dibuja letra por letra (al cambiar entre el feed y Explorar, o al abrir el menú) */
 .wk6-dib path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:w6dib .42s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i) * .07s)}
 .wk6-dib .dot{opacity:0;animation:w6pt .3s .36s ease forwards}
@@ -2659,6 +2643,27 @@ html.wk-oscuro .wk6-vuelo .ac,.wk6-vuelo.feed .ac{stroke:var(--acc)}html.wk-oscu
 @media (prefers-reduced-motion:reduce){.wk6-dib path{animation:none;stroke-dashoffset:0}.wk6-llega .lam,.wk6-llega .dot{animation:none}}
 html.wk-oscuro .clock span{color:#14181b}html.wk-oscuro .clock small{color:#4a525c}
 html.wk-oscuro .wk6-seg-o input:checked+span{background:var(--acc);color:#14181b;border-color:var(--acc)}
+
+
+/* =====================================================================
+ * 6.6 · menú del feed siempre negro, burbuja con el nombre de cada ícono
+ * ===================================================================== */
+/* en el feed el menú lateral va en negro, con cualquier apariencia; en Explorar toma la apariencia elegida */
+body.wk6-feed{--sd-bg:#000;--sd-tx:#f1f4f5;--sd-mut:#aeb8bb;--sd-mut2:#7b878b;--sd-hv:#121a1d;--sd-q:#1a2326;--sd-line:#1d2629;--sd-on:var(--acc);--sd-on-bg:transparent;--sd-ac:var(--acc)}
+.wk6-side{transition:width .45s cubic-bezier(.2,.8,.2,1),background-color .35s,color .35s,border-color .35s}
+.wk6-sn a,.wk6-sq,.wk6-sx{transition:background-color .35s,color .35s}
+/* burbuja verde con el nombre (solo con el menú angosto) */
+.wk6-tip{position:fixed;z-index:85;pointer-events:none;opacity:0;transform:translate(-6px,-50%) rotate(-3deg) scale(.85);transform-origin:0 50%;
+  font:900 14px/1 var(--font);letter-spacing:.2px;color:#14181b;background:var(--acc);padding:7px 12px 8px;border-radius:14px 14px 14px 4px;border:2px solid #14181b;box-shadow:0 3px 0 #14181b;white-space:nowrap;transition:opacity .12s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.wk6-tip::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:8px solid #14181b;border-left:0}
+.wk6-tip::after{content:"";position:absolute;left:-5px;top:50%;margin-top:-4px;border:4px solid transparent;border-right:6px solid var(--acc);border-left:0}
+.wk6-tip.on{opacity:1;transform:translate(0,-50%) rotate(-3deg) scale(1)}
+@media (max-width:899px){.wk6-tip{display:none}}
+/* ventana de apariencia */
+.wk6-ap-m{grid-template-columns:1fr;gap:10px;max-width:none}
+.wk6-ap-m .wk6-ap-o{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr;column-gap:14px;row-gap:2px;align-items:start;text-align:left;font:inherit;color:inherit}
+.wk6-ap-m .wk6-ap-pv{grid-row:1/3;height:64px;margin:0}
+.wk6-ap-m .wk6-ap-o b em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--acc);color:#14181b}
 </style>
 <style id="wk-tema-gen">
 /* generado por construir-v6.py: textos en --pri pasan a --pri-tx en modo oscuro */
@@ -9624,7 +9629,7 @@ const WK_LEGAL = (() => {
 (() => {
   'use strict';
   if (window.WK_V6) return;
-  const V6 = window.WK_V6 = { version: '6.5.0', prods: {}, vis: {}, com: {} };
+  const V6 = window.WK_V6 = { version: '6.6.0', prods: {}, vis: {}, com: {} };
   const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO', DATOS_EPOCA: '' };
   const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
   const si = k => /^(si|sí|true|1)$/i.test(cf(k));
@@ -10461,7 +10466,7 @@ const WK_LEGAL = (() => {
     sec.innerHTML = `<h3>${ic('sliders', 'sm')} Preferencias de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</h3>
       <div class="wk6-pref" id="wk6Vid"><b>Videos del inicio</b><div class="wk6-seg">${op('vid', 'auto', 'Automático', 'auto')}${op('vid', 'siempre', 'Siempre', 'auto')}${op('vid', 'ahorro', 'Ahorro de datos', 'auto')}</div><small class="mut">Automático: se reproducen solos con buena señal y se detienen con el ahorro de datos del celular.</small></div>
       <div class="wk6-pref" id="wk6Snd"><b>Sonido de avisos</b><div class="wk6-seg">${op('snd', 'wuaki', 'Wuaki', 'wuaki')}${op('snd', 'clasico', 'Clásico', 'wuaki')}${op('snd', 'silencio', 'Silencio', 'wuaki')}</div><div class="row wrap" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-ps="aviso">${ic('vol', 'sm')} Aviso</button><button class="btn sm ghost" data-ps="pedido">Pedido nuevo</button><button class="btn sm ghost" data-ps="mensaje">Mensaje</button><button class="btn sm ghost" data-ps="oferta">Oferta de domicilio</button></div></div>
-      ${cliente() ? `<div class="wk6-pref" id="wk6Apa"><b>Apariencia</b><div class="wk6-seg">${op('apariencia', 'claro', 'Claro', 'auto')}${op('apariencia', 'oscuro', 'Oscuro', 'auto')}${op('apariencia', 'auto', 'Automático', 'auto')}</div><small class="mut">Automático: igual que tu celular o computador. El inicio con videos siempre se ve en oscuro.</small></div>` : ''}
+      ${cliente() ? `<div class="wk6-pref" id="wk6Apa"><b>Apariencia</b><div class="wk6-seg">${op('apariencia', 'claro', 'Clara', 'claro')}${op('apariencia', 'oscuro', 'Oscura', 'claro')}${op('apariencia', 'auto', 'Automática', 'claro')}</div><small class="mut">Automática: según la configuración de tu celular o computador. El inicio con videos siempre se ve en oscuro.</small></div>` : ''}
       <div class="wk6-pref" id="wk6Tem"><b>Decoración de temporada</b><div class="wk6-seg">${op('deco', 'si', 'Activada', 'si')}${op('deco', 'no', 'Desactivada', 'si')}</div><small class="mut">${V6.tema ? 'Hoy: ' + esc(V6.tema.nombre) + '.' : 'Se activa sola en Navidad, Carnaval, Semana Santa y otras fechas.'}</small></div>
       ${instalada() ? '' : `<div class="wk6-pref"><b>Instalar la app</b><small class="mut">Ábrela como cualquier aplicación, sin la barra del navegador.</small><button class="btn lime" data-w6inst style="align-self:flex-start">${ic('download', 'sm')} Instalar la app</button></div>`}
       <div class="wk6-pref" id="wk6Guias"><b>Guías paso a paso</b><div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div></div>
@@ -10608,9 +10613,9 @@ const WK_LEGAL = (() => {
   const remedir = () => setTimeout(() => dispatchEvent(new Event('resize')), 480); // el carrusel se vuelve a medir cuando termina la animación
   function latAplicar() {
     const mini = latMini(); const antes = document.body.classList.contains('wk6-mini');
-    const src = !antes && mini && escritorio() ? $('#wk6Side .wk6-sb .wk-word') : null; const r0 = src && src.getBoundingClientRect();
-    document.body.classList.toggle('wk6-mini', mini); if (mini === false) document.body.classList.remove('wk6-asoma');
-    if (V6.Marca) { if (r0 && r0.width) V6.Marca.volar(r0); else if (antes && !mini) V6.Marca.dibujar($('#wk6Side .wk6-sb .wk-word')); }
+    document.body.classList.toggle('wk6-mini', mini); burbuja(null);
+    // 6.6: sin saltos: al esconderse el menú, el nombre se dibuja letra por letra en su puesto; al abrirse, se dibuja en el menú
+    if (V6.Marca && escritorio()) { if (!antes && mini) setTimeout(() => V6.Marca.dibujar(V6.Marca.destino()), 60); else if (antes && !mini) V6.Marca.dibujar($('#wk6Side .wk6-sb .wk-word')); }
     const x = $('#wk6Side .wk6-sx'); if (x) { const t = (mini ? 'Ampliar' : 'Contraer') + ' el menú'; x.setAttribute('aria-label', t); x.title = t; }
     remedir();
   }
@@ -10628,13 +10633,25 @@ const WK_LEGAL = (() => {
     esperar();
   }
   V6.lat = LAT;
+  function burbuja(el, txt) {
+    let b = $('#wk6Tip');
+    if (!el || !txt) { if (b) b.classList.remove('on'); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'wk6Tip'; b.className = 'wk6-tip'; b.setAttribute('role', 'tooltip'); document.body.appendChild(b); }
+    const r = el.getBoundingClientRect(); b.textContent = txt;
+    b.style.top = Math.round(r.top + r.height / 2) + 'px'; b.style.left = Math.round(r.right + 12) + 'px';
+    b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  }
   function lateral() {
     let a = $('#wk6Side');
     if (!a) {
       a = document.createElement('aside'); a.id = 'wk6Side'; a.className = 'wk6-side'; a.setAttribute('aria-label', 'Menú'); document.body.appendChild(a);
-      a.addEventListener('mouseenter', () => { clearTimeout(LAT.h); if (document.body.classList.contains('wk6-mini')) LAT.h = setTimeout(() => document.body.classList.add('wk6-asoma'), 220); });
-      a.addEventListener('mouseleave', () => { clearTimeout(LAT.h); document.body.classList.remove('wk6-asoma'); });
-      a.addEventListener('click', e => { if (e.target.closest('a[href]')) { clearTimeout(LAT.h); document.body.classList.remove('wk6-asoma'); } });
+      // 6.6: con el menú angosto, al pasar el mouse por un ícono sale una burbuja verde con su nombre (el menú no se abre)
+      a.addEventListener('mouseover', e => {
+        const x = e.target.closest('a[title], button[title], .wk6-sq, .wk6-sb'); if (!x || !document.body.classList.contains('wk6-mini')) return burbuja(null);
+        burbuja(x, x.matches('.wk6-sq') ? 'Buscar productos' : x.matches('.wk6-sb') ? 'Videos' : x.getAttribute('title'));
+      });
+      a.addEventListener('mouseleave', () => burbuja(null));
+      a.addEventListener('click', () => burbuja(null));
     }
     latInicio();
     document.body.classList.toggle('wk6-lat', cliente() || /^feed/.test(hashRuta()));
@@ -10653,7 +10670,7 @@ const WK_LEGAL = (() => {
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-side="mini"]'); if (!m) return;
     const abrir = document.body.classList.contains('wk6-mini');
-    clearTimeout(LAT.t); clearTimeout(LAT.h); LAT.peek = false; document.body.classList.remove('wk6-asoma');
+    clearTimeout(LAT.t); LAT.peek = false;
     ses.set('wk6_side', abrir ? 'abierto' : ''); latAplicar(); // lo que elige a mano dura toda la visita
   });
   document.addEventListener('submit', e => {
@@ -10883,29 +10900,11 @@ const WK_LEGAL = (() => {
       if (!$('#wk6Fw')) document.body.insertAdjacentHTML('beforeend', `<a id="wk6Fw" class="wk6-fw" href="#/feed" aria-label="${esc(S.cfg.APP_NOMBRE || NOMBRE)}">${wkWord('')}</a>`);
     }
     function dibujar(el) {
+      poner(); if (el === undefined) el = destino();
       if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
       const w = el.matches('svg') ? el : $('svg', el); if (!w) return;
       w.classList.remove('wk6-dib'); void w.getBoundingClientRect(); w.classList.add('wk6-dib');
       clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('wk6-dib'), 1500);
-    }
-    /** El nombre vuela desde el menú (r0) hasta su puesto, que se sigue moviendo mientras el menú se cierra. */
-    function volar(r0) {
-      poner(); const dest = destino(); if (!dest || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      dest.classList.add('wk6-espera');
-      const cl = document.createElement('div'); cl.className = 'wk6-vuelo'; cl.setAttribute('aria-hidden', 'true'); cl.innerHTML = wkWord('');
-      const svg = $('svg', cl); svg.style.height = r0.height + 'px';
-      cl.style.color = getComputedStyle(dest).color; cl.classList.toggle('feed', dest.id === 'wk6Fw');
-      document.body.appendChild(cl);
-      const t0 = performance.now(), D = 820;
-      const paso = now => {
-        const k = Math.min(1, (now - t0) / D); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        const r1 = $('svg', dest).getBoundingClientRect();
-        const x = r0.left + (r1.left - r0.left) * e, y = r0.top + (r1.top - r0.top) * e - Math.sin(Math.PI * e) * 46, h = r0.height + (r1.height - r0.height) * e;
-        cl.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * e) * -4}deg)`; svg.style.height = h + 'px';
-        if (k < 1) requestAnimationFrame(paso);
-        else { cl.remove(); dest.classList.remove('wk6-espera'); dest.classList.remove('wk6-llega'); void dest.offsetWidth; dest.classList.add('wk6-llega'); setTimeout(() => dest.classList.remove('wk6-llega'), 900); }
-      };
-      requestAnimationFrame(paso);
     }
     // al pasar del feed a Explorar (o al revés) con el menú angosto, el nombre se dibuja en su nuevo puesto
     let eraFeed = null;
@@ -10914,14 +10913,15 @@ const WK_LEGAL = (() => {
       if (eraFeed !== null && f !== eraFeed && escritorio() && document.body.classList.contains('wk6-mini')) dibujar(destino());
       eraFeed = f;
     }, 120));
-    return { poner, dibujar, volar, destino };
+    return { poner, dibujar, destino };
   })();
   V6.Marca = Marca;
 
   /* ---------- apariencia: claro, oscuro o automático (igual que el celular o el computador) ---------- */
   const Apariencia = (() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const pref = () => { const v = ls.get('apariencia'); return v === 'claro' || v === 'oscuro' ? v : 'auto'; };
+    // 6.6: todos empiezan en Claro (la de siempre); cada quien elige Oscuro o Automático
+    const pref = () => { const v = ls.get('apariencia'); return v === 'oscuro' || v === 'auto' ? v : 'claro'; };
     const oscuro = () => pref() === 'oscuro' || (pref() === 'auto' && mq.matches);
     function aplicar() {
       // por ahora, las pantallas de los clientes; los paneles de negocios y administración siguen en claro
@@ -10943,6 +10943,25 @@ const WK_LEGAL = (() => {
     $('.wk6-ap', main).addEventListener('change', e => { Apariencia.set(e.target.value); vApariencia(main); if ($('#wk6Side')) lateral(); toast('Apariencia guardada'); });
   }
   ROUTES.push([/^apariencia$/, vApariencia]);
+  /** Ventana flotante: "¿Quieres cambiar la apariencia?" (desde el menú del celular o del computador) */
+  function elegirApariencia() {
+    const p = Apariencia.pref();
+    const op = (v, i, t, d) => `<button type="button" class="wk6-ap-o${p === v ? ' on' : ''}" data-ap="${v}" aria-pressed="${p === v}"><span class="wk6-ap-pv ${v}" aria-hidden="true"><i></i><i></i><i></i></span><b>${ic(i, 'sm')} ${t}${p === v ? '<em>Actual</em>' : ''}</b><small>${d}</small></button>`;
+    const box = openModal(mHead('¿Quieres cambiar la apariencia?', Apariencia.oscuro() ? 'moon' : 'sun') + `<div class="mb stack">
+      <div class="wk6-ap wk6-ap-m">${op('claro', 'sun', 'Clara', 'La de siempre: fondos blancos, ideal de día.')}${op('oscuro', 'moon', 'Oscura', 'Fondos negros: descansa la vista de noche y ahorra batería.')}${op('auto', 'auto', 'Automática', 'Se ajusta sola según la configuración de tu celular o computador.')}</div>
+      <p class="mut wk6-ap-n" style="margin:0">${ic('film', 'sm')} El inicio con videos siempre se ve en oscuro.</p>
+      <button class="btn block" data-close>Dejarla así</button></div>`, { centro: true });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-ap]'); if (!b) return;
+      Apariencia.set(b.dataset.ap); closeModal(); if ($('#wk6Side')) lateral();
+      toast('Apariencia ' + { claro: 'clara', oscuro: 'oscura', auto: 'automática' }[b.dataset.ap]);
+    });
+  }
+  V6.elegirApariencia = elegirApariencia;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#/apariencia"]'); if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); e.stopPropagation(); try { closeDrawer(); } catch (x) { /* sin cajón */ } burbuja(null); elegirApariencia();
+  }, true);
 
   const _renderShell65 = renderShell;
   renderShell = function () { _renderShell65(); Apariencia.aplicar(); Marca.poner(); };
