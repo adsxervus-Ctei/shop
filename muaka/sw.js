@@ -3,7 +3,7 @@
    2) Muestra las notificaciones push (Firebase Cloud Messaging) aunque la app esté cerrada,
       y al tocarlas abre la app directamente en el pedido, la solicitud o la oferta.
    Las llamadas al servidor (Apps Script) nunca se guardan. */
-const CACHE = 'wuaki-v19';
+const CACHE = 'wuaki-v20';
 const SHELL = ['./', './index.html', './manifest.json', './config.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './badge-96.png', './apple-touch-icon.png', './favicon.svg', './sonidos/wuaki_notificacion.mp3', './sonidos/wuaki_pedido_nuevo.mp3', './sonidos/wuaki_mensaje.mp3', './sonidos/wuaki_oferta_domiciliario.mp3'];
 
 self.addEventListener('install', e => {

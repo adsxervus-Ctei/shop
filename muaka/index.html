@@ -2664,6 +2664,18 @@ body.wk6-feed{--sd-bg:#000;--sd-tx:#f1f4f5;--sd-mut:#aeb8bb;--sd-mut2:#7b878b;--
 .wk6-ap-m .wk6-ap-o{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr;column-gap:14px;row-gap:2px;align-items:start;text-align:left;font:inherit;color:inherit}
 .wk6-ap-m .wk6-ap-pv{grid-row:1/3;height:64px;margin:0}
 .wk6-ap-m .wk6-ap-o b em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--acc);color:#14181b}
+
+/* =====================================================================
+ * 6.7 · modo oscuro también en los paneles; detalles de los listados
+ * ===================================================================== */
+label.search{align-items:center;padding-left:12px}
+label.search>.ic{flex:none;color:var(--mut)}
+label.search input{padding-left:8px}
+/* al imprimir (recibos, tickets, reportes) siempre en claro: tinta negra sobre papel blanco */
+@media print{
+  html.wk-oscuro{--bg:#fff;--sur:#fff;--sur-2:#f4f5f5;--ink:#14181b;--ink-2:#3b4449;--mut:#5d686c;--line:#d9dddc;--pri:#0d5c63;--pri-tx:#0d5c63;--pri-l:#e7f0f0;--ok-l:#eaf7ef;--warn-l:#fdf4e3;--err-l:#fdecec;--info-l:#eaf0fe;color-scheme:light}
+  html.wk-oscuro body{background:#fff}
+}
 </style>
 <style id="wk-tema-gen">
 /* generado por construir-v6.py: textos en --pri pasan a --pri-tx en modo oscuro */
@@ -9629,7 +9641,7 @@ const WK_LEGAL = (() => {
 (() => {
   'use strict';
   if (window.WK_V6) return;
-  const V6 = window.WK_V6 = { version: '6.6.0', prods: {}, vis: {}, com: {} };
+  const V6 = window.WK_V6 = { version: '6.7.0', prods: {}, vis: {}, com: {} };
   const DEF = { FEED_ACTIVO: 'SI', VIDEO_FEED_MAX_SEG: '30', VIDEO_FEED_MAX_MB: '25', VIDEOS_POR_NEGOCIO: '3', TEMPORADA: 'AUTO', TEMPORADA_ESTILO: 'NIEVE', FIESTAS_LOCALES: '', OFERTAS_MINUTOS: '10', DOMICILIO_MINIMO: '2000', ESTADOS_EXPLORAR: 'NO', DATOS_EPOCA: '' };
   const cf = k => { const w = S.wk && S.wk.cfg; const v = (w && w[k] !== undefined && w[k] !== '') ? w[k] : (S.cfg && S.cfg[k] !== undefined && S.cfg[k] !== '' ? S.cfg[k] : DEF[k]); return v === undefined ? '' : String(v); };
   const si = k => /^(si|sí|true|1)$/i.test(cf(k));
@@ -10466,7 +10478,7 @@ const WK_LEGAL = (() => {
     sec.innerHTML = `<h3>${ic('sliders', 'sm')} Preferencias de ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</h3>
       <div class="wk6-pref" id="wk6Vid"><b>Videos del inicio</b><div class="wk6-seg">${op('vid', 'auto', 'Automático', 'auto')}${op('vid', 'siempre', 'Siempre', 'auto')}${op('vid', 'ahorro', 'Ahorro de datos', 'auto')}</div><small class="mut">Automático: se reproducen solos con buena señal y se detienen con el ahorro de datos del celular.</small></div>
       <div class="wk6-pref" id="wk6Snd"><b>Sonido de avisos</b><div class="wk6-seg">${op('snd', 'wuaki', 'Wuaki', 'wuaki')}${op('snd', 'clasico', 'Clásico', 'wuaki')}${op('snd', 'silencio', 'Silencio', 'wuaki')}</div><div class="row wrap" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-ps="aviso">${ic('vol', 'sm')} Aviso</button><button class="btn sm ghost" data-ps="pedido">Pedido nuevo</button><button class="btn sm ghost" data-ps="mensaje">Mensaje</button><button class="btn sm ghost" data-ps="oferta">Oferta de domicilio</button></div></div>
-      ${cliente() ? `<div class="wk6-pref" id="wk6Apa"><b>Apariencia</b><div class="wk6-seg">${op('apariencia', 'claro', 'Clara', 'claro')}${op('apariencia', 'oscuro', 'Oscura', 'claro')}${op('apariencia', 'auto', 'Automática', 'claro')}</div><small class="mut">Automática: según la configuración de tu celular o computador. El inicio con videos siempre se ve en oscuro.</small></div>` : ''}
+      ${true ? `<div class="wk6-pref" id="wk6Apa"><b>Apariencia</b><div class="wk6-seg">${op('apariencia', 'claro', 'Clara', 'claro')}${op('apariencia', 'oscuro', 'Oscura', 'claro')}${op('apariencia', 'auto', 'Automática', 'claro')}</div><small class="mut">Automática: según la configuración de tu celular o computador. El inicio con videos siempre se ve en oscuro.</small></div>` : ''}
       <div class="wk6-pref" id="wk6Tem"><b>Decoración de temporada</b><div class="wk6-seg">${op('deco', 'si', 'Activada', 'si')}${op('deco', 'no', 'Desactivada', 'si')}</div><small class="mut">${V6.tema ? 'Hoy: ' + esc(V6.tema.nombre) + '.' : 'Se activa sola en Navidad, Carnaval, Semana Santa y otras fechas.'}</small></div>
       ${instalada() ? '' : `<div class="wk6-pref"><b>Instalar la app</b><small class="mut">Ábrela como cualquier aplicación, sin la barra del navegador.</small><button class="btn lime" data-w6inst style="align-self:flex-start">${ic('download', 'sm')} Instalar la app</button></div>`}
       <div class="wk6-pref" id="wk6Guias"><b>Guías paso a paso</b><div class="wk6-gl">${Guias.lista().map(g => `<button class="wk6-gb" data-guia="${g[0]}"><span class="burst sm">${esc(g[2])}</span><span>${esc(g[1])}</span></button>`).join('')}</div></div>
@@ -10662,7 +10674,7 @@ const WK_LEGAL = (() => {
         <button type="button" class="wk6-sx" data-side="mini" aria-label="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú" title="${document.body.classList.contains('wk6-mini') ? 'Ampliar' : 'Contraer'} el menú">${ic('menu')}</button></div>
       <form class="wk6-sq" role="search"><label class="sr" for="wk6Sq">Buscar</label>${ic('search', 'sm')}<input id="wk6Sq" type="search" placeholder="Buscar productos" autocomplete="off"></form>
       <nav class="wk6-sn">${it.map(x => `<a href="#/${x[0]}" data-r="${x[0]}" title="${esc(x[2])}">${ic(x[1])}<span>${esc(x[2])}</span>${x[0] === 'carrito' && n ? `<i class="wk6-cnt">${n > 9 ? '9+' : n}</i>` : ''}</a>`).join('')}
-        <a href="#/ayuda" data-r="ayuda" title="Ayuda y guías">${ic('help')}<span>Ayuda y guías</span></a>${cliente() ? `<a href="#/apariencia" data-r="apariencia" title="Apariencia: claro u oscuro">${ic(V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun')}<span>Apariencia</span></a>` : ''}${instalada() ? '' : `<a href="#" data-w6inst title="Instalar la app">${ic('download')}<span>Instalar la app</span></a>`}</nav>
+        <a href="#/ayuda" data-r="ayuda" title="Ayuda y guías">${ic('help')}<span>Ayuda y guías</span></a><a href="#/apariencia" data-r="apariencia" title="Apariencia: claro u oscuro">${ic(V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun')}<span>Apariencia</span></a>${instalada() ? '' : `<a href="#" data-w6inst title="Instalar la app">${ic('download')}<span>Instalar la app</span></a>`}</nav>
       ${anon ? `<a class="btn lime wk6-sing" href="#/cuenta">${ic('login', 'sm')}<span>Ingresar</span></a>` : ''}
       <div class="wk6-sf"><a href="#/vender">Vende con nosotros</a>${safeUrl(S.cfg.TERMINOS_URL) ? `<a href="${esc(safeUrl(S.cfg.TERMINOS_URL))}" target="_blank" rel="noopener">Términos y condiciones</a>` : ''}<small>© ${new Date().getFullYear()} ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</small></div>`;
     const h = hashRuta(); $$('.wk6-sn a', a).forEach(x => x.classList.toggle('on', x.dataset.r === (h.split('/')[0] === 'feed' ? 'feed' : h)));
@@ -10705,7 +10717,7 @@ const WK_LEGAL = (() => {
     if (estados() && role() === 'vendedor') it = it.filter(x => x[0] !== 'mis-estados');
     if (!it.some(x => x[0] === 'ayuda')) it = it.concat([['ayuda', 'help', 'Ayuda y guías']]);
     it = it.map(x => x[0] === 'ayuda' ? [x[0], 'help'].concat(x.slice(2)) : x);
-    if (cliente() && !it.some(x => x[0] === 'apariencia')) it = it.concat([['apariencia', V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun', 'Apariencia']]);
+    if (!it.some(x => x[0] === 'apariencia')) it = it.concat([['apariencia', V6.Apariencia && V6.Apariencia.oscuro() ? 'moon' : 'sun', 'Apariencia']]);
     return it;
   };
 
@@ -10924,8 +10936,8 @@ const WK_LEGAL = (() => {
     const pref = () => { const v = ls.get('apariencia'); return v === 'oscuro' || v === 'auto' ? v : 'claro'; };
     const oscuro = () => pref() === 'oscuro' || (pref() === 'auto' && mq.matches);
     function aplicar() {
-      // por ahora, las pantallas de los clientes; los paneles de negocios y administración siguen en claro
-      const on = oscuro() && cliente() && !(S.tok && !S.user);
+      // 6.7: para todos (clientes, negocios, domiciliarios y administración); con sesión, espera a saber quién es
+      const on = oscuro() && !(store.get('tok') && !S.user);
       const h = document.documentElement; h.classList.toggle('wk-oscuro', on); h.style.colorScheme = on ? 'dark' : '';
       const m = $('meta[name="theme-color"]'); if (m) { if (!m.dataset.claro) m.dataset.claro = m.content; m.content = on ? '#0c1113' : m.dataset.claro; }
       const a = $('#wk6Side a[data-r="apariencia"] use'); if (a) a.setAttribute('href', '#i-' + (oscuro() ? 'moon' : 'sun'));
@@ -10939,7 +10951,7 @@ const WK_LEGAL = (() => {
     const op = (v, i, t, d) => `<label class="wk6-ap-o${p === v ? ' on' : ''}"><input type="radio" name="apariencia" value="${v}" ${p === v ? 'checked' : ''}><span class="wk6-ap-pv ${v}" aria-hidden="true"><i></i><i></i><i></i></span><b>${ic(i, 'sm')} ${t}</b><small>${d}</small></label>`;
     main.innerHTML = `<div class="page-h"><h1>${ic(Apariencia.oscuro() ? 'moon' : 'sun')} Apariencia</h1><span class="sub">Cómo quieres ver ${esc(S.cfg.APP_NOMBRE || NOMBRE)}</span></div>
       <div class="wk6-ap" role="radiogroup" aria-label="Apariencia">${op('claro', 'sun', 'Claro', 'Fondo blanco, como de día.')}${op('oscuro', 'moon', 'Oscuro', 'Fondo negro: descansa la vista de noche y ahorra batería.')}${op('auto', 'auto', 'Automático', 'Igual que tu celular o computador.')}</div>
-      <p class="mut wk6-ap-n">${ic('film', 'sm')} El inicio con videos siempre se ve en oscuro.${cliente() ? '' : ' Por ahora el tema oscuro se ve en las pantallas de compra; los paneles de negocios y de administración siguen en claro.'}</p>`;
+      <p class="mut wk6-ap-n">${ic('film', 'sm')} El inicio con videos siempre se ve en oscuro.</p>`;
     $('.wk6-ap', main).addEventListener('change', e => { Apariencia.set(e.target.value); vApariencia(main); if ($('#wk6Side')) lateral(); toast('Apariencia guardada'); });
   }
   ROUTES.push([/^apariencia$/, vApariencia]);
